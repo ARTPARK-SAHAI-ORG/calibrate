@@ -30,10 +30,10 @@ files), so you can compare the two.
 
 ## Why noisy speech is a good stress test
 
-Steady sounds like rain or an engine sound different from speech, so recognizers
-can often pick out the words underneath. Background **people talking** is the hard
-case: it is speech on top of speech, so the recognizer can mistake background
-words for the caller's words. This matters for Indian voice agents: speech to text
+Steady sounds like rain or an engine sound different from speech, so speech to
+text can often pick out the words underneath. Background **people talking** is
+harder: it is speech on top of speech, so the speech to text can mistake
+background words for the caller's words. This matters for Indian voice agents: speech to text
 tuned for Indian languages, with background Hindi, can write down Hindi words the
 caller never said, the exact production failure this feature helps you catch.
 Background speaker voices are therefore drawn from Indian-language speech and
@@ -125,10 +125,9 @@ where it makes sense):
 
 ## People densities
 
-`people` controls how many background voices overlap. Each crowd is assembled
-fresh per simulation from the simulation-language speaker pool, then processed to
-sound like people talking in the next room, muffled and distant, so it reads as
-real background speakers.
+`people` controls how many background voices overlap. Each crowd is built fresh
+for every simulation from recordings of people speaking the simulation's language.
+It is then muffled so it sounds like people talking in the next room.
 
 | Level    | Voices | Feels like                                        |
 | -------- | ------ | ------------------------------------------------- |
@@ -138,8 +137,8 @@ real background speakers.
 | `heavy`  | 8–12   | a packed cafe, market, or crowded station         |
 
 <Note>
-  `single` is its own hard case: one clearly audible voice gives the recognizer
-  real words to grab onto.
+  `single` is hard for the agent: one clearly audible voice gives the speech to
+  text real words to pick up.
 </Note>
 
 ## Loudness
