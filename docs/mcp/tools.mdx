@@ -585,8 +585,9 @@ Bulk-create items in an annotation task, optionally seeding human annotations.
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `task_uuid` | string | Yes | Annotation task to act on |
-| `items` | array of AnnotationItemPayload | Yes | Items to insert. Insertion order is preserved |
-| `annotator_id` | string | No | Annotator these initial annotations belong to. Required when any item carries annotations |
+| `items` | array of AnnotationItemPayload | No | Items to insert. Insertion order is preserved. Send this or `trace_ids`, not both |
+| `trace_ids` | array of string | No | IDs of the traces to add, one item per trace. An `llm` task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both |
+| `annotator_id` | string | No | Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with `trace_ids` |
 
 See **POST /annotation-tasks/&#123;task_uuid&#125;/items** in the [API reference](/api-reference/introduction) tab for the full schema.
 

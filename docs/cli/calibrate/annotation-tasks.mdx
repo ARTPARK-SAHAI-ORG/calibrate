@@ -17,14 +17,15 @@ calibrate annotation-tasks add-items [flags]
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `-a, --annotator-id` | string | Annotator these initial annotations belong to. Required when any item carries annotations |
-| `-i, --items` | string | **Required.** Items to insert. Insertion order is preserved |
-| `-t, --task-uuid` | string | **Required.** Annotation task to act on |
+| `-a, --annotator-id` | trace_ids | Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with trace_ids |
+| `-i, --items` | trace_ids | Items to insert. Insertion order is preserved. Send this or trace_ids, not both |
+| `--task-uuid` | string | **Required.** Annotation task to act on |
+| `--trace-ids` | llm | IDs of the traces to add, one item per trace. An llm task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both |
 
 **Examples**
 
 ```bash
-calibrate annotation-tasks add-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479 --items '[]'
+calibrate annotation-tasks add-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479
 ```
 
 ## Create annotation task

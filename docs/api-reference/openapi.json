@@ -1781,6 +1781,21 @@
             ],
             "title": "Evaluator Run Job Id",
             "description": "ID of the evaluator-run job that holds the scores you provided, present only when you send `evaluator_results` with the items"
+          },
+          "skipped_trace_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skipped Trace Ids",
+            "description": "IDs of the traces left out because they hold nothing to label, present only when you send `trace_ids`"
           }
         },
         "type": "object",
@@ -1793,12 +1808,41 @@
       "BulkItemsRequest": {
         "properties": {
           "items": {
-            "items": {
-              "$ref": "#/components/schemas/AnnotationItemPayload"
-            },
-            "type": "array",
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AnnotationItemPayload"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Items",
-            "description": "Items to insert. Insertion order is preserved"
+            "description": "Items to insert. Insertion order is preserved. Send this or `trace_ids`, not both"
+          },
+          "trace_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 500,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace Ids",
+            "description": "IDs of the traces to add, one item per trace. An `llm` task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both",
+            "examples": [
+              [
+                "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+              ]
+            ]
           },
           "annotator_id": {
             "anyOf": [
@@ -1812,16 +1856,13 @@
               }
             ],
             "title": "Annotator Id",
-            "description": "Annotator these initial annotations belong to. Required when any item carries annotations",
+            "description": "Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with `trace_ids`",
             "examples": [
               "f47ac10b-58cc-4372-a567-0e02b2c3d479"
             ]
           }
         },
         "type": "object",
-        "required": [
-          "items"
-        ],
         "title": "BulkItemsRequest"
       },
       "BulkTestItem": {
