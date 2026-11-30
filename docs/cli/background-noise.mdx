@@ -21,7 +21,7 @@ realistic background noise. It applies to voice-agent simulations.
 
 For each simulation, Calibrate assembles one looping background track
 and mixes it under the simulated caller's voice. The track is **constant for the
-whole call**, a caller is in one place, while variety happens *across* the
+whole call**, because a caller is in one place. Variety happens *across* the
 batch of simulations.
 
 When noise is on, each run saves **both** the noisy audio the agent actually
@@ -170,8 +170,9 @@ draw is seeded per `(persona, scenario)` so it's reproducible.
   `random` and `mixture` only show variety when a persona runs across **several
   scenarios**. A persona with a single scenario gets one condition. For one
   labelled condition per caller, use many personas on `fixed` (see
-  `examples/agent/simulation/sample_voice_noise_matrix.json`); to spray one caller
-  with varied noise, use one persona on `random`/`mixture` with several scenarios.
+  `examples/agent/simulation/sample_voice_noise_matrix.json`); to give one caller
+  a different noise in each run, use one persona on `random` or `mixture` with
+  several scenarios.
 </Note>
 
 <Tabs>
@@ -277,7 +278,7 @@ turn. Under noise it picks up the background and mishears words that came throug
 cleanly in the clean run. That drop in recognition is what the noise is there to
 create.
 
-To test your own voice agent instead of the one defined by the prompt, replace
+To test your own voice agent, replace
 `system_prompt` with `agent_url` set to your agent's WebSocket address (`ws://`
 or `wss://`). The personas, scenarios and noise block stay the same. Connecting
 an agent over HTTP, in [Connect your own agent](/cli/agent-connections/overview),
@@ -293,10 +294,10 @@ reproduces identical audio, which is useful for debugging a specific failure.
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Run simulations" icon="comments" href="/quickstart/simulations">
-    Test your agent with combinations of personas and scenarios
+  <Card title="Run simulations" icon="comments" href="/cli/simulations">
+    Set up personas and scenarios, then run voice simulations
   </Card>
-  <Card title="Personas" icon="user" href="/core-concepts/personas">
-    Define who the simulated caller is and how they behave
+  <Card title="Connect your own agent" icon="plug" href="/cli/agent-connections/overview">
+    Point a simulation at your own voice or text agent
   </Card>
 </CardGroup>
