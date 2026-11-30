@@ -64,8 +64,8 @@ noise; omit the block for a clean caller.
 ```
 
 <Note>
-  A top-level `noise` block is also accepted as a default applied to all
-  personas, but the recommended, per-caller place is inside each persona.
+  A top-level `noise` block applies to every persona. A `noise` block on a
+  persona overrides it for that caller.
 </Note>
 
 A single noise condition is described by three fields plus an optional
@@ -89,8 +89,7 @@ seed (this is the shape of the `noise` block you place inside a persona):
 
 `environment` and `people` are selected **independently** and merged into one
 track. Set both for a mixed scene, one for environment-only or people-only, or
-neither for a clean call. Background people are matched to the simulation's
-language automatically.
+neither for a clean call.
 
 ## Environment options
 
@@ -285,10 +284,9 @@ runs text simulations.
 
 ## Reproducibility
 
-A single `seed` makes the whole batch deterministic: both the per-run condition
-draw and the live crowd assembly are seeded from it, so run *i* always gets the
-same condition and the same background audio. Re-running with the same seed
-reproduces identical audio. Use this to debug a specific failure.
+Set `seed` to a whole number to make every run repeatable. Each run then gets the
+same noise and the same background audio every time. Use this to debug a specific
+failure.
 
 ## Next steps
 
