@@ -6,7 +6,7 @@
       "characteristics": "You are Sunita, a 32-year-old homemaker from rural Maharashtra. You speak Hindi with a soft, polite tone. You answer one question at a time and use natural pauses like \"haan\" and \"theek hai\". You are calm and trusting of the health worker.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": [
@@ -22,7 +22,7 @@
       "characteristics": "You are Kavita, a 29-year-old shopkeeper in Nashik. You speak Hindi quickly and get impatient when the call drags, but stay polite. You sometimes answer before the agent finishes and may need one repeat for long number questions.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "random",
         "clean_fraction": 0.1,
@@ -48,7 +48,7 @@
       "characteristics": "You are Meena, a 27-year-old mother on a crowded bus in Maharashtra. You speak Hindi and raise your voice a little over the engine noise. You answer questions but sometimes ask the agent to repeat because it is noisy. You want to finish before your stop.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": "vehicle",
@@ -61,7 +61,7 @@
       "characteristics": "You are Rekha, a 34-year-old mother waiting at a busy Anganwadi centre with many parents around. You speak Hindi, are patient, and answer clearly, occasionally pausing when it gets loud around you.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "mixture",
         "conditions": [
