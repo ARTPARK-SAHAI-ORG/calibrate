@@ -227,6 +227,25 @@ For voice simulations, specify the STT, LLM, and TTS providers:
 }
 ```
 
+## Background noise
+
+Add a `noise` block to a persona to make the simulated caller sound like they are
+calling from a noisy place, such as a busy street or a home with a crying baby.
+This tests your agent in a more realistic setting, and runs in voice simulations
+only.
+
+```json
+"noise": {
+  "mode": "fixed",
+  "environment": "busy_street",
+  "people": "light",
+  "loudness": "moderate"
+}
+```
+
+See [Background noise](/cli/background-noise) for the full settings, the list of
+environments and scenes, and a run-it-yourself walkthrough.
+
 ## Full examples
 
 <AccordionGroup>

@@ -4,7 +4,7 @@ description: "Test your agent in realistic conditions by putting the caller in a
 ---
 
 Background noise makes the **simulated caller** in a [voice
-simulation](/quickstart/simulations) sound like a real person calling from a
+simulation](/cli/simulations) sound like a real person calling from a
 real, noisy place: a busy street, a cafe, a home with a crying baby. Noise is
 mixed continuously into the simulated user's outgoing audio for the whole call,
 so your agent's speech-to-text hears `caller speech + background`, exactly as it
@@ -281,7 +281,7 @@ create.
 To test your own voice agent instead of the one defined by the prompt, replace
 `system_prompt` with `agent_url` set to your agent's WebSocket address (`ws://`
 or `wss://`). The personas, scenarios and noise block stay the same. Connecting
-an agent over HTTP, in [Connect your own agent](/core-concepts/agent-connections),
+an agent over HTTP, in [Connect your own agent](/cli/agent-connections/overview),
 runs text simulations.
 
 ## Reproducibility
