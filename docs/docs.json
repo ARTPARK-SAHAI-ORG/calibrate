@@ -58,8 +58,7 @@
               "core-concepts/personas",
               "core-concepts/scenarios",
               "core-concepts/metrics",
-              "quickstart/simulations",
-              "noise-injection"
+              "quickstart/simulations"
             ]
           },
           {
@@ -388,6 +387,7 @@
               "cli/text-to-text",
               "cli/text-to-speech",
               "cli/simulations",
+              "cli/background-noise",
               "guides/tools",
               "cli/calibrate-agent",
               "cli/sync-to-cloud",
