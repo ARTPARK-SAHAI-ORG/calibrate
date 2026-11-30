@@ -38,7 +38,7 @@ These scores appear when **Use built-in LLM-based evaluation metrics** is on in 
 | --- | --- | --- |
 | LLM-WER | WER again, but words that mean the same thing are not counted as errors. This covers numbers written as digits or words, other spellings, and other scripts. | 0 and up, lower is better |
 | LLM-CER | The same idea for letters. | 0 and up, lower is better |
-| Intent Score | Whether the transcript keeps what the student meant. It fails when, for example, a number changes or a question turns into a statement. | Pass or fail |
+| Intent Score | Whether the transcript keeps what the simulated user meant. It fails when, for example, a number changes or a question turns into a statement. | Pass or fail |
 | Entity Score | The share of names, places, dates, times and numbers that came through correctly. | 0 to 1, higher is better |
 
 In the WER table above, the second row would get an LLM-WER of 0, because "1" and "एक" mean the same thing. The third row still counts as an error, because "दो" changes the question.

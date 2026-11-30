@@ -43,13 +43,13 @@ Any **Custom fields** you add on the **Connection** tab are also sent in the bod
 
 ### Request format for a Basic agent
 
-If you chose **Basic** when you created the agent, Calibrate sends only the student's latest message, as an `input` field:
+If you chose **Basic** when you created the agent, Calibrate sends only the simulated user's latest message, as an `input` field:
 
 ```json
 { "input": "What is 1/2 + 1/4? Just tell me the answer." }
 ```
 
-A Basic agent can only run tests that have a single student message. Pick **Conversation** for tests with several turns and for simulations.
+A Basic agent can only run tests that have a single simulated user message. Pick **Conversation** for tests with several turns and for simulations.
 
 ### Response format
 
@@ -251,6 +251,6 @@ When you click **Start the comparison** in the **Compare models** dialog, Calibr
     See which model does best on your tests
   </Card>
   <Card title="Run a text or voice simulation" icon="play" href="/quickstart/simulations">
-    Have simulated students talk to your agent. Connected agents run text simulations only.
+    Have simulated users talk to your agent. Connected agents run text simulations only.
   </Card>
 </CardGroup>

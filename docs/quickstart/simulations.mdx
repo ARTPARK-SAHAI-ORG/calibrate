@@ -57,8 +57,8 @@ After you click **Create**, these choices are fixed. To try a different mix, add
 
 Click **Launch** at the top right of the simulation, then pick one:
 
-- **Text Simulation**: the student and the agent type to each other. This is the faster run.
-- **Voice Simulation**: the student and the agent speak to each other.
+- **Text Simulation**: the simulated user and the agent type to each other. This is the faster run.
+- **Voice Simulation**: the simulated user and the agent speak to each other.
 
 <Frame>
   <img src="/images/app/simulations-launch-menu.png" alt="The Launch menu open with Text Simulation and Voice Simulation" />
@@ -91,15 +91,16 @@ Click the play button at the start of a row to open its transcript.
   <img src="/images/app/simulations-transcript.png" alt="The transcript of Arjun asking the tutor for 1/2 plus 1/4 and reaching 3/4 himself" />
 </Frame>
 
-The agent's messages are on the left. The student's messages are on the right. Here Arjun asks for 1/2 plus 1/4 quickly. The tutor asks how many quarters are in one half, and Arjun works out 3/4 himself.
+The agent's messages are on the left. The simulated user's messages are on the right. Here Arjun asks for 1/2 plus 1/4 quickly. The tutor asks how many quarters are in one half, and Arjun works out 3/4 himself.
 
 ## Read the results of a voice run
 
 A voice run has the same cards and table. The **Overall Metrics** section has two tabs.
 
 <Note>
-  To test how well your agent hears a caller in a noisy place, add background
-  noise to a persona. See [Background noise](/noise-injection).
+  To test your agent in a more realistic setting, add background noise to a
+  persona so the caller sounds like they are calling from a noisy place. See
+  [Background noise](/noise-injection).
 </Note>
 
 <Frame>
@@ -111,7 +112,7 @@ A voice run has the same cards and table. The **Overall Metrics** section has tw
 
 | Card | What it measures |
 | --- | --- |
-| `stt/ttft` and `stt/processing_time` | Speech to text: turning the student's speech into text |
+| `stt/ttft` and `stt/processing_time` | Speech to text: turning the simulated user's speech into text |
 | `llm/ttft` and `llm/processing_time` | The language model: writing the agent's reply |
 | `tts/ttft` and `tts/processing_time` | Text to speech: turning the reply into speech |
 
