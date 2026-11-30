@@ -10,8 +10,8 @@ mixed continuously into the simulated user's outgoing audio for the whole call,
 so your agent's speech-to-text hears `caller speech + background`, exactly as it
 would in production.
 
-It measures how well your agent's speech-to-text and turn-taking hold up under
-realistic background noise. It applies to voice-agent simulations.
+It measures how well your agent understands the caller, and knows when to speak,
+under realistic background noise. It applies to voice-agent simulations.
 
 <Note>
   Noise is **off by default**. Add a `noise` block to your config to turn it on.
@@ -127,8 +127,8 @@ where it makes sense):
 
 `people` controls how many background voices overlap. Each crowd is assembled
 fresh per simulation from the simulation-language speaker pool, then processed to
-sound like distant room chatter, muffled and reverberant, so it reads as real
-background speakers.
+sound like people talking in the next room, muffled and distant, so it reads as
+real background speakers.
 
 | Level    | Voices | Feels like                                        |
 | -------- | ------ | ------------------------------------------------- |
@@ -289,7 +289,7 @@ runs text simulations.
 A single `seed` makes the whole batch deterministic: both the per-run condition
 draw and the live crowd assembly are seeded from it, so run *i* always gets the
 same condition and the same background audio. Re-running with the same seed
-reproduces identical audio, which is useful for debugging a specific failure.
+reproduces identical audio. Use this to debug a specific failure.
 
 ## Next steps
 
