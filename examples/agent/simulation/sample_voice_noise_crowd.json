@@ -33,7 +33,7 @@
       "characteristics": "You are a polite customer checking your order status. Your order ID is ORD-12345. You wait for the agent to finish speaking before responding.",
       "gender": "neutral",
       "language": "english",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": null,

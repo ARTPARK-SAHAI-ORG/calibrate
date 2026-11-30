@@ -1,11 +1,11 @@
 ---
 title: "Personas"
-description: "Describe who the simulated student is and how they behave"
+description: "Describe who the simulated user is and how they behave"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-personas.mp4"></video>
 
-A persona describes the student that an AI plays in a [simulation](/app/simulations/overview). It says who the student is and how they talk. It does not say what they want from the conversation. That goes in a [scenario](/core-concepts/scenarios).
+A persona describes the simulated user that an AI plays in a [simulation](/app/simulations/overview). It says who the simulated user is and how they talk. It does not say what they want from the conversation. That goes in a [scenario](/core-concepts/scenarios).
 
 ## See your personas
 
@@ -28,10 +28,10 @@ Fill in these fields:
 | Field | What to enter |
 | --- | --- |
 | **Label** | A short name you will recognise, such as "Riya, stuck on fractions" |
-| **Characteristics** | Who the student is and how they behave |
+| **Characteristics** | Who the simulated user is and how they behave |
 | **Gender** | **Male** or **Female**. Voice simulations use a matching voice. |
-| **Language** | **English**, **Hindi** or **Kannada**. The language the student speaks. |
-| **Interruption sensitivity** | How likely the student is to cut the agent off mid-sentence |
+| **Language** | **English**, **Hindi** or **Kannada**. The language the simulated user speaks. |
+| **Interruption sensitivity** | How likely the simulated user is to cut the agent off mid-sentence |
 
 Then click **Add persona** at the bottom of the panel to save it. When you change a persona, the button reads **Save**.
 
@@ -52,7 +52,7 @@ Riya speaks Hindi and rarely interrupts. Arjun speaks English and interrupts mor
 
 ### Interruption sensitivity
 
-Interruptions happen only in voice simulations. While the agent is speaking, the student gets a chance to cut in each time the agent says the next part of its reply. The level sets how big that chance is.
+Interruptions happen only in voice simulations. While the agent is speaking, the simulated user gets a chance to cut in each time the agent says the next part of its reply. The level sets how big that chance is.
 
 | Level | Chance of cutting in each time |
 | --- | --- |
@@ -61,27 +61,34 @@ Interruptions happen only in voice simulations. While the agent is speaking, the
 | **Medium** | 50% |
 | **High** | 80% |
 
+### Background noise
+
+Background noise plays only in voice simulations. It makes the simulated caller sound like they are calling from a noisy place, such as a busy street or a home with a crying baby, so you can test your agent in a more realistic setting. See [Background noise](/noise-injection) to add it to a persona.
+
 ## Best practices
 
-1. Be specific. Give the student's age, class and anything else your agent should notice, such as being upset or in a hurry.
+1. Be specific. Give the simulated user's details, such as their age or situation, and anything else your agent should notice, such as being upset or in a hurry.
 2. Say how they talk. Short answers, long answers, polite, impatient.
 3. Leave the task out. "Needs help adding 1/2 and 1/4" belongs in a scenario.
-4. Make personas that differ. A patient student and an impatient one test your agent in different ways.
+4. Make personas that differ. A patient simulated user and an impatient one test your agent in different ways.
 
 ### Personas and scenarios
 
 | | Persona | Scenario |
 | --- | --- | --- |
-| Says | Who the student is and how they behave | What the student wants |
+| Says | Who the simulated user is and how they behave | What the simulated user wants |
 | Example | "A class 6 student in a hurry who keeps asking for the final answer." | "The student asks the tutor to just give the answer to 3/5 + 1/5." |
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Scenarios" icon="file-lines" href="/core-concepts/scenarios">
-    Describe what the student wants from the conversation
+    Describe what the simulated user wants from the conversation
   </Card>
   <Card title="Run a simulation" icon="comments" href="/quickstart/simulations">
     Pair personas with scenarios and run them
+  </Card>
+  <Card title="Background noise" icon="volume-high" href="/noise-injection">
+    Put the caller in a noisy place to test your agent in a realistic setting
   </Card>
 </CardGroup>

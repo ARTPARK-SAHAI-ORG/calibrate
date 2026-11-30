@@ -33,7 +33,7 @@
       "characteristics": "You are a customer who speaks Hindi, calling from a busy, noisy market. You want to check your order status; your order ID is ORD-98765. Because it is loud around you, you speak clearly and occasionally repeat yourself. You are polite and patient.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": "busy_street",

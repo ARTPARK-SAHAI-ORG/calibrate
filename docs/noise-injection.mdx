@@ -1,6 +1,6 @@
 ---
 title: "Background Noise"
-description: "Simulate a caller in a noisy place to stress-test your agent's speech recognition"
+description: "Test your agent in realistic conditions by putting the caller in a noisy place"
 ---
 
 Background noise makes the **simulated caller** in a [voice
@@ -242,6 +242,47 @@ draw is seeded per `(persona, scenario)` so it's reproducible.
   The batch size is fixed at `personas × scenarios`. Use `random` for variety
   within that fixed run count.
 </Note>
+
+## Run it yourself
+
+Run a voice simulation with and without noise and compare the two, using an agent
+you define in Calibrate with a prompt. No separate agent server is needed.
+
+`examples/agent/simulation/sample_voice.json` defines a small voice agent with a
+`system_prompt` and no `agent_url`, so Calibrate runs the agent for you. Its
+personas, scenarios and evaluators are already filled in. Run it clean:
+
+```bash
+uv run calibrate-agent simulations --type voice \
+  -c examples/agent/simulation/sample_voice.json -o ./out/clean
+```
+
+`examples/agent/simulation/sample_voice_noise_env.json` is the same agent with a
+`noise` block on a persona, a moderate `busy_street`. Run it:
+
+```bash
+uv run calibrate-agent simulations --type voice \
+  -c examples/agent/simulation/sample_voice_noise_env.json -o ./out/noisy
+```
+
+Each call is saved in its own folder under the output directory. In a noisy
+call's folder:
+
+- `conversation.wav` is what the agent heard: the caller plus the background.
+- `clean_conversation.wav` is the caller's voice on its own.
+- `noise_track.wav` is the background that was mixed in.
+
+Play `conversation.wav` next to `clean_conversation.wav` to hear the difference.
+Open `stt_outputs.json` to read what the agent's speech to text made of each
+turn. Under noise it picks up the background and mishears words that came through
+cleanly in the clean run. That drop in recognition is what the noise is there to
+create.
+
+To test your own voice agent instead of the one defined by the prompt, replace
+`system_prompt` with `agent_url` set to your agent's WebSocket address (`ws://`
+or `wss://`). The personas, scenarios and noise block stay the same. Connecting
+an agent over HTTP, in [Connect your own agent](/core-concepts/agent-connections),
+runs text simulations.
 
 ## Reproducibility
 

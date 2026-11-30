@@ -6,7 +6,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. on a moving bus, engine loud.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": "vehicle",
@@ -19,7 +19,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. in a cafe with several people talking.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": null,
@@ -32,7 +32,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. at a crowded, loud railway station.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": "railway_station",
@@ -45,7 +45,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. at home with a vacuum running right nearby.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": "vacuum",
@@ -58,7 +58,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. in a packed, very noisy crowd.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": null,
@@ -71,7 +71,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. on a rainy street in a heavy crowd.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none",
+      "interruption_config": { "sensitivity": "none" },
       "noise": {
         "mode": "fixed",
         "environment": "rainy_street",
@@ -84,7 +84,7 @@
       "characteristics": "You are a Hindi-speaking mother enrolling your child in Demo Health Survey. You answer politely, one question at a time. you are at home in a quiet room.",
       "gender": "female",
       "language": "hindi",
-      "interruption_sensitivity": "none"
+      "interruption_config": { "sensitivity": "none" }
     }
   ],
   "scenarios": [
