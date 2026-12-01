@@ -1507,6 +1507,63 @@ GROQ_TTS_LANGUAGE_CODES = {
 # Smallest TTS supported language codes (same as STT)
 SMALLEST_TTS_LANGUAGE_CODES = SMALLEST_STT_LANGUAGE_CODES
 
+# Yoob-ASR-Pro STT supported language codes
+YOOB_STT_BASE_URL = "https://tts-api.yoob.com/v1"
+YOOB_STT_LANGUAGE_CODES = {
+    "arabic": "ar",
+    "armenian": "hy",
+    "azerbaijani": "az",
+    "bengali": "bn",
+    "bosnian": "bs",
+    "bulgarian": "bg",
+    "cantonese": "yue",
+    "catalan": "ca",
+    "chinese": "zh",
+    "croatian": "hr",
+    "czech": "cs",
+    "danish": "da",
+    "dutch": "nl",
+    "english": "en",
+    "estonian": "et",
+    "filipino": "fil",
+    "finnish": "fi",
+    "french": "fr",
+    "galician": "gl",
+    "german": "de",
+    "greek": "el",
+    "gujarati": "gu",
+    "hebrew": "he",
+    "hindi": "hi",
+    "hungarian": "hu",
+    "indonesian": "id",
+    "italian": "it",
+    "japanese": "ja",
+    "javanese": "jv",
+    "kannada": "kn",
+    "korean": "ko",
+    "latvian": "lv",
+    "lithuanian": "lt",
+    "macedonian": "mk",
+    "malay": "ms",
+    "maltese": "mt",
+    "norwegian": "no",
+    "persian": "fa",
+    "polish": "pl",
+    "portuguese": "pt",
+    "romanian": "ro",
+    "russian": "ru",
+    "serbian": "sr",
+    "slovak": "sk",
+    "slovenian": "sl",
+    "spanish": "es",
+    "swedish": "sv",
+    "thai": "th",
+    "turkish": "tr",
+    "ukrainian": "uk",
+    "urdu": "ur",
+    "vietnamese": "vi",
+}
+
 # =============================================================================
 # Legacy aliases for backwards compatibility
 # =============================================================================
@@ -1517,6 +1574,7 @@ CARTESIA_LANGUAGE_CODES = CARTESIA_STT_LANGUAGE_CODES
 GOOGLE_LANGUAGE_CODES = GOOGLE_STT_LANGUAGE_CODES
 ELEVENLABS_LANGUAGE_CODES = ELEVENLABS_STT_LANGUAGE_CODES
 SMALLEST_LANGUAGE_CODES = SMALLEST_STT_LANGUAGE_CODES
+YOOB_LANGUAGE_CODES = YOOB_STT_LANGUAGE_CODES
 
 # Gemini is a Google model and uses the same BCP-47 language codes, so it reuses
 # Google's maps. Benchmark-only (calibrate_agent/{stt,tts}/eval.py via
@@ -1562,6 +1620,8 @@ def get_stt_language_code(language: str, provider: str) -> str:
         return OPENAI_STT_LANGUAGE_CODES.get(language, "en")
     elif provider == "groq":
         return GROQ_STT_LANGUAGE_CODES.get(language, "en")
+    elif provider == "yoob":
+        return YOOB_STT_LANGUAGE_CODES.get(language, "en")
     elif provider == "deepgram":
         return DEEPGRAM_STT_LANGUAGE_CODES.get(language, "en")
 
@@ -1648,6 +1708,7 @@ def validate_stt_language(language: str, provider: str) -> None:
         "elevenlabs": ELEVENLABS_STT_LANGUAGE_CODES,
         "openai": OPENAI_STT_LANGUAGE_CODES,
         "groq": GROQ_STT_LANGUAGE_CODES,
+        "yoob": YOOB_STT_LANGUAGE_CODES,
         "deepgram": DEEPGRAM_STT_LANGUAGE_CODES,
     }
 
@@ -1892,6 +1953,7 @@ STT_PROVIDER_MODELS = {
     "deepgram": "nova-3",
     "openai": "gpt-4o-transcribe",
     "groq": "whisper-large-v3-turbo",
+    "yoob": "yoob-asr-pro-v1",
     "google": "chirp_3",
     "gemini": "gemini-3.5-flash",
     "cartesia": "ink-whisper",
@@ -1934,7 +1996,7 @@ def create_stt_service(
     """Create an STT service instance for the given provider and language.
 
     Args:
-        provider: STT provider name (deepgram, openai, cartesia, google, sarvam, elevenlabs, smallest, groq)
+        provider: STT provider name (deepgram, openai, cartesia, google, sarvam, elevenlabs, smallest, groq, yoob)
         language: Language for transcription (english, hindi, kannada)
         model: Optional model name (uses default for provider if not specified)
 
@@ -2009,6 +2071,15 @@ def create_stt_service(
         return GroqSTTService(
             api_key=os.getenv("GROQ_API_KEY"),
             settings=GroqSTTService.Settings(
+                language=stt_language, model=model or STT_PROVIDER_MODELS[provider]
+            ),
+        )
+    elif provider == "yoob":
+        validate_stt_language(language, "yoob")
+        return OpenAISTTService(
+            api_key=os.getenv("YOOB_API_KEY"),
+            base_url=os.getenv("YOOB_BASE_URL") or YOOB_STT_BASE_URL,
+            settings=OpenAISTTService.Settings(
                 language=stt_language, model=model or STT_PROVIDER_MODELS[provider]
             ),
         )
