@@ -2,7 +2,7 @@
 
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-Join%20Community-25D366?logo=whatsapp&logoColor=white)](https://chat.whatsapp.com/JygDNcZ943a3VmZDXYMg5Z)
 [![codecov](https://codecov.io/gh/ARTPARK-SAHAI-ORG/calibrate/branch/main/graph/badge.svg)](https://codecov.io/gh/ARTPARK-SAHAI-ORG/calibrate)
-[![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
+[![License: AGPL v3][agpl-shield]][agpl]
 
 Core engine powering [Calibrate](https://calibrate.artpark.ai), a framework for evaluating AI agents which let you move from slow, manual testing to a fast, automated, and repeatable testing process for your entire agent stack:
 
@@ -76,11 +76,7 @@ If you use Calibrate in your work, please cite it:
 
 ## License
 
-This work is licensed under a
-[Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa].
+This project is licensed under the [GNU Affero General Public License v3.0][agpl]. See [LICENSE.md](LICENSE.md).
 
-[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
-
-[cc-by-sa]: http://creativecommons.org/licenses/by-sa/4.0/
-[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
-[cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
+[agpl]: https://www.gnu.org/licenses/agpl-3.0
+[agpl-shield]: https://img.shields.io/badge/License-AGPL_v3-blue.svg

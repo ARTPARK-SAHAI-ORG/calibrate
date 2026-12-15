@@ -92,7 +92,7 @@ Calibrate uses direct API calls for STT and TTS provider evaluations, and [pipec
 │   ├── docs.yml            # Mintlify docs deployment
 │   └── publish.yml         # PyPI publish on GitHub release
 ├── pyproject.toml          # Package configuration
-├── LICENSE.md              # CC BY-SA 4.0 license
+├── LICENSE.md              # AGPL-3.0 license
 ├── requirements-docs.txt   # Documentation dependencies
 ├── uv.lock                 # Dependency lockfile
 └── README.md               # Project documentation
@@ -1249,7 +1249,7 @@ Config builder functions (`buildTestsConfig`, `buildTextSimConfig`, `buildVoiceS
 **`pyproject.toml` key details:**
 
 - `dynamic = ["version"]` — version is not hardcoded; derived by `setuptools_scm` from git tags
-- `license = "CC-BY-SA-4.0"` — plain SPDX string (not a table; the table format `{text = "..."}` is deprecated by setuptools)
+- `license = "AGPL-3.0-only"` — plain SPDX string (not a table; the table format `{text = "..."}` is deprecated by setuptools)
 - `license-files = ["LICENSE.md"]` — explicitly declares the license file
 - `[tool.setuptools.packages.find]` excludes `ui*`, `examples*`, `docs*`, `images*` to prevent non-package directories from leaking into the wheel
 - `[tool.setuptools.package-data]` includes `calibrate_agent/ui/cli.bundle.mjs` so the bundled Ink UI ships with the package
