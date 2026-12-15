@@ -144,6 +144,38 @@ class TestCheckProviders(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(ValueError):
                 await _check_groq(client)
 
+    async def test_check_yoob_ok(self):
+        from calibrate_agent.status import _check_yoob
+
+        client = _mk_client(_mk_resp({"text": ""}))
+        with patch.dict(os.environ, {"YOOB_API_KEY": "k"}, clear=True):
+            result = await _check_yoob(client)
+        self.assertEqual(result, "stt")
+        call_args = client.post.await_args
+        self.assertEqual(
+            call_args.args[0],
+            "https://tts-api.yoob.com/v1/audio/transcriptions",
+        )
+        self.assertEqual(
+            call_args.kwargs["headers"], {"Authorization": "Bearer k"}
+        )
+        self.assertEqual(
+            call_args.kwargs["data"],
+            {
+                "model": "yoob-asr-pro-v1",
+                "language": "en",
+                "response_format": "json",
+            },
+        )
+
+    async def test_check_yoob_http_error(self):
+        from calibrate_agent.status import _check_yoob
+
+        client = _mk_client(_mk_resp(status=401))
+        with patch.dict(os.environ, {"YOOB_API_KEY": "bad"}, clear=True):
+            with self.assertRaises(httpx.HTTPStatusError):
+                await _check_yoob(client)
+
     async def test_check_google_missing_creds(self):
         from calibrate_agent.status import _check_google
 
