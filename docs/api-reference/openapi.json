@@ -4686,7 +4686,7 @@
               }
             ],
             "title": "Color",
-            "description": "Color to show for this row. Omit for the default"
+            "description": "Color to show for this row, one of `red`, `amber`, `green`, `blue`, `purple`, `pink` or `grey`. Omit for the default"
           }
         },
         "type": "object",
