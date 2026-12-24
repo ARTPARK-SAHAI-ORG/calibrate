@@ -94,7 +94,8 @@ calibrate annotation-tasks create-labelling-jobs [flags]
 | `-i, --item-ids` | select_all=false | — | Item IDs to assign. **Required when select_all=false**. Ignored when `select_all=true` |
 | `--q` | payload.name | — | Case-insensitive substring filter on payload.name. Applies only when `select_all=true` |
 | `-r, --reasoning-mode` | optional | `optional` | How the labelling form treats the reasoning box on each judgement. optional shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out (options: optional, required, hidden) |
-| `-s, --select-all` | true | — | When true, assign every item in the task and ignore `item_ids`. Set `q` to assign only items whose name matches it |
+| `--select-all` | true | — | When true, assign every item in the task and ignore `item_ids`. Set `q` to assign only items whose name matches it |
+| `--show-rating-scores` | true | `true` | When true, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only |
 | `-t, --task-uuid` | string | — | **Required.** Annotation task to act on |
 
 **Examples**

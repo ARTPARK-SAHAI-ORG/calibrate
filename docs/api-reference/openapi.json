@@ -2284,6 +2284,12 @@
             "description": "When `true`, the labelling form lets the annotator leave a comment on each item",
             "default": true
           },
+          "show_rating_scores": {
+            "type": "boolean",
+            "title": "Show Rating Scores",
+            "description": "When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only",
+            "default": true
+          },
           "reasoning_mode": {
             "type": "string",
             "enum": [
