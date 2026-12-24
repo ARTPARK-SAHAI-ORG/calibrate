@@ -305,10 +305,75 @@ class TestToolCallPairs(unittest.TestCase):
             {"tool": "a", "arguments": {"x": 1, "extra": 9}},
             {"tool": "a", "arguments": {"x": 1, "y": 2}},
         )
-        self.assertIn("extra", reason)
-        self.assertIn("unexpected key", reason)
+        self.assertNotIn("extra", reason)
         self.assertIn("y", reason)
         self.assertIn("missing in actual", reason)
+
+    def test_pair_unlisted_argument_is_ignored(self):
+        from calibrate_agent.llm.run_tests import _tool_call_pair_mismatch
+
+        self.assertIsNone(_tool_call_pair_mismatch(
+            {"tool": "route_feedback",
+             "arguments": {"category": "hours", "urgent": False}},
+            {"tool": "route_feedback", "arguments": {"category": "hours"}},
+        ))
+
+    def test_pair_unlisted_nested_key_is_ignored(self):
+        from calibrate_agent.llm.run_tests import _tool_call_pair_mismatch
+
+        self.assertIsNone(_tool_call_pair_mismatch(
+            {"tool": "a", "arguments": {"loc": {"city": "Paris", "zip": "75001"}}},
+            {"tool": "a", "arguments": {"loc": {"city": "Paris"}}},
+        ))
+
+    def test_evaluate_unlisted_argument_is_ignored(self):
+        from calibrate_agent.llm.run_tests import evaluate_tool_calls
+
+        result = asyncio.run(evaluate_tool_calls(
+            [{"tool": "route_feedback",
+              "arguments": {"category": "hours", "urgent": False}}],
+            [{"tool": "route_feedback", "arguments": {
+                "category": {"match_type": "exact", "value": "hours"}}}],
+        ))
+        self.assertTrue(result["passed"], result["reasoning"])
+        self.assertEqual(
+            result["tool_call_results"], [{"tool": "route_feedback", "passed": True}]
+        )
+
+    def test_evaluate_listed_argument_still_checked_beside_unlisted(self):
+        from calibrate_agent.llm.run_tests import evaluate_tool_calls
+
+        result = asyncio.run(evaluate_tool_calls(
+            [{"tool": "route_feedback",
+              "arguments": {"category": "billing", "urgent": False}}],
+            [{"tool": "route_feedback", "arguments": {"category": "hours"}}],
+        ))
+        self.assertFalse(result["passed"])
+        self.assertIn("category", result["reasoning"])
+        self.assertNotIn("urgent", result["reasoning"])
+
+    def test_evaluate_exact_object_with_extra_key_fails(self):
+        from calibrate_agent.llm.run_tests import evaluate_tool_calls
+
+        result = asyncio.run(evaluate_tool_calls(
+            [{"tool": "a", "arguments": {"loc": {"city": "Paris", "zip": "75001"}}}],
+            [{"tool": "a", "arguments": {
+                "loc": {"match_type": "exact", "value": {"city": "Paris"}}}}],
+        ))
+        self.assertFalse(result["passed"])
+        self.assertIn("loc.zip: unexpected key", result["reasoning"])
+
+    def test_list_item_with_extra_key_fails(self):
+        from calibrate_agent.llm.run_tests import (
+            _tool_call_pair_mismatch,
+            evaluate_tool_calls,
+        )
+
+        actual = {"tool": "a", "arguments": {"items": [{"id": 1, "qty": 2}]}}
+        expected = {"tool": "a", "arguments": {"items": [{"id": 1}]}}
+        self.assertIn("items", _tool_call_pair_mismatch(actual, expected))
+        result = asyncio.run(evaluate_tool_calls([actual], [expected]))
+        self.assertFalse(result["passed"])
 
     def test_pair_args_mismatch_mixed_key_types_no_crash(self):
         from calibrate_agent.llm.run_tests import _tool_call_arguments_diff_lines

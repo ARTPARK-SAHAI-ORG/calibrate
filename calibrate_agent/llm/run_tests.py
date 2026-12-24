@@ -751,7 +751,7 @@ def _tool_call_argument_value_mismatch_line(key_path: str, expected, actual) -> 
 
 
 def _tool_call_arguments_diff_lines(
-    expected: dict, actual: dict, prefix: str = ""
+    expected: dict, actual: dict, prefix: str = "", *, allow_extra_keys: bool = True
 ) -> List[str]:
     """List per-field mismatch lines for two argument dicts (recursive).
 
@@ -761,7 +761,15 @@ def _tool_call_arguments_diff_lines(
     :func:`_collect_arg_diffs` with criteria interpretation disabled.
     """
     lines: List[str] = []
-    _collect_arg_diffs(expected, actual, prefix, lines, [], criteria_aware=False)
+    _collect_arg_diffs(
+        expected,
+        actual,
+        prefix,
+        lines,
+        [],
+        criteria_aware=False,
+        allow_extra_keys=allow_extra_keys,
+    )
     return lines
 
 
@@ -936,6 +944,7 @@ def _collect_arg_diffs(
     *,
     criteria_aware: bool = True,
     records: Optional[List[dict]] = None,
+    allow_extra_keys: bool = True,
 ) -> None:
     """Recursively diff expected vs. actual argument dicts.
 
@@ -964,11 +973,17 @@ def _collect_arg_diffs(
     and also linked into ``judge_jobs`` so the verdict can be filled in after the
     concurrent judging completes. Nested objects contribute their leaves' records
     (the container itself gets none).
+
+    A key in ``actual`` that ``expected`` does not list is ignored: a test checks
+    only the arguments it lists. ``allow_extra_keys=False`` fails such a key
+    instead, for the value of an ``exact`` spec, which must match as a whole.
     """
     for key in _sorted_union_dict_keys(expected, actual):
         path = f"{prefix}.{key}" if prefix else key
         in_act = key in actual
         if key not in expected:
+            if allow_extra_keys:
+                continue
             _record_failure(
                 path,
                 f"unexpected key in actual output (value={actual[key]!r})",
@@ -1029,7 +1044,9 @@ def _collect_arg_diffs(
             if spec is not None:
                 # exact spec → compare its value literally (specs inside an
                 # exact value are not re-interpreted)
-                sub_lines = _tool_call_arguments_diff_lines(ev, av, path)
+                sub_lines = _tool_call_arguments_diff_lines(
+                    ev, av, path, allow_extra_keys=False
+                )
                 lines.extend(sub_lines)
                 if records is not None:
                     records.append(
@@ -1051,6 +1068,7 @@ def _collect_arg_diffs(
                     judge_jobs,
                     criteria_aware=criteria_aware,
                     records=records,
+                    allow_extra_keys=allow_extra_keys,
                 )
             continue
         _record_failure(path, _value_mismatch_detail(ev, av), lines, records)
