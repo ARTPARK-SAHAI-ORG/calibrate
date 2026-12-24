@@ -909,7 +909,7 @@
                 "type": "null"
               }
             ],
-            "description": "Human annotations to seed, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the judgement in `value`, a bool for binary or a number for rating, with optional `reasoning`. Requires `annotator_id`",
+            "description": "Human annotations to seed, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the judgement in `value`, a bool for binary or one of the scale's numbers for rating, with optional `reasoning`. Requires `annotator_id`",
             "examples": [
               {
                 "f47ac10b-58cc-4372-a567-0e02b2c3d479": {
@@ -2279,27 +2279,45 @@
             ]
           },
           "comments_enabled": {
-            "type": "boolean",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Comments Enabled",
-            "description": "When `true`, the labelling form lets the annotator leave a comment on each item",
-            "default": true
+            "description": "When `true`, the labelling form lets the annotator leave a comment on each item. Omit to use the workspace's default"
           },
           "show_rating_scores": {
-            "type": "boolean",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Show Rating Scores",
-            "description": "When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only",
-            "default": true
+            "description": "When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only. Omit to use the workspace's default"
           },
           "reasoning_mode": {
-            "type": "string",
-            "enum": [
-              "optional",
-              "required",
-              "hidden"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "optional",
+                  "required",
+                  "hidden"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ],
             "title": "Reasoning Mode",
-            "description": "How the labelling form treats the reasoning box on each judgement. `optional` shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out",
-            "default": "optional"
+            "description": "How the labelling form treats the reasoning box on each judgement. `optional` shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out. Omit to use the workspace's default"
           },
           "evaluator_reasoning_modes": {
             "anyOf": [
