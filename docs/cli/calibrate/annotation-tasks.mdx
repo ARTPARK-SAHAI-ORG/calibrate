@@ -180,7 +180,7 @@ calibrate annotation-tasks get-summary [flags]
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `-c, --compact` | rows.payload | — | Return a compact response that omits heavy detail fields (rows.payload, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`), keeping only the lightweight decision fields. Omit for full detail |
+| `-c, --compact` | rows.payload | — | Return a compact response that omits heavy detail fields (rows.payload, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`, `cannot_rate_items`), keeping only the lightweight decision fields. Omit for full detail |
 | `--date-field` | start | — | Which date start and `end` apply to: |
 | `--disagreement-only` | — | — | When true, keep only rows where the evaluator disagreed with at least one annotator |
 | `-e, --end` | string | — | Return only rows or answers dated before this time (ISO 8601). A time with no timezone is read as UTC. Omit for no latest date |

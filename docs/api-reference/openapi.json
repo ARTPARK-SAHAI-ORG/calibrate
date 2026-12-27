@@ -5178,6 +5178,23 @@
             ],
             "description": "Annotator comments, keyed by item ID"
           },
+          "cannot_rate_items": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Items an annotator marked as ones they cannot rate, keyed by item ID, then annotator ID, with the reason they gave. That annotator's labels on the item are left out of `rows` and of every agreement number"
+          },
           "pagination": {
             "$ref": "#/components/schemas/PaginationMeta",
             "description": "Where this page sits in the full item list"
@@ -10661,11 +10678,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`), keeping only the lightweight decision fields. Omit for full detail",
+              "description": "Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`, `cannot_rate_items`), keeping only the lightweight decision fields. Omit for full detail",
               "default": false,
               "title": "Compact"
             },
-            "description": "Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`), keeping only the lightweight decision fields. Omit for full detail"
+            "description": "Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`, `cannot_rate_items`), keeping only the lightweight decision fields. Omit for full detail"
           }
         ],
         "responses": {

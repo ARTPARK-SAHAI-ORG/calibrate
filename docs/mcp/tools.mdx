@@ -485,7 +485,7 @@ Get a paginated summary table for a task, with each item's evaluator values and 
 | `order` | string | No | Sort direction |
 | `limit` | integer | No | Maximum number of items to return |
 | `offset` | integer | No | Number of items to skip before returning results |
-| `compact` | boolean | No | Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`), keeping only the lightweight decision fields. Omit for full detail |
+| `compact` | boolean | No | Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`, `cannot_rate_items`), keeping only the lightweight decision fields. Omit for full detail |
 
 See **GET /annotation-tasks/&#123;task_uuid&#125;/summary** in the [API reference](/api-reference/introduction) tab for the full schema.
 
