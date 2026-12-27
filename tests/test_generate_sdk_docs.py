@@ -85,3 +85,19 @@ def test_examples_section_includes_learn_more_link() -> None:
     ]
     page = render_method_page(_ROUTE, _DOC, examples)
     assert "[Agent connections](/core-concepts/agent-connections)" in page
+
+
+def test_hand_written_text_is_added_to_the_end_of_its_page(tmp_path, monkeypatch) -> None:
+    import generate_sdk_docs as g
+
+    monkeypatch.setattr(g, "SDK_ROOT", tmp_path / "sdk")
+    monkeypatch.setattr(g, "SDK_TEMPLATES", tmp_path / "templates")
+    (tmp_path / "templates" / "agents").mkdir(parents=True)
+    (tmp_path / "templates" / "agents" / "create.mdx").write_text("\n## Extra\n\nHand-written.\n\n")
+    other = SdkRoute("GET", "/agents", "agents", "list", "Agents", "List agents")
+
+    g.write_sdk_pages([(_ROUTE, _DOC), (other, _DOC)], {})
+
+    page = (tmp_path / "sdk" / "agents" / "create.mdx").read_text()
+    assert page.endswith("tab.\n\n## Extra\n\nHand-written.\n")
+    assert "Hand-written" not in (tmp_path / "sdk" / "agents" / "list.mdx").read_text()

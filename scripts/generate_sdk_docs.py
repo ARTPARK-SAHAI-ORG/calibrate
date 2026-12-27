@@ -27,7 +27,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SDK_TAB_NAME = "Python SDK"
 DOCS_JSON = REPO_ROOT / "docs" / "docs.json"
 SDK_ROOT = REPO_ROOT / "docs" / "sdk"
-OVERVIEW_TEMPLATE = REPO_ROOT / "docs" / "templates" / "sdk" / "overview.mdx"
+SDK_TEMPLATES = REPO_ROOT / "docs" / "templates" / "sdk"
+OVERVIEW_TEMPLATE = SDK_TEMPLATES / "overview.mdx"
 OVERVIEW_OUTPUT = SDK_ROOT / "overview.mdx"
 
 
@@ -133,12 +134,17 @@ def write_sdk_pages(
 ) -> list[str]:
     written: list[str] = []
     for route, doc in paired:
-        out = SDK_ROOT / route.sdk_group.replace("_", "-") / f"{route.sdk_method}.mdx"
+        rel = Path(route.sdk_group.replace("_", "-")) / f"{route.sdk_method}.mdx"
+        out = SDK_ROOT / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         examples = _examples_for_route(route, openapi)
-        out.write_text(
-            render_method_page(route, doc, examples), encoding="utf-8"
-        )
+        page = render_method_page(route, doc, examples)
+        # Hand-written text for a page lives at the same path under
+        # docs/templates/sdk/ and is added to the end on every run.
+        extra = SDK_TEMPLATES / rel
+        if extra.is_file():
+            page = f"{page.rstrip()}\n\n{extra.read_text(encoding='utf-8').strip()}\n"
+        out.write_text(page, encoding="utf-8")
         written.append(route.doc_slug)
     return written
 

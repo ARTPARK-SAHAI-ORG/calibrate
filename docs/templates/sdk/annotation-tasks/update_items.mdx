@@ -1,0 +1,47 @@
+## Change the image, video or voice note in a message
+
+`update_items` replaces the whole payload of an item. Put a new file in a message with `item_file`, which reads it from your computer:
+
+```python
+from calibrate import Calibrate
+from calibrate.item_files import item_file
+
+client = Calibrate(
+    api_key="your_api_key",
+)
+
+client.annotation_tasks.update_items(
+    task_uuid="f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    updates=[
+        {
+            "uuid": "0b3c8f2e-6d1a-4e5b-9c7d-2f8a1b4e6c90",
+            "payload": {
+                "name": "fever-1",
+                "transcript": [
+                    {
+                        "role": "user",
+                        "content": "My baby has had a fever since last night",
+                        "file": item_file("fever.mp3"),
+                    },
+                    {"role": "assistant", "content": "Please take your baby to a doctor today."},
+                ],
+            },
+        }
+    ],
+)
+```
+
+To keep a file the item already has, send its `file` back as you read it:
+
+```json
+{
+  "role": "user",
+  "content": "She has had this since yesterday",
+  "file": {
+    "type": "image",
+    "path": "annotation-files/4f1c2a9e-7b3d-4e8a-9f6c-1d2e3a4b5c6d/8e7f6a5b-4c3d-2e1f-0a9b-8c7d6e5f4a3b.jpg"
+  }
+}
+```
+
+To remove a file, leave `file` out of the message.
