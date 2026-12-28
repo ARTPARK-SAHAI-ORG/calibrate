@@ -60,6 +60,10 @@ git config core.hooksPath .githooks
 
 Every contributor needs to run it once.
 
+### Docs
+
+- A pull request that changes `calibrate_agent/` must also change `docs/`, or have a `Docs:` line in its description (see `.github/pull_request_template.md`). `Docs: draft` makes a bot write the docs after the merge and open a pull request with them.
+
 ## Citation
 
 If you use Calibrate in your work, please cite it:

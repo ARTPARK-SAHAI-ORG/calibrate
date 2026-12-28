@@ -1,0 +1,244 @@
+name: Docs draft
+
+# Drafts the docs for a merged change and opens a pull request with them.
+# The frontend sends docs-draft after a merge; the backend sends it after a
+# production release. A pull request in this repo asks for it with "Docs: draft".
+on:
+  repository_dispatch:
+    types: [docs-draft]
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths: ["calibrate_agent/**"]
+
+permissions:
+  contents: read
+  pull-requests: read
+  id-token: write
+
+jobs:
+  draft:
+    if: >-
+      github.event_name == 'repository_dispatch' ||
+      (github.event.pull_request.merged && contains(github.event.pull_request.body, 'Docs: draft'))
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.open.outputs.changed }}
+      pages: ${{ steps.open.outputs.pages }}
+      branch: ${{ steps.source.outputs.branch }}
+    steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.SYNC_APP_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Read the source pull request
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          DISPATCH_REPO: ${{ github.event.client_payload.repo }}
+          DISPATCH_PR: ${{ github.event.client_payload.pr }}
+          THIS_PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$EVENT" = repository_dispatch ]; then repo=$DISPATCH_REPO pr=$DISPATCH_PR; else repo=$GITHUB_REPOSITORY pr=$THIS_PR; fi
+          repo="ARTPARK-SAHAI-ORG/${repo#ARTPARK-SAHAI-ORG/}"
+          case "$repo" in
+            ARTPARK-SAHAI-ORG/calibrate|ARTPARK-SAHAI-ORG/calibrate-frontend|ARTPARK-SAHAI-ORG/calibrate-backend) ;;
+            *) echo "Drafts are made only for calibrate, calibrate-frontend and calibrate-backend, not $repo."; exit 1 ;;
+          esac
+          [[ "$pr" =~ ^[0-9]+$ ]] || { echo "The pull request number is missing or wrong: $pr"; exit 1; }
+          mkdir -p .docs-draft
+          gh pr view "$pr" --repo "$repo" --json title,url,body,mergeCommitSha > .docs-draft/source.json
+          gh pr diff "$pr" --repo "$repo" > .docs-draft/source.diff
+          jq -r '"# \(.title)\n\n\(.url)\n\n\(.body // "")"' .docs-draft/source.json > .docs-draft/source.md
+          {
+            echo "repo=$repo"
+            echo "pr=$pr"
+            echo "sha=$(jq -r .mergeCommitSha .docs-draft/source.json)"
+            echo "branch=docs-draft/${repo#*/}-$pr"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the source code as merged
+        if: steps.source.outputs.repo != github.repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.source.outputs.repo }}
+          ref: ${{ steps.source.outputs.sha }}
+          path: .docs-draft/source
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Draft the docs
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          display_report: false
+          claude_args: '--allowedTools "Read,Write,Edit,Glob,Grep,Bash(git add:*),Bash(git diff:*),Bash(python scripts/check_docs_style.py:*),Bash(python scripts/check_ui_labels.py:*)"'
+          prompt: |
+            A pull request was merged in ${{ steps.source.outputs.repo }}. Update the docs in this repository to match it.
+
+            - .docs-draft/source.md has its title, link and description.
+            - .docs-draft/source.diff has its changes.
+            - .docs-draft/source/ has that repository's code as merged. When the repository is this one, read the code here instead.
+
+            1. Read DOCS_STYLE.md. Every rule in it applies to every line you write.
+            2. Read the description and the changes. Work out what a person using Calibrate now sees or does differently.
+            3. Find the pages under docs/ that describe it. Leave the generated pages that DOCS_STYLE.md lists alone.
+            4. Edit those pages so they match the change. Change only what the change makes wrong or missing. Leave the rest of the text as it is.
+            5. Run: git add docs
+               Then run: python scripts/check_docs_style.py --staged
+               Fix every line it reports, then run both again.
+            6. Only when the repository is calibrate-frontend, run:
+               python scripts/check_ui_labels.py --frontend .docs-draft/source <each page you changed>
+               Fix every label it reports, using the exact words the app shows.
+            7. Write .docs-draft/notes.md with one line per page you changed: the page's path, then what you changed on it in a few plain words.
+
+            If the change needs no docs change, change no page, and write one line in .docs-draft/notes.md saying why.
+            Change no file outside docs/ apart from .docs-draft/notes.md.
+
+      - name: Open the pull request
+        id: open
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: ${{ steps.source.outputs.branch }}
+          RELEASE: ${{ github.event.client_payload.release }}
+        run: |
+          title=$(jq -r .title .docs-draft/source.json)
+          url=$(jq -r .url .docs-draft/source.json)
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No docs page was changed."
+            cat .docs-draft/notes.md 2>/dev/null || true
+            exit 0
+          fi
+          pages=$(git diff --cached --name-only -- 'docs/*.mdx' | sed 's|^docs/||; s|\.mdx$||' | paste -sd, -)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Docs: $title" -m "$url"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Drafted from $url"
+            if [ -n "$RELEASE" ]; then echo ""; echo "Released in $RELEASE."; fi
+            echo ""
+            echo "A bot wrote these changes. Read every changed page before you merge."
+            echo ""
+            echo "## Pages changed"
+            echo ""
+            cat .docs-draft/notes.md 2>/dev/null || echo "The bot left no notes."
+            echo ""
+            echo "The videos of these pages are recorded again in a second job, which adds its own commit to this branch."
+          } > .docs-draft/body.md
+          gh pr view "$BRANCH" > /dev/null 2>&1 || gh pr create --base main --head "$BRANCH" --title "Docs: $title" --body-file .docs-draft/body.md
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+
+  # Its own job, so a recording that fails never loses the drafted text.
+  videos:
+    needs: draft
+    if: needs.draft.outputs.changed == 'true' && needs.draft.outputs.pages != ''
+    runs-on: ubuntu-latest
+    env:
+      AUTH_SECRET: ci-placeholder-secret-not-used
+      GOOGLE_CLIENT_ID: ci-placeholder
+      GOOGLE_CLIENT_SECRET: ci-placeholder
+      CALIBRATE_BACKEND_DIR: ${{ github.workspace }}/backend
+      PAGES: ${{ needs.draft.outputs.pages }}
+    steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.SYNC_APP_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+
+      - name: Checkout the draft
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.draft.outputs.branch }}
+          token: ${{ steps.app-token.outputs.token }}
+          path: docs-repo
+
+      - name: Checkout the frontend
+        uses: actions/checkout@v4
+        with:
+          repository: ARTPARK-SAHAI-ORG/calibrate-frontend
+          path: frontend
+
+      - name: Checkout the backend
+        uses: actions/checkout@v4
+        with:
+          repository: ARTPARK-SAHAI-ORG/calibrate-backend
+          path: backend
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install the frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Install ffmpeg and the backend's system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libasound2-dev
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+
+      - name: Install the backend
+        working-directory: backend
+        run: uv sync --frozen
+
+      - name: Pick the videos of the changed pages
+        id: pick
+        run: |
+          # videos.ts lists each video's file name, then the docs page it is on.
+          # A file name with a ${...} in it is built from its page, so the page
+          # name with dashes is added for each page too.
+          only=$(awk -v pages=",$PAGES," '
+            /^ *file: /{ f=$2 }
+            /^ *page: /{ p=$2; gsub(/[",`]/, "", f); gsub(/[",`]/, "", p); if (index(pages, "," p ",")) print f }
+          ' frontend/e2e/docs-screenshots/videos.ts; tr , '\n' <<<"$PAGES" | tr / -)
+          only=$(sort -u <<<"$only" | paste -sd, -)
+          echo "Recording: $only"
+          echo "only=$only" >> "$GITHUB_OUTPUT"
+
+      - name: Record the videos
+        working-directory: frontend
+        env:
+          DOCS_VIDEOS_ONLY: ${{ steps.pick.outputs.only }}
+        run: npm run docs:videos
+
+      - name: Commit the videos
+        run: |
+          python3 - <<'PY'
+          import json, os, shutil
+          pages = os.environ["PAGES"].split(",")
+          for v in json.load(open("frontend/docs-videos/manifest.json")):
+              if v["page"] in pages:
+                  shutil.copy(f"frontend/docs-videos/{v['file']}", f"docs-repo/docs/videos/{v['file']}")
+                  print("Copied", v["file"])
+          PY
+          cd docs-repo
+          git add docs/videos
+          if git diff --cached --quiet; then echo "No video was recorded for these pages."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record the videos of the changed pages again"
+          git push origin HEAD
