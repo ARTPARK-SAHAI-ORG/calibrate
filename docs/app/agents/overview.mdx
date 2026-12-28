@@ -6,7 +6,7 @@ description: "What an agent is in Calibrate, how to create one, and the tabs on 
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-overview.mp4"></video>
 
-An agent is the AI you want to test. In these docs the agent is a maths tutor for class 6 students. It explains one step at a time and replies in English or Hindi.
+An agent is the AI you want to test. In these docs the agent is a math tutor for class 6 students. It explains one step at a time and replies in English or Hindi.
 
 You add the agent to Calibrate once. Then you write tests for it, run them, compare models, and run simulated conversations with it.
 
@@ -15,7 +15,7 @@ You add the agent to Calibrate once. Then you write tests for it, run them, comp
 From the sidebar, click **Agents**. The list shows every agent in your workspace.
 
 <Frame>
-  <img src="/images/app/agents-list.png" alt="The Agents page listing the Maths homework tutor and Maths homework tutor (connected)" />
+  <img src="/images/app/agents-list.png" alt="The Agents page listing the Math homework tutor and Math homework tutor (connected)" />
 </Frame>
 
 The **Type** column shows how each agent was set up. **Agent** means it was built in Calibrate. **Connection** means Calibrate calls your own agent at its URL.
@@ -46,11 +46,11 @@ There are two ways to set up an agent:
 To create the agent:
 
 1. From the sidebar, click **Agents**, then click **New agent**.
-2. Under **Agent name**, type a name, such as `Maths homework tutor`.
+2. Under **Agent name**, type a name, such as `Math homework tutor`.
 3. Under **Setup**, pick **Build your agent in Calibrate** or **Connect your existing agent**.
 4. Click **Next**.
 5. Under **What does your agent do?**, pick one:
-   - **Conversation**: your agent has a conversation with a user. The maths tutor is this kind.
+   - **Conversation**: your agent has a conversation with a user. The math tutor is this kind.
    - **Basic**: the agent takes an input and generates an output.
 6. Click **Create**.
 
@@ -106,11 +106,11 @@ curl -X POST https://api.calibrate.artpark.ai/agents \
   -H "X-API-Key: <your API key>" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Maths homework tutor",
+    "name": "Math homework tutor",
     "type": "agent",
     "interaction_type": "conversation",
     "config": {
-      "system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.",
+      "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
       "llm": {"model": "openai/gpt-4.1-mini"}
     }
   }'
@@ -149,11 +149,11 @@ from calibrate import Calibrate
 client = Calibrate(api_key="<your API key>")
 
 agent = client.agents.create(
-    name="Maths homework tutor",
+    name="Math homework tutor",
     type="agent",
     interaction_type="conversation",
     config={
-        "system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.",
+        "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
         "llm": {"model": "openai/gpt-4.1-mini"},
     },
 )
@@ -169,10 +169,10 @@ See [Create agent](/sdk/agents/create) and [List agents](/sdk/agents/list) in th
 
 ```bash
 calibrate agents create --api-key-auth "<your API key>" \
-  --name "Maths homework tutor" \
+  --name "Math homework tutor" \
   --type agent \
   --interaction-type conversation \
-  --config-param '{"system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}}'
+  --config-param '{"system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}}'
 
 calibrate agents list --api-key-auth "<your API key>"
 ```

@@ -1,6 +1,6 @@
 ---
 title: "Add tools to an agent"
-sidebarTitle: "Add tools"
+sidebarTitle: "Tools"
 description: "Let your agent save details from the conversation or call an outside service"
 ---
 
@@ -11,7 +11,7 @@ A tool is something your agent can call during a conversation. Calibrate has two
 - **Structured output tool**: the agent pulls set details out of the conversation, in a format you define.
 - **Webhook tool**: the agent calls an outside web address to do something or look something up.
 
-This page adds two tools to the Maths homework tutor:
+This page adds two tools to the Math homework tutor:
 
 - `save_progress`, a structured output tool that saves which topic the student practised and whether they solved the question.
 - `get_practice_question`, a webhook tool that fetches one practice question for a topic.
@@ -21,7 +21,7 @@ This page adds two tools to the Maths homework tutor:
 On the agent page, click the **Tools** tab.
 
 <Frame>
-  <img src="/images/app/agents-tools-tab.png" alt="The Tools tab of the Maths homework tutor, listing get_practice_question and save_progress" />
+  <img src="/images/app/agents-tools-tab.png" alt="The Tools tab of the Math homework tutor, listing get_practice_question and save_progress" />
 </Frame>
 
 - **Add tool** adds a tool that already exists in your workspace.
@@ -53,7 +53,7 @@ The tutor's two parameters:
 
 | Data type | Name | Description |
 | --- | --- | --- |
-| String | `topic` | The maths topic, for example fractions |
+| String | `topic` | The math topic, for example fractions |
 | Boolean | `solved` | True if the student reached the right answer |
 
 Click **Add tool**.
@@ -77,7 +77,7 @@ Fill in **Configuration**:
 Then fill in the parts of the request your web address needs:
 
 - **Headers**: values sent with every request, such as a key your service checks. Click **Add header** for each one.
-- **Query parameters**: details the LLM fills in and adds to the URL. Click **Add param** for each one. The tutor has one, `topic`, a **String** described as "The maths topic".
+- **Query parameters**: details the LLM fills in and adds to the URL. Click **Add param** for each one. The tutor has one, `topic`, a **String** described as "The math topic".
 - **Body parameters**: details the LLM fills in and sends in the request body. This section appears only for **POST**, **PUT** and **PATCH**.
 
 Click **Add tool**.

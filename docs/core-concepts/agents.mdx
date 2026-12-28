@@ -6,7 +6,7 @@ description: "Write the system prompt, pick the models, add a knowledge base and
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-agents.mp4"></video>
 
-Build your agent in Calibrate when you want to try a prompt and a model without running your own server. This page builds the Maths homework tutor.
+Build your agent in Calibrate when you want to try a prompt and a model without running your own server. This page builds the Math homework tutor.
 
 <Tip>
   Your agent already runs somewhere else? See [Connect your own
@@ -15,20 +15,20 @@ Build your agent in Calibrate when you want to try a prompt and a model without 
 
 ## Create the agent
 
-Create an agent named `Maths homework tutor`, with **Build your agent in Calibrate** and **Conversation**. See [Create an agent](/app/agents/overview#create-an-agent) for the steps.
+Create an agent named `Math homework tutor`, with **Build your agent in Calibrate** and **Conversation**. See [Create an agent](/app/agents/overview#create-an-agent) for the steps.
 
 The agent page opens on the **Agent** tab.
 
 ## Write the system prompt and pick the models
 
 <Frame>
-  <img src="/images/app/agents-agent-tab.png" alt="The Agent tab of the Maths homework tutor, with its system prompt on the left and the three model choices on the right" />
+  <img src="/images/app/agents-agent-tab.png" alt="The Agent tab of the Math homework tutor, with its system prompt on the left and the three model choices on the right" />
 </Frame>
 
 **System prompt** is where you tell the agent who it is and how to behave. The tutor's prompt is:
 
 ```text
-You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words. Reply in the language the student uses (English or Hindi). Never give the final answer straight away: ask the student to try the next step first. If the student is upset, encourage them before continuing.
+You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words. Reply in the language the student uses (English or Hindi). Never give the final answer straight away: ask the student to try the next step first. If the student is upset, encourage them before continuing.
 ```
 
 <Tip>
@@ -63,7 +63,7 @@ The agent uses the saved text from its next reply on.
 Click the **Settings** tab.
 
 <Frame>
-  <img src="/images/app/agents-settings.png" alt="The Settings tab of the Maths homework tutor" />
+  <img src="/images/app/agents-settings.png" alt="The Settings tab of the Math homework tutor" />
 </Frame>
 
 - **Agent speaks first**: turn this on if the agent should start the conversation. The tutor greets the student first.
@@ -106,7 +106,7 @@ curl -X PUT https://api.calibrate.artpark.ai/agents/<agent id> \
   -H "Content-Type: application/json" \
   -d '{
     "config": {
-      "system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.",
+      "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
       "llm": {"model": "openai/gpt-4.1-mini"},
       "stt": {"provider": "sarvam"},
       "tts": {"provider": "sarvam"},
@@ -129,7 +129,7 @@ client = Calibrate(api_key="<your API key>")
 client.agents.update(
     agent_uuid="<agent id>",
     config={
-        "system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.",
+        "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
         "llm": {"model": "openai/gpt-4.1-mini"},
         "stt": {"provider": "sarvam"},
         "tts": {"provider": "sarvam"},
@@ -147,7 +147,7 @@ See [Update agent](/sdk/agents/update) in the Python library reference.
 ```bash
 calibrate agents update --api-key-auth "<your API key>" \
   --agent-uuid <agent id> \
-  --config-param '{"system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}, "stt": {"provider": "sarvam"}, "tts": {"provider": "sarvam"}, "knowledge_base": {"text": "Class 6 covers fractions, decimals, ratios and basic geometry."}, "settings": {"agent_speaks_first": true, "max_assistant_turns": 50}, "talk_to_agent": {"messages_per_day": 100}}'
+  --config-param '{"system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}, "stt": {"provider": "sarvam"}, "tts": {"provider": "sarvam"}, "knowledge_base": {"text": "Class 6 covers fractions, decimals, ratios and basic geometry."}, "settings": {"agent_speaks_first": true, "max_assistant_turns": 50}, "talk_to_agent": {"messages_per_day": 100}}'
 ```
 
 See [Update agent](/cli/calibrate/agents#update-agent) in the CLI reference.

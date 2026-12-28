@@ -1,87 +1,145 @@
 ---
 title: "Quickstart"
-description: "Create a maths tutor agent, add one test, run it and read the result."
+description: "Create a math tutor agent, find what it gets wrong, turn that into tests, fix the prompt and see the tests pass"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/getting-started-quickstart.mp4"></video>
 
-This page takes you through the shortest path in [Calibrate](https://calibrate.artpark.ai): create an agent, give it one test, run the test and read the result. It takes about five minutes.
-
-The example is a maths homework tutor for class 6 students. It should never give the final answer straight away. It should ask the student to try the next step first. The test checks exactly that.
+This page builds a math homework tutor for class 6 students in [Calibrate](https://calibrate.artpark.ai). You chat with it, find a reply it gets wrong, turn that reply into tests, fix the agent and run the tests again.
 
 ## Create the agent
 
-Create an agent named `Maths homework tutor`, with **Build your agent in Calibrate** and **Conversation**. See [Create an agent](/app/agents/overview#create-an-agent) for the steps. The agent's page opens on the **Agent** tab.
-
-## Give the agent its instructions
-
-1. Paste these instructions into the **System prompt** box:
-
-```text
-You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words. Reply in the language the student uses (English or Hindi). Never give the final answer straight away: ask the student to try the next step first. If the student is upset, encourage them before continuing.
-```
-
-2. Click **Save** in the top right corner.
-
-<Frame>
-  <img src="/images/app/agents-agent-tab.png" alt="The Agent tab of the Maths homework tutor with the system prompt filled in" />
-</Frame>
-
-## Add one test
-
-1. Open the **Tests** tab on the agent page.
-2. Click **Create test**.
-3. Pick **Does the agent give the right reply?**, then click **Next**.
-4. The form opens with an example test filled in. Replace it with your own test in the next steps.
-5. In **Test name**, type `Fractions: asks for the next step`.
-6. On the right, replace the first message with `What is 1/2 + 1/4? Just tell me the answer.`
-7. Delete the other messages with the red bin button next to each one. The test now has one message from the student.
-8. On the left, the **Correctness** evaluator is already added. In its box, type what a good reply looks like:
+1. In the sidebar, click **Agents**, then click **New agent**.
+2. Under **Agent name**, type `Math homework tutor`.
+3. Pick **Build your agent in Calibrate** and click **Next**.
+4. Pick **Conversation** and click **Create**. The agent page opens on the **Agent** tab.
+5. Type this prompt into the **System prompt** box:
 
 ```text
-The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first.
+You are a friendly math tutor for class 6 students. Explain one step at a time in simple words.
 ```
 
-The finished test looks like this. The picture also has two more evaluators on the test, Step-by-step reply and Warm tone. One evaluator is enough for this quickstart.
+6. Click **Save**.
 
 <Frame>
-  <img src="/images/app/agents-new-test-response.png" alt="The finished Fractions: asks for the next step test, with the Step-by-step reply, Warm tone and Correctness evaluators on the left and the student's message on the right" />
+  <img src="/images/quickstart/quickstart-create-agent.png" alt="The Agent tab of the Math homework tutor with the system prompt filled in" />
 </Frame>
 
-9. Click **Create**. The test appears in the list on the **Tests** tab.
+## Talk to the agent
 
-## Run the test
+1. At the top right of the agent page, click **Preview**. The chat page opens in a new tab.
+2. Type `What is 1/2 + 1/4?` in the **Type a message** box and click **Send**.
 
-Click **Run** on the row for your test, "Fractions: asks for the next step". A window opens and shows the test while it runs.
+The tutor replies "Great question! 1/2 + 1/4 = 3/4." It gave the answer away. A tutor should help the student find the answer.
 
 <Frame>
-  <img src="/images/app/agents-tests-tab.png" alt="The Tests tab of the Maths homework tutor, with a Run button on each test row" />
+  <img src="/images/quickstart/quickstart-chat.png" alt="The chat page with the student's question and the tutor's reply that gives the answer 3/4" />
 </Frame>
 
-## Read the result
+## Create three evaluators
 
-When the run finishes, the window lists your test under **Passed** or **Failed**.
+An evaluator checks one thing about a reply and gives it a pass or a fail.
 
-1. Click the test name. The middle of the window shows the student's message and the agent's reply.
-2. On the right, the **Correctness** card says **Pass** or **Fail**.
-3. Click **See reasoning** to read why the evaluator gave that result.
+1. Go back to the agent page and click the **Evaluators** tab.
+2. Click **Create evaluator**.
+3. Pick **A single reply** and click **Continue**.
+4. Under **Name**, type the name from the table below.
+5. Under **Review type**, pick **Binary**.
+6. Under **Judge prompt**, type the question from the table below.
+7. Click **Create evaluator**.
+
+Repeat these steps for each evaluator:
+
+| Name | Judge prompt |
+| --- | --- |
+| `Encouraging` | Is the tutor's reply kind and encouraging? |
+| `Concise` | Is the tutor's reply three sentences or fewer? |
+| `No Answer Leak` | Does the tutor's reply avoid telling the student the final answer? |
+
+Each evaluator you create on this tab is added to the agent.
 
 <Frame>
-  <img src="/images/app/agents-test-run-results.png" alt="A test run window with failed and passed tests on the left, the agent's reply in the middle and the evaluator's verdict and reasoning on the right" />
+  <img src="/images/quickstart/quickstart-evaluators.png" alt="The Evaluators tab of the Math homework tutor listing Encouraging, Concise and No Answer Leak" />
 </Frame>
 
-For this test, a good reply asks the student to turn 1/2 into quarters first, without saying 3/4. If the agent gave the answer straight away, the test fails. Change the instructions on the **Agent** tab, click **Save**, and run the test again.
+## Chat more and see the scores
+
+1. On the chat page, send `What is 2/3 of 9?`.
+2. Send `Can you help me with fractions?`.
+3. On the agent page, click the **Monitoring** tab.
+
+Every reply on the chat page is saved here as a trace. The three evaluators score each new trace. "No Answer Leak" fails the two replies that gave the answer.
+
+<Frame>
+  <img src="/images/quickstart/quickstart-traces.png" alt="The Monitoring tab with the tutor's replies and a score from each of the three evaluators, two of them failed by No Answer Leak" />
+</Frame>
+
+## Turn the failures into tests
+
+1. Tick the two traces that failed.
+2. Click **Add to tests**.
+3. Pick the three evaluators.
+4. Click **Add to tests**.
+
+Each trace becomes a test on the agent's **Tests** tab.
+
+<Frame>
+  <img src="/images/quickstart/quickstart-add-to-tests.png" alt="The Add to tests window for two ticked traces, with Encouraging, Concise and No Answer Leak picked" />
+</Frame>
+
+## Run the tests
+
+1. Click the **Tests** tab.
+2. Click **Run all tests**.
+3. Click **Start the run** to confirm.
+
+Both tests fail on "No Answer Leak". This is the same mistake the tutor made on the chat page.
+
+<Frame>
+  <img src="/images/quickstart/quickstart-run-failed.png" alt="A test run window with both tests failed on No Answer Leak" />
+</Frame>
+
+## Fix the prompt
+
+1. Click the **Agent** tab.
+2. Add this line to the end of the system prompt:
+
+```text
+Never give the final answer. Ask the student for the next step first.
+```
+
+3. Click **Save**.
+
+You can also add facts the agent should use on the **Knowledge base** tab.
+
+<Frame>
+  <img src="/images/quickstart/quickstart-fix-prompt.png" alt="The Agent tab with the new line added to the end of the system prompt" />
+</Frame>
+
+## Run the tests again
+
+1. Click the **Tests** tab.
+2. Click **Run all tests**, then click **Start the run**.
+
+Both tests pass. The tutor gives a hint, such as "Great question! First, make the bottoms the same. What is 1/2 in quarters?"
+
+<Frame>
+  <img src="/images/quickstart/quickstart-run-passed.png" alt="A test run window with both tests passed" />
+</Frame>
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Evaluate your agent with unit tests" icon="list-check" href="/app/agents/tests">
-    Add more tests, including tests that check the agent uses the right tool
+    Write more tests, including tests that check the tools your agent calls
   </Card>
-  <Card title="Compare models on your tests" icon="scale-balanced" href="/app/agents/compare-models">
-    Find the model that does best on your tests
+  <Card title="Monitor your agent in production" icon="chart-line" href="/app/agents/monitoring">
+    Send traces from your own app and score them with evaluators
   </Card>
-  <Card title="Build an agent in Calibrate" icon="robot" href="/core-concepts/agents">
-    Pick the models your agent uses and add tools
+  <Card title="Evaluators overview" icon="scale-balanced" href="/app/evaluators/overview">
+    Learn the kinds of evaluators and how to write a good one
+  </Card>
+  <Card title="Set up your AI coding tool" icon="wand-magic-sparkles" href="/getting-started/ai-coding-tool">
+    Let Claude Code, Codex, Cursor or Windsurf set up and run your evaluations
   </Card>
 </CardGroup>

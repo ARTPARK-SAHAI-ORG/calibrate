@@ -7,7 +7,7 @@ description: "Point Calibrate at the agent you already run so you can test it, c
 
 If your agent already runs on your own server, you can connect it to Calibrate. Calibrate then sends it messages to run tests, model comparisons and simulations. You do not rebuild the agent in Calibrate.
 
-This page connects a copy of the Maths homework tutor that runs at `https://example.org/tutor/chat`.
+This page connects a copy of the Math homework tutor that runs at `https://example.org/tutor/chat`.
 
 <Tip>
   No agent of your own yet? See [Build an agent in
@@ -177,7 +177,7 @@ Create an agent with **Connect your existing agent**. Pick **Conversation**, or 
 On the agent page, click the **Connection** tab.
 
 <Frame>
-  <img src="/images/app/agents-connection-verified.png" alt="The Connection tab of the Maths homework tutor (connected), with its URL filled in and the connection check showing Verified" />
+  <img src="/images/app/agents-connection-verified.png" alt="The Connection tab of the Math homework tutor (connected), with its URL filled in and the connection check showing Verified" />
 </Frame>
 
 1. **Agent URL** (required): the web address of your agent's route, for example `https://example.org/tutor/chat`. Calibrate sends a `POST` request here.
@@ -245,7 +245,7 @@ curl -X POST https://api.calibrate.artpark.ai/agents \
   -H "X-API-Key: <your API key>" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Maths homework tutor (connected)",
+    "name": "Math homework tutor (connected)",
     "type": "connection",
     "interaction_type": "conversation",
     "config": {"agent_url": "https://example.org/tutor/chat"}
@@ -286,7 +286,7 @@ from calibrate import Calibrate
 client = Calibrate(api_key="<your API key>")
 
 agent = client.agents.create(
-    name="Maths homework tutor (connected)",
+    name="Math homework tutor (connected)",
     type="connection",
     interaction_type="conversation",
     config={"agent_url": "https://example.org/tutor/chat"},
@@ -302,7 +302,7 @@ See [Create agent](/sdk/agents/create) and [Verify agent connection](/sdk/agents
 
 ```bash
 calibrate agents create --api-key-auth "<your API key>" \
-  --name "Maths homework tutor (connected)" \
+  --name "Math homework tutor (connected)" \
   --type connection \
   --interaction-type conversation \
   --config-param '{"agent_url": "https://example.org/tutor/chat"}'

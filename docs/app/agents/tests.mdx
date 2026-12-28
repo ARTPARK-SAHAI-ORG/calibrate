@@ -9,18 +9,18 @@ A unit test is one short conversation and a check on what your agent does next. 
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-tests.mp4"></video>
 
-This section writes tests for the Maths homework tutor, such as "Fractions: asks for the next step".
+This section writes tests for the Math homework tutor, such as "Fractions: asks for the next step".
 
 ### Open the Tests tab
 
 1. In the sidebar, click **Agents**.
-2. Click "Maths homework tutor".
+2. Click "Math homework tutor".
 3. Click the **Tests** tab.
 
 The tab lists every test linked to the agent. Use **Search tests** to find one by name. Use the **Type** filter to show only one kind of test: **Conversation reply** (**Agent Response** on a **Basic** agent) or **Tool call**.
 
 <Frame>
-  <img src="/images/app/agents-tests-tab.png" alt="The Tests tab of the Maths homework tutor with four tests, and the Run all tests, Compare models, Create test and Bulk upload buttons" />
+  <img src="/images/app/agents-tests-tab.png" alt="The Tests tab of the Math homework tutor with four tests, and the Run all tests, Compare models, Create test and Bulk upload buttons" />
 </Frame>
 
 Each row has three buttons:
@@ -77,7 +77,7 @@ The form opens with a sample test already filled in. Replace it with your own te
 
 ### Create a test that checks a tool call
 
-The Maths homework tutor has a tool called `save_progress`. It should call it when the student solves a question.
+The Math homework tutor has a tool called `save_progress`. It should call it when the student solves a question.
 
 1. On the **Tests** tab, click **Create test**.
 2. Pick **Does the agent use the right tool?** and click **Next**.
@@ -160,11 +160,11 @@ Tests you upload from the agent's **Tests** tab are linked to that agent.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-tests-run-unit-tests.mp4"></video>
 
-This section runs the four tests of the Maths homework tutor and reads the results.
+This section runs the four tests of the Math homework tutor and reads the results.
 
 ### Run your tests
 
-1. In the sidebar, click **Agents**, then click "Maths homework tutor".
+1. In the sidebar, click **Agents**, then click "Math homework tutor".
 2. Click the **Tests** tab.
 3. Click **Run all tests**.
 4. Click **Start the run** to confirm.
@@ -198,7 +198,7 @@ The results window has three tabs:
 The middle shows the conversation and the agent's reply. The right side shows each evaluator with **Pass** or **Fail**. Click **See reasoning** to read why the evaluator gave that verdict.
 
 <Frame>
-  <img src="/images/app/agents-test-run-results.png" alt="A test run of the Maths homework tutor with one failed test open, showing the agent's reply and the evaluator's reasoning" />
+  <img src="/images/app/agents-test-run-results.png" alt="A test run of the Math homework tutor with one failed test open, showing the agent's reply and the evaluator's reasoning" />
 </Frame>
 
 In this run, the tutor replied "Let's look at question 1 again. Write 2/3 as sixths." The evaluator failed it because the tutor did not first comfort the upset student.
@@ -235,7 +235,7 @@ After you change the agent, click the circular arrow (**Rerun**) at the top of t
 Every run is kept on the agent's **Evaluations** tab. Click a run there to open its results.
 
 <Frame>
-  <img src="/images/app/agents-evaluations-tab.png" alt="The Evaluations tab of the Maths homework tutor listing Model comparison 1 and Evaluation run 1 with their pass rates, tests, models and evaluators" />
+  <img src="/images/app/agents-evaluations-tab.png" alt="The Evaluations tab of the Math homework tutor listing Model comparison 1 and Evaluation run 1 with their pass rates, tests, models and evaluators" />
 </Frame>
 
 ### Delete a run
