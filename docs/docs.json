@@ -98,7 +98,6 @@
           {
             "group": "Reference",
             "pages": [
-              "reference/account",
               "reference/product-tour",
               "reference/learning-resources",
               "reference/github-actions"
@@ -504,8 +503,12 @@
   },
   "redirects": [
     {
+      "source": "/reference/account",
+      "destination": "/getting-started/introduction"
+    },
+    {
       "source": "/getting-started/create-account",
-      "destination": "/reference/account"
+      "destination": "/getting-started/introduction"
     },
     {
       "source": "/quickstart/text-to-text",
