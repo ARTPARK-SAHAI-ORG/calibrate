@@ -860,6 +860,22 @@
                 "name": "case-002"
               },
               {
+                "name": "photo-001",
+                "transcript": [
+                  {
+                    "content": "She has had this since yesterday",
+                    "file": {
+                      "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..."
+                    },
+                    "role": "user"
+                  },
+                  {
+                    "content": "Please take her to a doctor today.",
+                    "role": "assistant"
+                  }
+                ]
+              },
+              {
                 "input": "Summarize: the meeting is moved to 3pm.",
                 "name": "pair-001",
                 "output": "The meeting is now at 3pm."
@@ -2206,6 +2222,17 @@
               }
             ],
             "description": "Other forms of the same text, such as a translation or a human rewrite, keyed by the name annotators see for each. Shown to annotators only. Requires text in `content`"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemFile"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "File shown to annotators inside this message. For a voice note, put its transcript in `content`. Evaluators cannot run on an item with an image, a video, or a voice note without a transcript"
           }
         },
         "additionalProperties": true,
@@ -3776,6 +3803,70 @@
         ],
         "title": "InterAnnotatorAgreement"
       },
+      "ItemFile": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data",
+            "description": "The file itself, as a data URL: `data:image/jpeg;base64,` followed by the file in base64. Calibrate stores it and reads back `type` and `path` in its place. At most 25 MB, as JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC, WAV, OGG or OPUS. With the Python library, `item_file(\"rash.jpg\")` from `calibrate.item_files` builds this from a file on your computer. Send `data`, or `path` and `type` from an earlier read",
+            "examples": [
+              "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..."
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "video",
+                  "audio"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type",
+            "description": "Kind of file. Worked out from `data` when you send that"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path",
+            "description": "Where the file is stored, as returned on read"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "Temporary address to open the file at. Set on every read and ignored when sent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ItemFile",
+        "description": "An image, video or voice note shown inside a message"
+      },
       "ItemMetadataEntry": {
         "properties": {
           "key": {
@@ -4078,6 +4169,22 @@
                   }
                 ],
                 "name": "case-002"
+              },
+              {
+                "name": "photo-001",
+                "transcript": [
+                  {
+                    "content": "She has had this since yesterday",
+                    "file": {
+                      "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..."
+                    },
+                    "role": "user"
+                  },
+                  {
+                    "content": "Please take her to a doctor today.",
+                    "role": "assistant"
+                  }
+                ]
               },
               {
                 "input": "Summarize: the meeting is moved to 3pm.",
@@ -5164,7 +5271,7 @@
               "type": "object"
             },
             "type": "array",
-            "description": "One row per item, evaluator, and version on this page, with the evaluator's value and each annotator's label. `item_added_at` is when the row was added (ISO 8601 UTC). Each label's `answered_at` is when the annotator first gave it in their latest labelling job, and editing does not change it"
+            "description": "One row per item, evaluator, and version on this page, with the evaluator's value and each annotator's label. A row with `evaluator_reasoning` and no `evaluator_value` is one the evaluator could not run on, and the reasoning says why. `item_added_at` is when the row was added (ISO 8601 UTC). Each label's `answered_at` is when the annotator first gave it in their latest labelling job, and editing does not change it"
           },
           "item_comments": {
             "anyOf": [
@@ -7172,6 +7279,17 @@
               }
             ],
             "description": "Other forms of the same text, such as a translation or a human rewrite, keyed by the name annotators see for each. Shown to annotators only. Requires text in `content`"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemFile"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "File shown to annotators inside this message. For a voice note, put its transcript in `content`. Evaluators cannot run on an item with an image, a video, or a voice note without a transcript"
           }
         },
         "additionalProperties": false,
