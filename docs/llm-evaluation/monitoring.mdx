@@ -52,9 +52,17 @@ Continuous monitoring is on for a new agent. When you turn it off, verdicts alre
   <img src="/images/app/agents-monitoring-scoring.png" alt="The Turn off continuous monitoring window, saying new traces will not be scored" />
 </Frame>
 
-An evaluator with variables needs to know where each value comes from in a trace. Until then, it does not judge traces. See [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
-
 Replies and tool calls are judged by different evaluators. If the agent calls tools, add an evaluator that checks tool calls, or its tool calls are not checked.
+
+## Choose the values an evaluator uses on traces
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-evaluators-configure-for-traces.mp4"></video>
+
+Some evaluators have variables, such as the criteria a reply must meet. In a test, you type a value for each variable. On a production trace, Calibrate needs to know where each value comes from.
+
+For each variable, pick a part of the trace, such as the agent's reply or the conversation so far. Or type a fixed value that is the same for every trace.
+
+An evaluator does not judge traces until each of its variables has a value. Your choice applies to traces that arrive after you save it. Traces that arrived earlier are not judged again.
 
 ## Turn traces into tests
 
@@ -116,7 +124,28 @@ curl "https://api.calibrate.artpark.ai/traces?agent_id=<agent id>" \
   -H "X-API-Key: <your API key>"
 ```
 
-See the [Traces](/api-reference/traces/create-trace) section of the API reference.
+Choose where an evaluator's variables come from on traces. This gives an evaluator's `criteria` variable a fixed value:
+
+```bash
+curl -X PUT https://api.calibrate.artpark.ai/agents/<agent id>/evaluators/<evaluator id>/trace-variables \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"trace_variables": {"criteria": "fixed:The tutor asks the student to try the next step before giving the answer."}}'
+```
+
+| Choice in the app | Value in `trace_variables` |
+| --- | --- |
+| **Fixed value** | `fixed:` and then the value |
+| **Conversation** or **Input** | `input` |
+| **Agent reply** or **Output** | `output.response` |
+| **Tool calls** | `output.tool_calls` |
+| **User feedback comment** | `feedback.comment` |
+| **Labels** | `labels` |
+| **Conversation ID** | `conversation_id` |
+| **Message ID** | `message_id` |
+| **Metadata** | `metadata.` and then the key, such as `metadata.expert_answer` |
+
+See the [Traces](/api-reference/traces/create-trace) and [Agents](/api-reference/agents/verify-agent-connection) sections of the API reference.
 
 ### Python SDK
 
@@ -134,6 +163,12 @@ client.traces.create(
 
 traces = client.traces.list(agent_id="<agent id>")
 print(traces.total)
+
+client.agents.update_evaluator_trace_variables(
+    agent_uuid="<agent id>",
+    evaluator_uuid="<evaluator id>",
+    trace_variables={"criteria": "fixed:The tutor asks the student to try the next step before giving the answer."},
+)
 ```
 
 See the [Traces](/sdk/traces/list) section of the Python SDK reference.
