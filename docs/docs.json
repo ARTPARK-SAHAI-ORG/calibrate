@@ -28,10 +28,6 @@
               "core-concepts/agents",
               "core-concepts/agent-connections",
               "core-concepts/tools",
-              "app/agents/tests",
-              "app/agents/evaluators",
-              "app/agents/compare-models",
-              "app/agents/monitoring",
               "app/agents/chat-link"
             ]
           },
@@ -41,6 +37,15 @@
               "app/evaluators/overview",
               "app/evaluators/create",
               "app/evaluators/versions"
+            ]
+          },
+          {
+            "group": "Evaluate your agent",
+            "pages": [
+              "app/agents/evaluators",
+              "app/agents/tests",
+              "app/agents/compare-models",
+              "app/agents/monitoring"
             ]
           },
           {

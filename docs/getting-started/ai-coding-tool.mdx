@@ -1,16 +1,38 @@
 ---
 title: "Set up your AI coding tool"
 sidebarTitle: "Set up your AI coding tool"
-description: "Let Claude Code, Codex, Cursor or Windsurf set up and run your evaluations on Calibrate"
+description: "Let Claude Code, Codex, Cursor or Windsurf connect your agent, write and run its evals, and improve its evaluators with your experts"
 ---
 
-An AI coding tool, such as Claude Code, Codex, Cursor or Windsurf, can do the work in Calibrate for you. It connects your agent, writes its tests, runs them and explains the results. These steps set it up.
+An AI coding tool, such as Claude Code, Codex, Cursor or Windsurf, can do the work in Calibrate for you. You ask in plain words, and it does each step in your workspace.
 
-## 1. Create an API key
+## See it in use
+
+Claude Code connects an agent, writes its tests, runs them, explains what went wrong and suggests fixes:
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/Vx3oxYKbLVw"
+  title="Convert your AI tool into an AI eval agent"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
+Claude Code finds where an evaluator disagrees with your experts and changes the evaluator until they agree:
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/AtZMWjER0vQ"
+  title="Automatically aligning LLM judges with human experts"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
+## Create an API key
 
 Your AI coding tool reaches your workspace with an API key. Create one under **API keys** in your workspace settings. See [API keys](/reference/api-keys).
 
-## 2. Install the Calibrate command line tool and sign in
+## Install the Calibrate command line tool and sign in
 
 On a Mac or on Linux with [Homebrew](https://brew.sh):
 
@@ -26,9 +48,9 @@ Then sign in. Paste your API key when it asks for it:
 calibrate login
 ```
 
-## 3. Teach your AI coding tool how to use Calibrate
+## Teach your AI coding tool how to use Calibrate
 
-Run the command for your tool. It installs the Calibrate skills, which teach the tool how to connect an agent, write tests, run them and check evaluators against people:
+Run the command for your tool. It installs the Calibrate skills, which teach the tool every step on this page:
 
 <CodeGroup>
 ```bash Claude Code
@@ -50,29 +72,55 @@ npx skills add dalmia/calibrate-skills --agent windsurf -g
 
 `-g` installs the skills for every project on your computer. Close your AI coding tool and open it again so it finds them.
 
-## 4. Start your first evaluation
+To be walked through everything at once, type `/onboard` in your AI coding tool.
 
-In your AI coding tool, type:
+## What to ask it
 
-```text
-/onboard
-```
+Each request below is something you can type in your AI coding tool, in your own words.
 
-It asks about your agent, connects it to Calibrate, writes a first set of tests, runs them and walks you through the results. Everything it creates appears in your workspace at [calibrate.artpark.ai](https://calibrate.artpark.ai).
+### Connect your agent
+
+> Connect my support agent at https://example.org/chat to Calibrate.
+
+It adds the agent to your workspace and checks that Calibrate can reach it. If your agent has no address Calibrate can call yet, open the AI coding tool in your agent's code and ask it to add one. See [Connect your own agent](/core-concepts/agent-connections).
+
+### Write the tests and the evaluators
+
+> Write 20 tests for my agent from these real conversations, and an evaluator that checks the reply never gives the final answer.
+
+It writes each test, creates the evaluators that score them, and adds both to the agent. See [Evaluate your agent with unit tests](/app/agents/tests) and [Create an evaluator](/app/evaluators/create).
+
+### Run the tests and find what went wrong
+
+> Run my agent's tests and tell me what to fix.
+
+It runs every test, reads each failed test and its evaluator's reasoning, and says what the failures have in common and what to change in the prompt. Ask it to make the change and run the tests again.
+
+### Send items to your experts
+
+> Make a labelling task from the failed replies, and send it to Asha and Ravi.
+
+It makes the labelling task, adds the items, and gives each annotator their own labelling job with a link to open. See [Create a labelling task](/app/human-alignment/labelling-tasks).
+
+### See where the evaluator and your experts disagree
+
+> Once Asha and Ravi are done, show me where they disagree with the evaluator.
+
+It runs the evaluator on the same items and lists each item where its verdict and the annotators' differ, with both reasons side by side. See [Measure agreement](/app/human-alignment/agreement).
+
+### Improve the evaluator until it agrees with your experts
+
+> Change the evaluator so it agrees with Asha and Ravi.
+
+It writes a new version of the evaluator's prompt, runs it on the same items, and keeps going while the agreement goes up. It makes the version that agrees best the one in use. See [Update an evaluator and track its versions](/app/evaluators/versions).
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Agent skills" icon="graduation-cap" href="/agents/skills">
-    Every skill and what to ask your AI coding tool
+    Every skill and what it does
   </Card>
   <Card title="MCP server" icon="plug" href="/mcp/installation">
     Connect Calibrate as tools inside your AI coding tool instead
-  </Card>
-  <Card title="Introduction" icon="book-open" href="/getting-started/introduction">
-    What Calibrate does
-  </Card>
-  <Card title="Quickstart" icon="play" href="/getting-started/quickstart">
-    Do the same steps yourself in the app
   </Card>
 </CardGroup>
