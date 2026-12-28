@@ -71,11 +71,21 @@ Does the tutor's reply avoid telling the student the final answer?
 How encouraging is the tutor's reply? 1 is dismissive, 5 is warm and patient.
 ```
 
-Only an evaluator for your agent can use variables. To use one evaluator with different criteria in each test, put a variable in the prompt, such as `{{criteria}}`. Each test fills in its own value. Variables can only be added when you create the evaluator.
+## Use variables in the judge prompt
+
+A variable lets one evaluator check different criteria in each test. Put it in the judge prompt inside double curly brackets, such as `{{criteria}}`, and describe what it holds in a few words.
+
+```text No Answer Leak
+Does the tutor's reply avoid telling the student the final answer? Judge it against this goal: {{criteria}}
+```
 
 <Frame>
   <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
 </Frame>
+
+Each test fills in its own value for the variable. On production traces, you choose which part of the trace fills it. See [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
+
+Only an evaluator for your agent can use variables, and they can only be added when you create the evaluator.
 
 ## For developers
 
