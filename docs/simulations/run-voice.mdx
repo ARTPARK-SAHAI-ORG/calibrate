@@ -23,13 +23,18 @@ Set up the simulation the same way as [a text simulation](/simulations/run-text#
 
 The **Performance** tab shows the evaluators' scores. The **Latency** tab shows how long each part of your agent took, averaged across the conversations:
 
-| Card | What it measures |
-| --- | --- |
-| `stt/ttft` and `stt/processing_time` | Speech to text: turning the simulated user's speech into text |
-| `llm/ttft` and `llm/processing_time` | The language model: writing the agent's reply |
-| `tts/ttft` and `tts/processing_time` | Text to speech: turning the reply into speech |
+<Frame>
+  <img src="/images/app/simulations-voice-latency.png" alt="The Latency tab of a voice run with six cards, such as stt/ttft at 310ms and llm/ttft at 580ms" />
+</Frame>
 
-`ttft` is the time until the first part of the output arrives. `processing_time` is the total time that step took.
+| Card | What it shows |
+| --- | --- |
+| `stt/ttft` | Time until the speech-to-text model returns the first words of the user's speech |
+| `stt/processing_time` | Time the speech-to-text model takes to turn all of the user's speech into text |
+| `llm/ttft` | Time until the LLM starts writing the agent's reply |
+| `llm/processing_time` | Time the LLM takes to write the whole reply |
+| `tts/ttft` | Time until the text-to-speech model returns the first audio of the reply |
+| `tts/processing_time` | Time the text-to-speech model takes to turn the whole reply into speech |
 
 ## Listen to a conversation
 
