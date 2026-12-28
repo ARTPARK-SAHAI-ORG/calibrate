@@ -348,7 +348,7 @@ curl https://api.calibrate.artpark.ai/agent-tests/run/<task id> \
 
 The answer has `passed` and `failed` counts, and one entry in `results` for each test, with `passed` and the evaluator's `reasoning`.
 
-See [Create test](/api-reference/tests/create-test), [Link tests to agent](/api-reference/agent-tests/link-tests-to-agent), [Run agent tests](/api-reference/agent-tests/run-agent-tests) and [Get test run status](/api-reference/agent-tests/get-test-run-status) in the API reference.
+See the [Tests](/api-reference/tests/bulk-create-tests) and [Agent tests](/api-reference/agent-tests/link-tests-to-agent) sections of the API reference.
 
 ### Python SDK
 
@@ -379,7 +379,7 @@ result = client.agent_tests.get_run(task_id=run.task_id)
 print(result.status, result.passed, result.failed)
 ```
 
-If `status` is not `done` yet, call `get_run` again after a few seconds. See [Create test](/sdk/tests/create), [Link tests to agent](/sdk/agent-tests/link), [Run agent tests](/sdk/agent-tests/run) and [Get test run status](/sdk/agent-tests/get_run) in the Python library reference.
+If `status` is not `done` yet, call `get_run` again after a few seconds. See the [Tests](/sdk/tests/list) and [Agent tests](/sdk/agent-tests/link) sections of the Python SDK reference.
 
 ### CLI
 

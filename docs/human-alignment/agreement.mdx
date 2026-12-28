@@ -157,7 +157,7 @@ Each field matches a number on the task's **Overview** tab:
 | `evaluators[].result`                | **Evaluator scores**: answers counted, and how many passed    |
 | `evaluators[].human_result`          | **Human scores**: answers counted, and how many passed        |
 
-For a rating evaluator, `mean` holds the average score. See [Run evaluators on items](/api-reference/annotation-tasks/run-evaluators-on-items), [Get evaluator run](/api-reference/annotation-tasks/get-evaluator-run) and [Get task agreement](/api-reference/annotation-tasks/get-task-agreement) in the API reference.
+For a rating evaluator, `mean` holds the average score. See the [Annotation tasks](/api-reference/annotation-tasks/create-annotation-task) section of the API reference.
 
 ### Python SDK
 
@@ -186,7 +186,7 @@ for evaluator in agreement.evaluators:
     print(evaluator.name, evaluator.current, evaluator.kappa)
 ```
 
-See [Run evaluators on items](/sdk/annotation-tasks/create_evaluator_run), [Get evaluator run](/sdk/annotation-tasks/get_evaluator_run) and [Get task agreement](/sdk/annotation-tasks/get_agreement) in the Python SDK pages.
+See the [Annotation tasks](/sdk/annotation-tasks/list) section of the Python SDK reference.
 
 ### CLI
 
