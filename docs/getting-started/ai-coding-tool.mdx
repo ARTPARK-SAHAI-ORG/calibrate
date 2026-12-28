@@ -1,0 +1,78 @@
+---
+title: "Set up your AI coding tool"
+sidebarTitle: "Set up your AI coding tool"
+description: "Let Claude Code, Codex, Cursor or Windsurf set up and run your evaluations on Calibrate"
+---
+
+An AI coding tool, such as Claude Code, Codex, Cursor or Windsurf, can do the work in Calibrate for you. It connects your agent, writes its tests, runs them and explains the results. These steps set it up.
+
+## 1. Create an API key
+
+Your AI coding tool reaches your workspace with an API key. Create one under **API keys** in your workspace settings. See [API keys](/reference/api-keys).
+
+## 2. Install the Calibrate command line tool and sign in
+
+On a Mac or on Linux with [Homebrew](https://brew.sh):
+
+```bash
+brew install dalmia/tap/calibrate
+```
+
+On Windows, download the file for your computer from the [latest release](https://github.com/dalmia/calibrate-cli/releases/latest), unzip it, and put `calibrate.exe` in a folder on your `PATH`.
+
+Then sign in. Paste your API key when it asks for it:
+
+```bash
+calibrate login
+```
+
+## 3. Teach your AI coding tool how to use Calibrate
+
+Run the command for your tool. It installs the Calibrate skills, which teach the tool how to connect an agent, write tests, run them and check evaluators against people:
+
+<CodeGroup>
+```bash Claude Code
+npx skills add dalmia/calibrate-skills --agent claude-code -g
+```
+
+```bash Codex
+npx skills add dalmia/calibrate-skills --agent codex -g
+```
+
+```bash Cursor
+npx skills add dalmia/calibrate-skills --agent cursor -g
+```
+
+```bash Windsurf
+npx skills add dalmia/calibrate-skills --agent windsurf -g
+```
+</CodeGroup>
+
+`-g` installs the skills for every project on your computer. Close your AI coding tool and open it again so it finds them.
+
+## 4. Start your first evaluation
+
+In your AI coding tool, type:
+
+```text
+/onboard
+```
+
+It asks about your agent, connects it to Calibrate, writes a first set of tests, runs them and walks you through the results. Everything it creates appears in your workspace at [calibrate.artpark.ai](https://calibrate.artpark.ai).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Agent skills" icon="graduation-cap" href="/agents/skills">
+    Every skill and what to ask your AI coding tool
+  </Card>
+  <Card title="MCP server" icon="plug" href="/mcp/installation">
+    Connect Calibrate as tools inside your AI coding tool instead
+  </Card>
+  <Card title="Introduction" icon="book-open" href="/getting-started/introduction">
+    What Calibrate does
+  </Card>
+  <Card title="Quickstart" icon="play" href="/getting-started/quickstart">
+    Do the same steps yourself in the app
+  </Card>
+</CardGroup>
