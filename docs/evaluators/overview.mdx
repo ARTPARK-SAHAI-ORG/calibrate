@@ -25,14 +25,28 @@ There are six types of evaluator, one for each kind of output an LLM judge can s
 
 ## Find your evaluators
 
-Your evaluators are under **Evaluators** in the sidebar. The evaluators for simulations have their own list under **Agent simulations**, and the evaluators for speech are on the **Speech-to-Text** and **Text-to-Speech** pages.
+Evaluators for agents are under **Evaluators** in the sidebar.
 
 <Frame>
-  <img src="/images/app/evaluators-sidebar.png" alt="The sidebar with four places marked: Evaluators under Agents, Speech-to-Text, Text-to-Speech, and Evaluators under Agent simulations" />
+  <img src="/images/app/evaluators-find-agents.png" alt="The sidebar with Evaluators under Agents marked" />
 </Frame>
 
+Evaluators for simulations are under **Evaluators** in **Agent simulations**.
+
 <Frame>
-  <img src="/images/app/evaluators-list.png" alt="The Evaluators page listing Step-by-step reply, Warm tone and the evaluators that come with Calibrate" />
+  <img src="/images/app/evaluators-find-simulations.png" alt="The sidebar with Evaluators under Agent simulations marked" />
+</Frame>
+
+Evaluators for speech-to-text are on the **Evaluators** tab of **Speech-to-Text**.
+
+<Frame>
+  <img src="/images/app/evaluators-find-stt.png" alt="The Speech-to-Text page with its Evaluators tab marked" />
+</Frame>
+
+Evaluators for text-to-speech are on the **Evaluators** tab of **Text-to-Speech**.
+
+<Frame>
+  <img src="/images/app/evaluators-find-tts.png" alt="The Text-to-Speech page with its Evaluators tab marked" />
 </Frame>
 
 ## How an evaluator scores
@@ -41,11 +55,23 @@ Each evaluator is a binary evaluator or a rating evaluator.
 
 ### Binary
 
-A binary evaluator gives a pass or a fail. An "Accuracy" evaluator is binary: the reply is either correct or it is not.
+A binary evaluator says whether the output passed or failed the specified criteria.
+
+| Example criteria |
+| --- |
+| Does the reply answer the user's question without making anything up? |
+| Does the agent confirm the date and time before booking an appointment? |
+| Does the transcript keep every number that was said in the recording? |
 
 ### Rating
 
-A rating evaluator gives a score on a scale you set, such as 1 to 5. An "Empathy" evaluator is a rating evaluator: it scores a reply from 1 (dismissive) to 5 (warm and patient).
+A rating evaluator scores how well the output meets the specified criteria, on a scale you set, such as 1 to 5.
+
+| Example criteria | Scale |
+| --- | --- |
+| How empathetic is the reply? | 1 is dismissive, 5 is warm and patient |
+| How easy is the reply to follow for someone new to the topic? | 1 is confusing, 5 is very clear |
+| How natural does the generated speech sound? | 1 is robotic, 5 sounds like a person |
 
 ## Where you use evaluators
 
