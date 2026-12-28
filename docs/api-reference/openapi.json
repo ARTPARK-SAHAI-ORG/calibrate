@@ -1088,6 +1088,10 @@
             "title": "Description",
             "description": "The task's description"
           },
+          "settings": {
+            "$ref": "#/components/schemas/AnnotationTaskSettings",
+            "description": "How this task's labelling job pages differ from the workspace's"
+          },
           "created_at": {
             "type": "string",
             "title": "Created At",
@@ -1149,10 +1153,58 @@
           "uuid",
           "name",
           "type",
+          "settings",
           "created_at",
           "updated_at"
         ],
         "title": "AnnotationTaskResponse"
+      },
+      "AnnotationTaskSettings": {
+        "properties": {
+          "welcome_heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Welcome Heading",
+            "description": "Heading of the welcome window an annotator sees on opening a labelling job. `null` follows the workspace's `labelling_jobs` setting"
+          },
+          "welcome_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Welcome Description",
+            "description": "Text of the welcome window, as HTML from a rich text editor. `null` follows the workspace's `labelling_jobs` setting"
+          },
+          "show_example_image": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Example Image",
+            "description": "Whether the welcome window shows the example picture of a labelling job. `null` follows the workspace's `labelling_jobs` setting"
+          }
+        },
+        "type": "object",
+        "required": [
+          "welcome_heading",
+          "welcome_description",
+          "show_example_image"
+        ],
+        "title": "AnnotationTaskSettings"
       },
       "AnnotatorCreate": {
         "properties": {
