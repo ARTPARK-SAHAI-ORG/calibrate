@@ -39,7 +39,7 @@
             ]
           },
           {
-            "group": "Evaluate your agent",
+            "group": "LLM evals",
             "pages": [
               "app/agents/evaluators",
               "app/agents/tests",
