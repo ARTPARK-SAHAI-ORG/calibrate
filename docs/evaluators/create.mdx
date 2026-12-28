@@ -100,7 +100,7 @@ You can also create evaluators using the API, the Python SDK or the CLI. You nee
 | `tool-call`      | **The tool calls**                               |
 | `conversation`   | An evaluator for simulations                     |
 
-`output_type` is `binary` (the default) or `rating`. A rating evaluator needs its scale in `output_config`. Each row of the scale takes a `color`: `red`, `amber`, `green`, `blue`, `purple`, `pink` or `grey`. A row with no `color` takes the colour its place on the scale gives it.
+`output_type` is `binary` (the default) or `rating`. A rating evaluator needs its scale in `output_config`. Each row of the scale takes a `color`: `red`, `amber`, `green`, `blue`, `purple`, `pink` or `grey`. A row with no `color` is green if it is the highest score, red if it is the lowest, and amber otherwise.
 
 ### API
 
