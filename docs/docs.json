@@ -17,7 +17,6 @@
             "group": "Get started",
             "pages": [
               "getting-started/introduction",
-              "getting-started/create-account",
               "getting-started/quickstart"
             ]
           },
@@ -93,6 +92,7 @@
           {
             "group": "Reference",
             "pages": [
+              "reference/account",
               "reference/product-tour",
               "reference/learning-resources",
               "reference/github-actions"
@@ -497,6 +497,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/getting-started/create-account",
+      "destination": "/reference/account"
+    },
     {
       "source": "/quickstart/text-to-text",
       "destination": "/app/agents/tests"
