@@ -6,13 +6,13 @@ description: "What an evaluator is, the kinds Calibrate offers, and where you us
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-overview.mp4"></video>
 
-An evaluator is an LLM judge. It reads an output, such as an agent's reply, a simulated conversation, a speech-to-text model's transcript or a text-to-speech model's audio, and scores it against criteria specified by you.
+An evaluator is an LLM judge. It reads an output, such as an agent's reply, a simulated conversation, a speech-to-text model's transcript or a text-to-speech model's audio, and evaluates it against criteria specified by you.
 
 For example, a math tutor agent for class 6 students can have an evaluator called `Step-by-step reply`. It checks one thing: does the reply explain the next step instead of giving the final answer straight away? Each time a test runs, the LLM judge reads the agent's reply, answers that question and writes down why.
 
 ## Types of evaluators
 
-There are six types of evaluator, one for each kind of output an LLM judge can score:
+There are six types of evaluator, one for each kind of output an LLM judge can evaluate:
 
 | Type | What the LLM judge reads | Where it is used |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Evaluators for text-to-speech are on the **Evaluators** tab of **Text-to-Speech*
   <img src="/images/app/evaluators-find-tts.png" alt="The Text-to-Speech page with its Evaluators tab marked" />
 </Frame>
 
-## How an evaluator scores
+## Binary and rating evaluators
 
 Each evaluator is a binary evaluator or a rating evaluator.
 
@@ -65,7 +65,7 @@ A binary evaluator says whether the output passed or failed the specified criter
 
 ### Rating
 
-A rating evaluator scores how well the output meets the specified criteria, on a scale you set, such as 1 to 3, 1 to 5 or 1 to 10.
+A rating evaluator rates how well the output meets the specified criteria, on a scale you set, such as 1 to 3, 1 to 5 or 1 to 10.
 
 | Example criteria | Scale |
 | --- | --- |
@@ -75,10 +75,10 @@ A rating evaluator scores how well the output meets the specified criteria, on a
 
 ## Where you use evaluators
 
-- [**LLM evaluation**](/llm-evaluation/overview): score your agent's replies in its tests and in production.
+- [**LLM evaluation**](/llm-evaluation/overview): evaluate your agent's replies in its tests and in production.
 - [**Simulate conversations with your agent**](/simulations/overview): evaluate the agent's performance in each simulated conversation.
-- [**Speech-to-Text**](/voice-evaluation/speech-to-text): score each transcript a speech-to-text model makes.
-- [**Text-to-Speech**](/voice-evaluation/text-to-speech): score each audio clip a text-to-speech model makes.
+- [**Speech-to-Text**](/voice-evaluation/speech-to-text): evaluate each transcript a speech-to-text model makes.
+- [**Text-to-Speech**](/voice-evaluation/text-to-speech): evaluate each audio clip a text-to-speech model makes.
 
 ## For developers
 
@@ -155,7 +155,7 @@ See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.
 
 <CardGroup cols={2}>
   <Card title="Create an evaluator" icon="plus" href="/evaluators/create">
-    Write a judge prompt and choose how it scores.
+    Write a judge prompt and choose binary or rating.
   </Card>
   <Card title="Updating an evaluator" icon="code-branch" href="/evaluators/versions">
     Change the prompt and choose which version is used.

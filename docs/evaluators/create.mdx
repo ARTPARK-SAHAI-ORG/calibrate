@@ -29,7 +29,7 @@ Then pick what it judges:
 
 Both evaluators use **Conversation**, then **A single reply**. Calibrate fills in a starting name, judge prompt and judge model for that kind. You can change all three.
 
-## Choose how it scores
+## Choose binary or rating
 
 Name the first evaluator `Step-by-step reply` and make it a binary evaluator: each reply gets a pass or a fail.
 
@@ -56,7 +56,7 @@ Name the second evaluator `Warm tone` and make it a rating evaluator: each reply
 
 Annotators see the labels or scores in the order you set, each in its own colour. Drag them into the order you want and pick a colour for each. Each one can be red, amber, green, blue, purple, pink or grey. Left at the default, it takes the colour of its place on the scale.
 
-The order and the colours do not change how the LLM judge scores.
+The order and the colours do not change how the LLM judge evaluates.
 
 ## Pick the judge model
 
@@ -84,7 +84,7 @@ To give one evaluator a different value in each test, put a variable in the prom
   <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
 </Frame>
 
-To score production traces with an evaluator that has variables, see [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
+To evaluate production traces with an evaluator that has variables, see [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
 
 ## Save the evaluator
 
@@ -92,7 +92,7 @@ Create the evaluator. Its first version is v1. To change it later, see [Updating
 
 ## Create an evaluator for simulations
 
-An evaluator for simulations reads a whole simulated conversation and scores it. Create one from **Evaluators** under **Agent simulations** in the sidebar.
+An evaluator for simulations reads a whole simulated conversation and evaluates it. Create one from **Evaluators** under **Agent simulations** in the sidebar.
 
 <Frame>
   <img src="/images/app/simulations-create-evaluator.png" alt="The Add evaluator window with Name, Description, Review type set to Binary, and the True and False labels" />
@@ -108,7 +108,7 @@ To add it to a simulation, see [Evaluating agent quality](/simulations/evaluator
 
 ## Create an evaluator for speech
 
-An evaluator for speech scores a speech-to-text model's transcript or a text-to-speech model's audio. Create one from the **Speech-to-Text** or **Text-to-Speech** page and fill it in the same way as above. Its prompt cannot use variables.
+An evaluator for speech evaluates a speech-to-text model's transcript or a text-to-speech model's audio. Create one from the **Speech-to-Text** or **Text-to-Speech** page and fill it in the same way as above. Its prompt cannot use variables.
 
 ## For developers
 
@@ -221,7 +221,7 @@ See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.
 
 <CardGroup cols={2}>
   <Card title="Choose evaluators" icon="check" href="/llm-evaluation/evaluators">
-    Pick the evaluators that score your agent
+    Pick the evaluators that evaluate your agent
   </Card>
   <Card title="Updating an evaluator" icon="code-branch" href="/evaluators/versions">
     Change the prompt and choose which version is used
