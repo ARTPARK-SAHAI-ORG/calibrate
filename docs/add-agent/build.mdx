@@ -1,6 +1,6 @@
 ---
 title: "Build an agent in Calibrate"
-sidebarTitle: "Build an agent"
+sidebarTitle: "Build an agent in Calibrate"
 description: "Write the system prompt, pick the models, add a knowledge base and set how the conversation runs"
 ---
 
@@ -73,13 +73,13 @@ The agent uses the saved text from its next reply on.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Enable continuous monitoring** | Whether to continuously evaluate each production trace. See [Monitor your agent in production](/llm-evaluation/monitoring) | On |
+| **Enable continuous monitoring** | Whether to continuously evaluate each production trace. See [Continuously monitor your agent](/llm-evaluation/monitoring) | On |
 
 ### Agent chats
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Messages per day** | How many messages a day the agent's chat link answers. See [Share a link to chat with your agent](/llm-evaluation/chat-link) | The workspace's number, 200 unless changed |
+| **Messages per day** | How many messages a day the agent's chat link answers. See [Chat with your agent](/llm-evaluation/chat-link) | The workspace's number, 200 unless changed |
 
 ## For developers
 
@@ -163,16 +163,16 @@ See [Update agent](/cli/calibrate/agents#update-agent) in the CLI reference.
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Add tools to an agent" icon="wrench" href="/add-agent/tools">
+  <Card title="Tools" icon="wrench" href="/add-agent/tools">
     Let the tutor save progress and fetch practice questions
   </Card>
   <Card title="Evaluate your agent with unit tests" icon="flask" href="/llm-evaluation/tests">
     Check the tutor's replies and tool calls
   </Card>
-  <Card title="Compare models on your tests" icon="chart-bar" href="/llm-evaluation/compare-models">
+  <Card title="Benchmark models on latency, cost and accuracy" icon="chart-bar" href="/llm-evaluation/compare-models">
     Find the best LLM for the tutor
   </Card>
-  <Card title="Run a text simulation" icon="play" href="/simulations/run-text">
+  <Card title="Run text simulations" icon="play" href="/simulations/run-text">
     Have simulated users talk to the tutor
   </Card>
 </CardGroup>
