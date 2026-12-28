@@ -89,7 +89,7 @@
             "pages": [
               "workspaces/overview",
               "workspaces/members",
-              "workspaces/general",
+              "workspaces/settings",
               "workspaces/byok",
               "workspaces/api-keys",
               "workspaces/rate-limits"
@@ -503,6 +503,10 @@
   },
   "redirects": [
     {
+      "source": "/workspaces/general",
+      "destination": "/workspaces/settings"
+    },
+    {
       "source": "/app/agents/overview",
       "destination": "/add-agent/overview"
     },
@@ -624,7 +628,7 @@
     },
     {
       "source": "/app/workspace-settings/settings",
-      "destination": "/workspaces/general"
+      "destination": "/workspaces/settings"
     },
     {
       "source": "/reference/byok",
