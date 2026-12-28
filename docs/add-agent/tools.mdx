@@ -6,7 +6,12 @@ description: "Let your agent save details from the conversation or call an outsi
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-tools.mp4"></video>
 
-A tool is something your agent can call during a conversation. You add tools to an agent you [build in Calibrate](/add-agent/build). Calibrate has two kinds of tool:
+A tool is something your agent can call during a conversation. You can add tools to every agent:
+
+- [**Build an agent in Calibrate**](/add-agent/build): the agent calls the tools you add.
+- [**Connect your own agent**](/add-agent/connect): your agent's own code decides which tools it calls. Calibrate uses the tools you add to write tests that check which tool your agent called and with what details.
+
+Calibrate has two kinds of tool:
 
 | Kind | What the agent does with it |
 | --- | --- |
@@ -72,8 +77,8 @@ Create a webhook tool named `get_practice_question` that sends a `GET` request t
 | **Name** | What the tool is called | None |
 | **Description** | Tells the LLM when to call the tool and what to pass, such as `Fetch one practice question for a topic.` | None |
 | **Method** | How the request is sent: **GET**, **POST**, **PUT**, **PATCH** or **DELETE** | **POST** |
-| **URL** | The web address the tool calls | None |
-| **Response timeout (seconds)** | How long the tool waits for an answer | 20 |
+| **URL** | The web address the tool calls. It must be a public address, not `localhost` or an address inside a private network, because Calibrate calls it from its own server | None |
+| **Response timeout (seconds)** | How long the tool waits for an answer, from 1 to 120 seconds | 20 |
 
 You can also send details with each request. Each parameter has the same settings as a parameter of a [structured output tool](#parameters).
 
@@ -81,15 +86,15 @@ You can also send details with each request. Each parameter has the same setting
 | --- | --- | --- |
 | **Headers** | Values sent with every request, such as a key your service checks | None |
 | **Query parameters** | Details the LLM fills in and adds to the URL | None |
-| **Body parameters** | Details the LLM fills in and sends in the body of the request. Only for **POST**, **PUT** and **PATCH** | None |
+| **Body parameters** | Details the LLM fills in and sends in the body of the request, with a **Description** of the whole body. Only for **POST**, **PUT** and **PATCH** | None |
 
 <Tip>
   You can also paste a tool written as JSON.
 </Tip>
 
-## Tools every agent has
+## Tools every agent you build has
 
-Every agent can end the conversation when it decides the conversation is over. This tool is called **End conversation**.
+Every agent you build in Calibrate can end the conversation when it decides the conversation is over. This tool is called **End conversation**.
 
 ## Next steps
 
