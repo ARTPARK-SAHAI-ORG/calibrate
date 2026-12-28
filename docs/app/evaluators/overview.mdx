@@ -12,33 +12,35 @@ For example, the Maths homework tutor has an evaluator called "Step-by-step repl
 
 ## Find your evaluators
 
-In the sidebar, click **Evaluators**. The page lists every evaluator you can add to an agent.
+In the sidebar, click **Evaluators**, the entry under **Agents**. The page lists every evaluator you can add to an agent.
 
 <Frame>
-  <img src="/images/app/evaluators-list.png" alt="The Evaluators page listing Step-by-step reply, Warm tone and the pre-built evaluators" />
+  <img src="/images/app/evaluators-list.png" alt="The Evaluators page listing Step-by-step reply, Warm tone and the evaluators that come with Calibrate" />
 </Frame>
 
-Each evaluator is a card with its name and description. On each card:
+The evaluators are in a table, with each evaluator's name and description. The icon beside a name shows what the evaluator judges. Hover over it to read the kind. On each row:
 
-- **View** opens a window that shows how the evaluator judges. From that window, **Open** takes you to the evaluator's own page.
+- **View** opens a window that shows how the evaluator judges. Clicking the row does the same. From that window, **Open** takes you to the evaluator's own page, and **Edit** opens it ready to change.
 - **Duplicate** makes a copy you can change.
 - **Delete** removes it.
 
 Use **Search evaluators** to find one by its name or description.
 
-Evaluators that come with Calibrate carry a **Pre-built** label. Some of them cannot be deleted, so their card has no **Delete** button.
+To delete several evaluators at once, tick them and click **Delete selected**. To tick every evaluator in the list, tick the box in the header row.
+
+Some evaluators that come with Calibrate cannot be deleted. Their row has no **Delete** button, and their tick box is greyed out with the hover text "This evaluator cannot be deleted".
 
 ## What an evaluator judges
 
-Every evaluator on this page judges one of three things:
+Every evaluator on this page judges one of three things. The kind is the name you see when you hover over the icon:
 
 | Kind | What it judges |
 | --- | --- |
-| **Agent reply** | The agent's next reply in a conversation |
-| **Basic** | The output of an agent that takes one input and gives one output |
-| **Tool call** | Whether the agent called the right tool |
+| **Conversation reply** | The agent's next reply in a conversation |
+| **Agent Response** | The output of an agent that takes one input and gives one output |
+| **Tool call** | Whether the agent called the right tools with the right values |
 
-You create **Agent reply** and **Basic** evaluators yourself. **Tool call** evaluators come with Calibrate.
+You can create all three kinds yourself. See [Create an evaluator](/app/evaluators/create).
 
 ## How an evaluator scores
 
@@ -56,6 +58,75 @@ When you create an evaluator, you choose its review type:
 - In human alignment: check how often an evaluator agrees with people who label the same replies. See [Human alignment overview](/app/human-alignment/overview).
 
 Evaluators that judge a whole conversation, such as "Explains step by step" and "Encouraging tone", are under **Agent simulations** → **Evaluators** in the sidebar. They are used for simulations and human alignment. See [Simulation evaluators](/core-concepts/metrics).
+
+## For developers
+
+This section is for developers who list evaluators from their own code. You need an API key. To create one, see [API keys](/reference/api-keys).
+
+`evaluator_type` picks one kind. Leave it out to list every kind.
+
+| `evaluator_type` | Kind in the app          |
+| ---------------- | ------------------------ |
+| `llm`            | **Conversation reply**   |
+| `llm-general`    | **Agent Response**       |
+| `tool-call`      | **Tool call**            |
+| `conversation`   | **Full conversation**    |
+
+### With the API
+
+```bash
+CALIBRATE_API_KEY="<your API key>"
+
+curl "https://api.calibrate.artpark.ai/evaluators?evaluator_type=llm" \
+  -H "X-API-Key: $CALIBRATE_API_KEY"
+```
+
+The response, cut to the first evaluator and its main fields:
+
+```json
+{
+  "items": [
+    {
+      "uuid": "c4858c24-b776-46d3-8762-47dc3725a4dc",
+      "name": "Warm tone",
+      "evaluator_type": "llm",
+      "output_type": "rating",
+      "live_version": {"uuid": "c4543f81-8591-4eef-9d59-52ecfce255ea", "version_number": 4, "judge_model": "openai/gpt-4.1", "variables": null}
+    }
+  ],
+  "total": 7,
+  "limit": null,
+  "offset": 0
+}
+```
+
+See [List evaluators](/api-reference/evaluators/list-evaluators) in the API reference.
+
+### With the Python library
+
+Install the library with `pip install calibrate-sdk`.
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+evaluators = client.evaluators.list(evaluator_type="llm")
+for evaluator in evaluators.items:
+    print(evaluator.name, evaluator.uuid_)
+```
+
+See [List evaluators](/sdk/evaluators/list) in the Python SDK pages.
+
+### With the CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate evaluators list
+```
+
+See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.
 
 ## Next steps
 

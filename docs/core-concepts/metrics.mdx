@@ -21,7 +21,7 @@ In the sidebar, under **Agent simulations**, click **Evaluators**. This page lis
   <img src="/images/app/simulations-evaluators.png" alt="The simulation Evaluators page listing Encouraging tone, Explains step by step and three pre-built evaluators" />
 </Frame>
 
-Evaluators marked **Pre-built** come with Calibrate:
+These evaluators come with Calibrate:
 
 | Evaluator | What it judges |
 | --- | --- |
@@ -35,33 +35,11 @@ Each evaluator has three buttons:
 - **Duplicate** makes a copy you can change.
 - **Delete** removes the evaluator from the workspace.
 
+To delete several evaluators at once, tick them and click **Delete selected**.
+
 ## Create a simulation evaluator
 
-1. Click **Create evaluator** at the top right of the page. The **Add evaluator** window opens.
-2. Enter a **Name**, such as "Explains step by step". **Description** is optional and shows in the list.
-3. Under **Review type**, pick **Binary** for pass or fail, or **Rating** for a score on a scale. For **Binary**, you can change the **Labels** shown for a pass and a fail. For **Rating**, set the rows of the rating scale, each a number and a label. For a rating evaluator, give the label for the worst result the lowest number and the label for the best result the highest number.
-
-<Frame>
-  <img src="/images/app/simulations-create-evaluator.png" alt="The Add evaluator window with Name, Description, Review type set to Binary, and the True and False labels" />
-</Frame>
-
-4. Under **Judge model**, pick the AI model that does the scoring.
-5. Under **Judge prompt**, write what the judge should check.
-6. Click **Create evaluator** at the bottom of the window.
-
-The judge reads the whole conversation, so the prompt cannot use `{{...}}` variables. Any you type are read as plain text.
-
-Write instructions the judge can answer clearly from the conversation alone. For example:
-
-```text Explains step by step
-Does the tutor explain the next step instead of giving the final answer
-straight away?
-```
-
-```text Encouraging tone
-How encouraging and patient is the tutor's reply? 1 is dismissive,
-5 is warm and patient.
-```
+Click **Create evaluator** at the top right of the page. For the steps, see [Create an evaluator for simulations](/app/evaluators/create#create-an-evaluator-for-simulations).
 
 ## Add evaluators to a simulation
 
