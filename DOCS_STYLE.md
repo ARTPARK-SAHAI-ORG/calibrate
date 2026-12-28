@@ -194,3 +194,36 @@ A heading says what the reader gets: "View agent performance", "Review
 conversations", "Start a simulation run". A page's title matches its sidebar
 name. A one-line description has no full stop. A name the reader types goes in
 code style: a simulation named `Tutor practice sessions`.
+
+## 20. Every page stands alone
+
+A reader lands on one page from a search. Nothing on it may lean on another
+page: no example agent, evaluator or name that this page does not introduce, no
+"the tutor", no label that only exists in the app ("Kind in the app"), no
+in-built evaluator named as if the reader knows it. When an example is needed,
+describe it on the spot, such as "a math tutor agent for class 6 students".
+
+## 21. Say the broad thing
+
+State what the reader can do, not the narrow list of calls or fields that do
+it today: "You can also manage evaluators using the API, the Python SDK or the
+CLI", not "You can create evaluators and list them". A line about one parameter
+of one call belongs beside that call, never above a section that covers all of
+them.
+
+## 22. The exact word, once
+
+Use the plain, exact word and do not repeat one verb line after line: an
+evaluator evaluates; a simulated user chats with your agent over text; a metric
+is "time until the first word of the reply", not "time to first output". No
+vague nouns such as output, thing, item of work, when a precise one exists.
+
+## 23. Introduce before use
+
+Say a thing exists before the page relies on it: the types of evaluator come
+before where each type lives; what an evaluator is comes before its scales.
+
+## 24. Apply a correction everywhere
+
+When one line is corrected, find every other line on the page, and on every
+other page, that breaks the same rule, and fix them in the same change.
