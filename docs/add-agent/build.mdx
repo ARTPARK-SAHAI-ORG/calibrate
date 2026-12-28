@@ -15,7 +15,7 @@ Build your agent in Calibrate when you want to try a prompt and a model without 
 
 ## Create the agent
 
-Create an agent named `Math homework tutor`, with **Build your agent in Calibrate**, then **Conversation**.
+Create an agent named `Math homework tutor`, with **Build your agent in Calibrate**, then **Conversation**, since the tutor has a conversation with the student.
 
 <Frame>
   <img src="/images/app/agents-new-agent-build.png" alt="The New agent window with Build your agent in Calibrate picked" />
@@ -54,7 +54,7 @@ The knowledge base is information the agent reads together with its system promp
   <img src="/images/app/agents-knowledge-base.png" alt="The Knowledge base tab of the Math homework tutor, with the topics of each class 6 chapter in the box and the character count under it" />
 </Frame>
 
-You can see how many characters you have used, out of the most your workspace allows. Text over that limit cannot be saved.
+You can see how many characters you have used. Text over the limit in [Rate limits](/workspaces/rate-limits) cannot be saved.
 
 The agent uses the saved text from its next reply on.
 
@@ -69,13 +69,13 @@ The agent uses the saved text from its next reply on.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **Agent speaks first** | Whether the agent starts the conversation. If turned off, the agent waits for the user to send a message first | Off |
-| **Max assistant turns** | The conversation ends automatically after the agent has replied this many times | 50 |
+| **Max assistant turns** | The conversation ends automatically after the agent has replied this many times | 10 |
 
 ### Monitoring
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Enable continuous monitoring** | Whether to continuously evaluate each production trace. See [Continuously monitor your agent](/llm-evaluation/monitoring) | On |
+| **Enable continuous monitoring** | Whether Calibrate evaluates every new turn of the agent's real conversations. See [Continuously monitor your agent](/llm-evaluation/monitoring) | On |
 
 ### Agent chats
 
@@ -89,9 +89,9 @@ You can also change your agent using the API, the Python SDK or the CLI. You nee
 
 <Warning>
   The `config` you send replaces the agent's whole setup. Send every part you
-  want to keep. The two exceptions are `knowledge_base` and `talk_to_agent`:
-  when you leave them out, Calibrate keeps the saved ones. To see the current
-  setup, read the agent first with [Get agent](/api-reference/agents/get-agent).
+  want to keep. When you leave out `knowledge_base`, `talk_to_agent` or
+  `traces.scoring`, Calibrate keeps the saved one. To see the current setup,
+  read the agent first with [Get agent](/api-reference/agents/get-agent).
 </Warning>
 
 Each part of `config` matches a place in the app:
