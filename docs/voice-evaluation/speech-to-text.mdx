@@ -12,9 +12,7 @@ Compare different speech-to-text models on your dataset of audio recordings and 
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-speech-to-text-datasets.mp4"></video>
 
-A dataset is a set of audio recordings with their reference transcripts. Each recording must be a `.wav` file of at most 10 minutes and 25 MB.
-
-This example has three questions a class 6 student asks the Math homework tutor in Hindi:
+A dataset is a set of audio recordings with their reference transcripts. Each recording is a `.wav` file of at most 10 minutes and 25 MB.
 
 | Recording | Reference transcript |
 | --- | --- |
@@ -22,31 +20,22 @@ This example has three questions a class 6 student asks the Math homework tutor 
 | `question_2.wav` | आधा और एक चौथाई जोड़ो |
 | `question_3.wav` | तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा |
 
-To create a dataset:
+To create one:
 
-1. In the sidebar, click **Speech-to-Text**, then click the **Datasets** tab.
+1. In the sidebar, click **Speech-to-Text**, then the **Datasets** tab, then **New dataset**.
 
    <Frame>
      <img src="/images/app/stt-datasets.png" alt="The Datasets tab of the Speech-to-Text page, listing Tutor questions in Hindi with 3 items" />
    </Frame>
 
-2. Click **New dataset**, type a name, and click **Create**.
-3. Upload each recording and type its reference transcript next to it.
+2. Upload each recording with its reference transcript, and click **Save**.
 
    <Frame>
-     <img src="/images/app/stt-dataset-edit.png" alt="The dataset page for Tutor questions in Hindi, with three saved rows, an empty fourth row, a pencil button next to the name and a New evaluation button" />
+     <img src="/images/app/stt-dataset-edit.png" alt="The dataset page for Tutor questions in Hindi, with three saved rows and an empty fourth row" />
    </Frame>
 
-4. Click **Save**.
-
-You can also create a dataset while you start an evaluation.
-
-<Frame>
-  <img src="/images/app/stt-dataset-create.png" alt="The Dataset tab of a new evaluation, with Tutor questions in Hindi typed as the dataset name and the first row filled in" />
-</Frame>
-
 <Accordion title="Upload many recordings at once" icon="file-zipper">
-  Upload a ZIP file with an `audios` folder of `.wav` files and a `data.csv` file. The CSV file has the file name and reference transcript of each recording:
+  Upload a ZIP file with an `audios` folder of `.wav` files and a `data.csv` file:
 
   ```csv
   audio_file,text
@@ -55,111 +44,66 @@ You can also create a dataset while you start an evaluation.
   question_3.wav,तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा
   ```
 
-  Click **Download sample ZIP** to get a ZIP file in the right shape.
+  Click **Download sample ZIP** for a ZIP file in the right shape.
 </Accordion>
-
-Click a dataset to add, change or remove its recordings. To change the audio of a recording, remove it and add it again.
-
-To delete a dataset, click the bin button on its row. Evaluations that used it keep their results.
-
-<Frame>
-  <img src="/images/app/stt-dataset-delete.png" alt="The Delete dataset window, with Cancel and Remove buttons" />
-</Frame>
 
 ## Metrics
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-speech-to-text.mp4"></video>
 
-Each metric compares the predicted transcript with the reference transcript. Every evaluation measures WER and CER.
+Each metric compares the predicted transcript with the reference transcript.
 
-### Word error rate (WER)
-
-WER is the share of words in the reference transcript that the model got wrong, missed or added. 0 means every word matches. Lower is better.
-
-| Reference transcript | Predicted transcript | WER |
+| Metric | What it measures | Better |
 | --- | --- | --- |
-| मुझे भिन्न समझ नहीं आते | मुझे भिन्न समझ नहीं आते | 0.0 |
-| आधा और एक चौथाई जोड़ो | आधा और 1 चौथाई जोड़ो | 0.2 |
-| तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा | तीन बटा पाँच में दो बटा पाँच जोड़ने पर क्या आएगा | 0.09 |
+| WER (word error rate) | The share of words that are wrong, missing or added | Lower |
+| CER (character error rate) | The same, counted in characters, which suits Hindi and other Indian languages | Lower |
+| LLM-WER and LLM-CER | WER and CER scored by an LLM, which does not count words that mean the same, such as "1" and "एक", as wrong | Lower |
+| Intent Score | Whether the predicted transcript keeps what the user meant | Pass |
+| Entity Score | The share of names, places, dates and numbers the model got right | Higher |
 
-WER only checks if the words match. In the second row, "1" and "एक" mean the same, but WER counts a wrong word. In the third row, "दो" changes the question, but the WER is lower.
-
-### Character error rate (CER)
-
-CER works like WER, but counts letters. A small mistake inside a long word costs less. This suits Hindi and other Indian languages, where one word can be long. Lower is better.
-
-### LLM-based metrics
-
-An LLM reads the predicted transcript next to the reference transcript and scores it. These metrics are on by default. Keep them on for Hindi and other Indian languages.
-
-| Metric | What it shows | Range |
-| --- | --- | --- |
-| LLM-WER | WER, but words that mean the same thing, such as "1" and "एक", are not counted as wrong. | 0 and up, lower is better |
-| LLM-CER | CER, counted the same way. | 0 and up, lower is better |
-| Intent Score | Whether the predicted transcript keeps what the user meant. A changed number fails, and so does a question turned into a statement. | Pass or fail |
-| Entity Score | The share of names, places, dates, times and numbers the model got right. | 0 to 1, higher is better |
-
-In the WER example, the second row gets an LLM-WER of 0. The third row still counts as wrong, because "दो" changes the question.
-
-### Custom evaluators
-
-Add custom evaluators to score each transcript in other ways. See [Create an evaluator](/evaluators/create).
+The LLM-based metrics are on by default. Add custom evaluators to score each transcript in other ways. See [Create an evaluator](/evaluators/create).
 
 ## Run an evaluation
 
-1. In the sidebar, click **Speech-to-Text**, then click **New evaluation**.
+1. In the sidebar, click **Speech-to-Text**, then **New evaluation**.
 
    <Frame>
      <img src="/images/app/stt-start.png" alt="The Evaluations tab of the Speech-to-Text page, with the New evaluation button at the top right" />
    </Frame>
 
-2. On the **Dataset** tab, pick a dataset or upload new recordings.
+2. On the **Dataset** tab, pick a dataset.
 
    <Frame>
-     <img src="/images/app/stt-new-evaluation.png" alt="The Dataset tab of a new speech-to-text evaluation, with a row for a recording and an Upload ZIP box" />
+     <img src="/images/app/stt-new-evaluation.png" alt="The Dataset tab of a new speech-to-text evaluation" />
    </Frame>
 
-3. On the **Models** tab, pick the language and tick the models to compare.
+3. On the **Models** tab, pick the language and the models to compare.
 
    <Frame>
-     <img src="/images/app/stt-models.png" alt="The Models tab with Hindi chosen as the language and a list of models, most marked API key needed" />
+     <img src="/images/app/stt-models.png" alt="The Models tab with Hindi chosen as the language and a list of models" />
    </Frame>
 
 4. On the **Evaluators** tab, add any custom evaluators.
 
    <Frame>
-     <img src="/images/app/stt-evaluators-tab.png" alt="The Evaluators tab of a new speech-to-text evaluation, with the built-in LLM-based evaluation metrics switched on and no evaluators added" />
+     <img src="/images/app/stt-evaluators-tab.png" alt="The Evaluators tab of a new speech-to-text evaluation, with the LLM-based metrics switched on" />
    </Frame>
 
 5. Click **Evaluate**.
 
    <Frame>
-     <img src="/images/app/stt-running.png" alt="The results page for Tutor questions in Hindi while it is running, with a tick next to each model that has finished" />
+     <img src="/images/app/stt-running.png" alt="The results page for Tutor questions in Hindi while it is running" />
    </Frame>
-
-You can also click **New evaluation** on a dataset's page.
-
-If your workspace uses its own provider keys, add the key for each model you pick. See [Bring your own keys (BYOK)](/workspaces/byok).
 
 ## Find the best model
 
-To see which model did best, open the **Leaderboard** tab. In this example Sarvam has the lowest WER, 0.08.
+The **Leaderboard** tab ranks the models on each metric. Here Sarvam has the lowest WER.
 
 <Frame>
   <img src="/images/app/stt-results.png" alt="The Leaderboard tab for Tutor questions in Hindi, comparing WER, CER, LLM-WER and LLM-CER for Sarvam, Deepgram and Google" />
 </Frame>
 
-To check each recording against its predicted transcript, open the **Results** tab.
-
-### Export, share and delete
-
-**Export results** downloads every predicted transcript, score and recording. **Share** makes the results page public, so anyone with the link can see it. **Submit for labelling** sends the rows you tick to a labelling task, so people can check the transcripts. See [Create a labelling task](/human-alignment/labelling-tasks).
-
-<Frame>
-  <img src="/images/app/stt-share.png" alt="The results page for Tutor questions in Hindi after sharing, with the Public and Copy link buttons at the top" />
-</Frame>
-
-To delete an evaluation, click the bin button on its row on the **Evaluations** tab. This cannot be undone. The dataset it used is kept.
+You can also export the results, share a link to them, or [send them for labelling](/human-alignment/labelling-tasks).
 
 ## For developers
 

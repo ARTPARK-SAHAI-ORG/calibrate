@@ -12,9 +12,7 @@ Compare different text-to-speech models on your dataset of text to find the best
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-text-to-speech-datasets.mp4"></video>
 
-A dataset is a set of texts for each model to speak. Each text has a length limit, shown on [Rate limits](/workspaces/rate-limits). A workspace that uses its own provider keys has no length limit.
-
-This example has three replies the Math homework tutor gives a class 6 student in Hindi:
+A dataset is a set of texts for each model to speak.
 
 | Text |
 | --- |
@@ -22,33 +20,22 @@ This example has three replies the Math homework tutor gives a class 6 student i
 | चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं? |
 | कोई बात नहीं, एक बार फिर कोशिश करो। |
 
-The second text checks whether each model reads "1/4" the way a Hindi speaker would.
+To create one:
 
-To create a dataset:
-
-1. In the sidebar, click **Text-to-Speech**, then click the **Datasets** tab.
+1. In the sidebar, click **Text-to-Speech**, then the **Datasets** tab, then **New dataset**.
 
    <Frame>
      <img src="/images/app/tts-datasets.png" alt="The Datasets tab of the Text-to-Speech page, listing Tutor replies in Hindi with 3 items" />
    </Frame>
 
-2. Click **New dataset**, type a name, and click **Create**.
-3. Type each text in its own row.
+2. Type each text in its own row, and click **Save**.
 
    <Frame>
-     <img src="/images/app/tts-dataset-edit.png" alt="The dataset page for Tutor replies in Hindi, with three saved rows, an empty fourth row, a pencil button next to the name and a New evaluation button" />
+     <img src="/images/app/tts-dataset-edit.png" alt="The dataset page for Tutor replies in Hindi, with three saved rows and an empty fourth row" />
    </Frame>
 
-4. Click **Save**.
-
-You can also create a dataset while you start an evaluation.
-
-<Frame>
-  <img src="/images/app/tts-dataset-create.png" alt="The Dataset tab of a new evaluation, with Tutor replies in Hindi typed as the dataset name and the first row filled in" />
-</Frame>
-
 <Accordion title="Upload many texts at once" icon="file-csv">
-  Upload a CSV file with one column named `text` and one text per row:
+  Upload a CSV file with one column named `text`:
 
   ```csv
   text
@@ -57,97 +44,61 @@ You can also create a dataset while you start an evaluation.
   कोई बात नहीं, एक बार फिर कोशिश करो।
   ```
 
-  Click **Download sample** to get a CSV file in the right shape.
+  Click **Download sample** for a CSV file in the right shape.
 </Accordion>
-
-Click a dataset to add, change or remove its texts.
-
-To delete a dataset, click the bin button on its row. This cannot be undone.
-
-<Frame>
-  <img src="/images/app/tts-dataset-delete.png" alt="The Delete dataset window, with Cancel and Remove buttons" />
-</Frame>
 
 ## Metrics
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-text-to-speech.mp4"></video>
 
-### Evaluators
-
-An evaluator listens to each audio clip and checks it against its text. An evaluation needs at least one evaluator.
-
-Every new evaluation starts with the Pronunciation evaluator. It checks that the spoken words match the text and are clear. Each audio clip passes or fails, with a short reason.
-
-| Text | What the evaluator heard | Result |
+| Metric | What it measures | Better |
 | --- | --- | --- |
-| बहुत बढ़िया! तुमने सही जवाब दिया। | Every word spoken clearly and correctly | Pass |
-| चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं? | "1/4" read out as "one by four", not "एक बटा चार" | Fail |
+| Pronunciation | An evaluator listens to each audio clip and checks that the words match the text and are clear | Higher pass rate |
+| Latency | The time to first byte (TTFB) of audio, in seconds, as the median across all texts | Lower |
 
-Each model's score is its pass rate. Higher is better.
-
-Add custom evaluators to check other things, such as how natural the voice sounds. See [Create an evaluator](/evaluators/create).
-
-### Latency
-
-Latency is the time to first byte (TTFB) of audio, in seconds. Each model's latency is the median across all texts. Lower is better. Every evaluation measures it.
-
-Latency matters for a voice agent, because the caller waits this long before the agent starts to speak.
+Every evaluation starts with the Pronunciation evaluator. Add custom evaluators to check other things, such as how natural the voice sounds. See [Create an evaluator](/evaluators/create).
 
 ## Run an evaluation
 
-1. In the sidebar, click **Text-to-Speech**, then click **New evaluation**.
+1. In the sidebar, click **Text-to-Speech**, then **New evaluation**.
 
    <Frame>
      <img src="/images/app/tts-start.png" alt="The Evaluations tab of the Text-to-Speech page, with the New evaluation button at the top right" />
    </Frame>
 
-2. On the **Dataset** tab, pick a dataset or type new texts.
+2. On the **Dataset** tab, pick a dataset.
 
    <Frame>
-     <img src="/images/app/tts-new-evaluation.png" alt="The Dataset tab of a new text-to-speech evaluation, with a row for text and an Upload CSV box" />
+     <img src="/images/app/tts-new-evaluation.png" alt="The Dataset tab of a new text-to-speech evaluation" />
    </Frame>
 
-3. On the **Models** tab, pick the language and tick the models to compare.
+3. On the **Models** tab, pick the language and the models to compare.
 
    <Frame>
-     <img src="/images/app/tts-models.png" alt="The Models tab with Hindi chosen as the language and a list of models, most marked API key needed" />
+     <img src="/images/app/tts-models.png" alt="The Models tab with Hindi chosen as the language and a list of models" />
    </Frame>
 
 4. On the **Evaluators** tab, add any custom evaluators.
 
    <Frame>
-     <img src="/images/app/tts-evaluators-tab.png" alt="The Evaluators tab of a new text-to-speech evaluation, with the pre-built Pronunciation evaluator added" />
+     <img src="/images/app/tts-evaluators-tab.png" alt="The Evaluators tab of a new text-to-speech evaluation, with the Pronunciation evaluator added" />
    </Frame>
 
 5. Click **Evaluate**.
 
    <Frame>
-     <img src="/images/app/tts-running.png" alt="The results page for Tutor replies in Hindi while it is running, with a tick next to each model that has finished" />
+     <img src="/images/app/tts-running.png" alt="The results page for Tutor replies in Hindi while it is running" />
    </Frame>
-
-You can also click **New evaluation** on a dataset's page.
-
-If your workspace uses its own provider keys, add the key for each model you pick. See [Bring your own keys (BYOK)](/workspaces/byok).
 
 ## Find the best model
 
-To see which model did best, open the **Leaderboard** tab. In this example Sarvam passes every text and has the lowest latency, 0.32 seconds.
+The **Leaderboard** tab ranks the models on each metric. Here Sarvam passes every text and has the lowest latency.
 
 <Frame>
   <img src="/images/app/tts-results.png" alt="The Leaderboard tab for Tutor replies in Hindi, comparing Pronunciation and latency for Sarvam, ElevenLabs and Google" />
 </Frame>
 
-To listen to each audio clip, open the **Results** tab. To read why a clip passed or failed, hover over the info button next to its result.
-
-### Export, share and delete
-
-**Export results** downloads every score and audio clip. **Share** makes the results page public, so anyone with the link can see it. **Submit for labelling** sends the rows you tick to a labelling task, so people can listen and check them. See [Create a labelling task](/human-alignment/labelling-tasks).
-
-<Frame>
-  <img src="/images/app/tts-share.png" alt="The results page for Tutor replies in Hindi after sharing, with the Public and Copy link buttons at the top" />
-</Frame>
-
-To delete an evaluation, click the bin button on its row on the **Evaluations** tab. This cannot be undone. The dataset it used is kept.
+You can also listen to each audio clip, export the results, share a link to them, or [send them for labelling](/human-alignment/labelling-tasks).
 
 ## For developers
 
