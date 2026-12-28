@@ -52,6 +52,8 @@ Any **Custom fields** you add to the connection are also sent in the body of eve
 
 The body can also hold a `model` field, which names the LLM your agent should use for that request. Calibrate adds it only when you compare LLMs. See [Enable benchmarking across models](#enable-benchmarking-across-models).
 
+Every request also carries the header `X-Calibrate-Eval: 1`, so your agent can tell a test from a real user.
+
 ### Response format
 
 Your agent returns a `response` field with its text reply:
@@ -91,6 +93,10 @@ Each tool call can also have an `output` field: what the tool gave back when you
   Your agent's reply must include a `response` field, a `tool_calls` field, or
   both.
 </Warning>
+
+### Time limits and retries
+
+Calibrate waits up to 60 seconds for each reply during a run, and up to 30 seconds during the connection check. When your agent answers with 429, 502, 503 or 504, or the connection drops, Calibrate sends the request again, up to 4 times in all.
 
 ### Report cost, latency and tokens
 
