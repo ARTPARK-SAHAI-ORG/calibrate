@@ -6,31 +6,31 @@ description: "Run the same tests on several LLMs and pick the one that does best
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-compare-models.mp4"></video>
 
-Your tests run on the LLM your agent is set up with. Another LLM may pass more tests, reply faster or cost less. A model comparison runs the same tests on up to five LLMs and ranks them.
+Your tests run on the LLM your agent is set up with. Another LLM may pass more tests, reply faster or cost less. A model comparison runs the same tests on several LLMs and ranks them.
 
 This page compares three LLMs on the four tests of a math tutor agent for class 6 students.
 
 ## Start a comparison
 
-Pick the LLMs to compare, such as `openai/gpt-4.1-mini`, `google/gemini-2.5-flash` and `anthropic/claude-haiku-4.5`, and start the comparison.
+Pick up to five LLMs to compare, such as `openai/gpt-4.1-mini`, `google/gemini-3.5-flash-lite` and `anthropic/claude-haiku-4.5`, and start the comparison.
 
 <Frame>
-  <img src="/images/app/agents-compare-dialog.png" alt="The Compare different models window with openai/gpt-4.1-mini, google/gemini-2.5-flash and anthropic/claude-haiku-4.5 chosen" />
+  <img src="/images/app/agents-compare-dialog.png" alt="The Compare different models window with openai/gpt-4.1-mini, google/gemini-3.5-flash-lite and anthropic/claude-haiku-4.5 chosen" />
 </Frame>
 
-The comparison uses every test of the agent, or only the tests you pick first. An LLM that Calibrate no longer offers must be removed or replaced before the comparison can run.
+The comparison uses every test of the agent, or only the tests you pick first. An LLM that cannot be used, such as one that has been retired, must be removed or replaced before the comparison can run.
 
 ## Compare models for an agent you connected
 
-If **Support benchmarking different models** is off for your agent, Calibrate first asks which provider your agent uses. It then offers only that provider's LLMs. See [Connect your own agent](/add-agent/connect#enable-benchmarking-across-models).
+If **Support benchmarking different models** is off for your agent, Calibrate first asks which provider your agent uses for LLMs, and turns the setting on. With a provider other than OpenRouter, you can compare only that provider's LLMs. See [Connect your own agent](/add-agent/connect#enable-benchmarking-across-models).
 
 <Frame>
   <img src="/images/app/agents-compare-connected.png" alt="The Compare models window asking which provider your agent uses for models, with OpenRouter picked" />
 </Frame>
 
-Calibrate checks that your agent works with each LLM, and starts the comparison only when every check passes. When a check fails, you can see why, fix your agent and check again. See [Connect your own agent](/add-agent/connect#verify-your-connection).
+Calibrate checks that your agent works with each LLM it has not checked before, and starts the comparison only when every check passes. When a check fails, you can see why, fix your agent and check again. See [Connect your own agent](/add-agent/connect#verify-your-connection).
 
-Each LLM in the comparison calls your agent's server, so running them together puts more load on it.
+Calibrate calls your agent's server once for each test and each LLM, so running the LLMs at the same time puts more load on it.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ You can save your choice as the default for your workspace. See [Settings](/work
 
 ## See which model did best
 
-The results rank the LLMs on pass rate, latency, cost and each evaluator.
+The results compare the LLMs on pass rate, latency, cost and each evaluator.
 
 <Frame>
   <img src="/images/app/agents-compare-models.png" alt="The results of a model comparison for the math tutor agent, with three models and bar charts of pass rate and latency" />
@@ -49,10 +49,10 @@ The results rank the LLMs on pass rate, latency, cost and each evaluator.
 | Model | Test pass rate (%) | Latency | Average cost |
 | --- | --- | --- | --- |
 | gpt-4.1-mini | 75% | 820 ms | $0.0011 |
-| gemini-2.5-flash | 100% | 640 ms | $0.0007 |
+| gemini-3.5-flash-lite | 100% | 640 ms | $0.0007 |
 | claude-haiku-4.5 | 100% | 910 ms | $0.0016 |
 
-In this comparison, gemini-2.5-flash passed every test and was the fastest and cheapest.
+In this comparison, `gemini-3.5-flash-lite` passed every test and was the fastest and cheapest.
 
 You can also rank the LLMs by what matters most to you: quality, cost or latency.
 
@@ -64,13 +64,22 @@ You can also compare models using the API, the Python SDK or the CLI. You need a
 
 ### API
 
+For an agent you connected, check the connection with each model first, or the comparison is refused:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents/<agent id>/verify-connection \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "openai/gpt-4.1-mini"}'
+```
+
 Compare three models on every test linked to the agent. To use only some tests, add their IDs as `test_uuids`:
 
 ```bash
 curl -X POST https://api.calibrate.artpark.ai/agent-tests/agent/<agent id>/benchmark \
   -H "X-API-Key: <your API key>" \
   -H "Content-Type: application/json" \
-  -d '{"models": ["openai/gpt-4.1-mini", "google/gemini-2.5-flash", "anthropic/claude-haiku-4.5"]}'
+  -d '{"models": ["openai/gpt-4.1-mini", "google/gemini-3.5-flash-lite", "anthropic/claude-haiku-4.5"]}'
 ```
 
 | `parallel_models` | How the models run |
@@ -89,8 +98,8 @@ curl https://api.calibrate.artpark.ai/agent-tests/benchmark/<task id> \
 
 ```json
 [
-  { "model": "openai/gpt-4.1-mini", "test_pass_rate": "1.0", "Correctness": "1.0" },
-  { "model": "google/gemini-2.5-flash", "test_pass_rate": "1.0", "Correctness": "1.0" }
+  { "model": "openai/gpt-4.1-mini", "passed": "3", "total": "4", "pass_rate": "75.0", "<evaluator name>": "75.0" },
+  { "model": "google/gemini-3.5-flash-lite", "passed": "4", "total": "4", "pass_rate": "100.0", "<evaluator name>": "100.0" }
 ]
 ```
 
@@ -107,7 +116,7 @@ client = Calibrate(api_key="<your API key>")
 
 comparison = client.agent_tests.benchmark(
     agent_uuid="<agent id>",
-    models=["openai/gpt-4.1-mini", "google/gemini-2.5-flash", "anthropic/claude-haiku-4.5"],
+    models=["openai/gpt-4.1-mini", "google/gemini-3.5-flash-lite", "anthropic/claude-haiku-4.5"],
 )
 time.sleep(15)
 result = client.agent_tests.get_benchmark(task_id=comparison.task_id)
@@ -126,7 +135,7 @@ Give `--models` once for each model:
 calibrate agent-tests benchmark --api-key-auth "<your API key>" \
   --agent-uuid <agent id> \
   --models openai/gpt-4.1-mini \
-  --models google/gemini-2.5-flash \
+  --models google/gemini-3.5-flash-lite \
   --models anthropic/claude-haiku-4.5
 
 calibrate agent-tests get-benchmark --api-key-auth "<your API key>" --task-id <task id>
