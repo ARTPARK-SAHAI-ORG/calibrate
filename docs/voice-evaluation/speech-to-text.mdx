@@ -18,19 +18,17 @@ A dataset is a set of audio recordings with their reference transcripts. Each re
 | `question_2.wav` | आधा और एक चौथाई जोड़ो |
 | `question_3.wav` | तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा |
 
-To create one:
+Create a dataset on the **Datasets** tab of **Speech-to-Text**.
 
-1. In the sidebar, click **Speech-to-Text**, then the **Datasets** tab, then **New dataset**.
+<Frame>
+  <img src="/images/app/stt-datasets.png" alt="The Datasets tab of the Speech-to-Text page, listing Tutor questions in Hindi with 3 items" />
+</Frame>
 
-   <Frame>
-     <img src="/images/app/stt-datasets.png" alt="The Datasets tab of the Speech-to-Text page, listing Tutor questions in Hindi with 3 items" />
-   </Frame>
+Add each recording with its reference transcript, and save the dataset.
 
-2. Upload each recording with its reference transcript, and click **Save**.
-
-   <Frame>
-     <img src="/images/app/stt-dataset-edit.png" alt="The dataset page for Tutor questions in Hindi, with three saved rows and an empty fourth row" />
-   </Frame>
+<Frame>
+  <img src="/images/app/stt-dataset-edit.png" alt="The dataset page for Tutor questions in Hindi, with three saved rows and an empty fourth row" />
+</Frame>
 
 <Accordion title="Upload many recordings at once" icon="file-zipper">
   Upload a ZIP file with an `audios` folder of `.wav` files and a `data.csv` file:
@@ -42,7 +40,7 @@ To create one:
   question_3.wav,तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा
   ```
 
-  Click **Download sample ZIP** for a ZIP file in the right shape.
+  You can download a sample ZIP file in the right shape when you upload.
 </Accordion>
 
 ## Metrics
@@ -53,53 +51,53 @@ Each metric compares the predicted transcript with the reference transcript.
 | --- | --- | --- |
 | WER (word error rate) | The share of words that are wrong, missing or added | Lower |
 | CER (character error rate) | The same, counted in characters, which suits Hindi and other Indian languages | Lower |
-| LLM-WER and LLM-CER | WER and CER scored by an LLM, which does not count words that mean the same, such as "1" and "एक", as wrong | Lower |
+| LLM-WER and LLM-CER | WER and CER as judged by an LLM, which treats words that mean the same, such as "1" and "एक", as correct | Lower |
 | Intent Score | Whether the predicted transcript keeps what the user meant | Pass |
 | Entity Score | The share of names, places, dates and numbers the model got right | Higher |
 
-The LLM-based metrics are on by default. Add custom evaluators to score each transcript in other ways. See [Create an evaluator](/evaluators/create).
+The LLM-based metrics are on by default. Add custom evaluators to check each transcript in other ways. See [Create an evaluator](/evaluators/create).
 
 ## Run an evaluation
 
-1. In the sidebar, click **Speech-to-Text**, then **New evaluation**.
+Start a new evaluation on the **Speech-to-Text** page.
 
-   <Frame>
-     <img src="/images/app/stt-start.png" alt="The Evaluations tab of the Speech-to-Text page, with the New evaluation button at the top right" />
-   </Frame>
+<Frame>
+  <img src="/images/app/stt-start.png" alt="The Evaluations tab of the Speech-to-Text page, with the New evaluation button at the top right" />
+</Frame>
 
-2. On the **Dataset** tab, pick a dataset.
+Pick a dataset.
 
-   <Frame>
-     <img src="/images/app/stt-new-evaluation.png" alt="The Dataset tab of a new speech-to-text evaluation" />
-   </Frame>
+<Frame>
+  <img src="/images/app/stt-new-evaluation.png" alt="The Dataset tab of a new speech-to-text evaluation" />
+</Frame>
 
-3. On the **Models** tab, pick the language and the models to compare.
+Choose the language and the models to compare.
 
-   <Frame>
-     <img src="/images/app/stt-models.png" alt="The Models tab with Hindi chosen as the language and a list of models" />
-   </Frame>
+<Frame>
+  <img src="/images/app/stt-models.png" alt="The Models tab with Hindi chosen as the language and a list of models" />
+</Frame>
 
-4. On the **Evaluators** tab, add any custom evaluators.
+Add any custom evaluators.
 
-   <Frame>
-     <img src="/images/app/stt-evaluators-tab.png" alt="The Evaluators tab of a new speech-to-text evaluation, with the LLM-based metrics switched on" />
-   </Frame>
+<Frame>
+  <img src="/images/app/stt-evaluators-tab.png" alt="The Evaluators tab of a new speech-to-text evaluation, with the LLM-based metrics switched on" />
+</Frame>
 
-5. Click **Evaluate**.
+Start the evaluation.
 
-   <Frame>
-     <img src="/images/app/stt-running.png" alt="The results page for Tutor questions in Hindi while it is running" />
-   </Frame>
+<Frame>
+  <img src="/images/app/stt-running.png" alt="The results page for Tutor questions in Hindi while it is running" />
+</Frame>
 
 ## Find the best model
 
-The **Leaderboard** tab ranks the models on each metric. Here Sarvam has the lowest WER.
+The leaderboard ranks the models on each metric. In this example, Sarvam has the lowest WER.
 
 <Frame>
   <img src="/images/app/stt-results.png" alt="The Leaderboard tab for Tutor questions in Hindi, comparing WER, CER, LLM-WER and LLM-CER for Sarvam, Deepgram and Google" />
 </Frame>
 
-You can also export the results, share a link to them, or [send them for labelling](/human-alignment/labelling-tasks).
+You can also export the results, share a link to them, or send them for labelling. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ## For developers
 
@@ -170,7 +168,7 @@ See the [Datasets](/api-reference/datasets/create-dataset) section of the API re
 
 ### Python SDK
 
-To install the library, see the [Python library overview](/sdk/overview).
+To install the Python SDK, see the [Python SDK overview](/sdk/overview).
 
 ```python
 from calibrate import Calibrate
@@ -222,6 +220,6 @@ See [Datasets](/cli/calibrate/datasets) in the CLI reference.
     Compare text-to-speech models on your own texts
   </Card>
   <Card title="Voice simulations" icon="phone" href="/voice-evaluation/voice-simulations">
-    Have an AI talk to your agent by voice
+    Have an LLM acting as a user talk to your agent by voice
   </Card>
 </CardGroup>

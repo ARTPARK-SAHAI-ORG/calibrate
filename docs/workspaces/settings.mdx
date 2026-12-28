@@ -1,43 +1,57 @@
 ---
 title: "Settings"
-description: "Rename a workspace, choose how models are compared, and set how many messages a day each agent answers"
+description: "Change your workspace's name, branding and default settings"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-workspace-settings-settings.mp4"></video>
 
 ## Open your workspace
 
-1. Click the workspace name at the top of the sidebar.
-2. Click **Your workspace**.
+Open **Your workspace** from the workspace name at the top of the sidebar.
 
 <Frame>
   <img src="/images/app/workspace-settings-menu.png" alt="The workspace menu open under the workspace name, with Your workspace below the list of workspaces" />
 </Frame>
 
-**Your workspace** has four tabs: **Members**, **API keys**, **Bring your own keys (BYOK)** and **Settings**. This page covers the **Settings** tab.
+Your workspace holds the workspace's [Members](/workspaces/members), [API keys](/workspaces/api-keys), [Bring your own keys (BYOK)](/workspaces/byok) and settings.
 
-## The Settings tab
+## Change the workspace settings
 
-The **Settings** tab has three settings.
+Your changes apply once you save them.
 
 <Frame>
-  <img src="/images/app/workspace-settings-general.png" alt="The Settings tab of Your workspace, with the Name field and the Benchmarking choice" />
+  <img src="/images/app/workspace-settings-general.png" alt="The Settings tab of Your workspace, with the Name, Primary colour and Logo fields and the Labelling jobs settings with a preview of the welcome an annotator sees" />
 </Frame>
 
-### Name
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | The name of the workspace | The name it was created with |
+| **Primary colour** | The main colour of the workspace's labelling job pages | The Calibrate colour |
+| **Logo** | The logo on the workspace's labelling job pages. A PNG or JPG, at least 100 × 100 px and up to 5 MB | None |
 
-Type a new name for the workspace and click **Save**.
+### Labelling jobs
+
+An annotator sees a welcome on opening a labelling job. Each labelling task can change these settings for its own jobs.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Welcome heading** | The heading of the welcome | `Welcome to your labelling task` |
+| **Welcome description** | The text under the heading | A line saying what annotators do in that kind of task |
+| **Show the example image** | Whether the welcome shows an example picture of a labelling job | On |
 
 ### LLM benchmarking
 
-Choose **Parallel** or **Sequential**. This sets how models run when you [compare models on your tests](/llm-evaluation/compare-models). **Parallel** is quicker but puts more load on your agent's server. Pick **Sequential** to avoid overloading it.
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Parallel** or **Sequential** | How the models run when you benchmark them on your tests. **Parallel** runs them at the same time, which is quicker but puts more load on your agent's server. **Sequential** runs them one after another. See [Benchmark models on latency, cost and accuracy](/llm-evaluation/compare-models) | **Parallel** |
 
 ### Agent chats
 
-Type the number of messages an agent answers each day on its chat link. Every agent uses this number unless it has its own. To give one agent its own number, open that agent's **Settings** tab.
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Messages per day** | How many messages each agent answers in a day on its chat link. An agent set to its own number on its **Settings** tab uses that number. See [Chat with your agent](/llm-evaluation/chat-link) | 200 |
 
-- A new workspace starts at 200 messages per day.
-- The number cannot be higher than your workspace's maximum. Hover over the information icon next to **Agent chats** to see it. A workspace that uses its own provider keys has no maximum. See [Rate limits](/workspaces/rate-limits).
+The number can be at most your workspace's limit. See [Rate limits](/workspaces/rate-limits).
 
 ## Next steps
 
