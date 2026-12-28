@@ -1,0 +1,99 @@
+name: Docs check
+
+# The one Docs check, for calibrate, calibrate-frontend and calibrate-backend.
+# Claude reads the pull request's changes and names the docs pages they make
+# wrong or incomplete. Those pages must change in the docs pull request linked
+# with a "Docs:" line, or in this same pull request when same_pr is true.
+# The label docs-not-needed passes it.
+#
+# A caller runs it on pull_request with types [opened, edited, synchronize,
+# reopened, labeled, unlabeled], with permissions contents: read and
+# pull-requests: read, and with secrets: inherit (for CLAUDE_CODE_OAUTH_TOKEN).
+on:
+  workflow_call:
+    inputs:
+      same_pr:
+        description: The docs change sits in the same pull request as the code.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  Docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decide whether to check
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BODY: ${{ github.event.pull_request.body }}
+          SAME_PR: ${{ inputs.same_pr }}
+          LABELLED: ${{ contains(github.event.pull_request.labels.*.name, 'docs-not-needed') }}
+        run: |
+          if [ "$LABELLED" = true ]; then echo "✓ This pull request has the docs-not-needed label."; exit 0; fi
+          if [ "$SAME_PR" = true ]; then
+            files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+            if ! grep -q '^calibrate_agent/' <<<"$files"; then echo "✓ This pull request changes nothing under calibrate_agent/."; exit 0; fi
+          else
+            docs_pr=$(tr -d '\r' <<<"$BODY" | sed -nE 's#^Docs: https://github\.com/ARTPARK-SAHAI-ORG/calibrate/pull/([0-9]+)/? *$#\1#p' | head -1)
+            echo "docs_pr=$docs_pr" >> "$GITHUB_OUTPUT"
+          fi
+          echo "check=true" >> "$GITHUB_OUTPUT"
+
+      # At the top of the workspace, because claude-code-action works in a
+      # checkout of the repository the pull request belongs to.
+      - name: Check out the pull request
+        if: steps.decide.outputs.check
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Check out the docs
+        if: steps.decide.outputs.check
+        uses: actions/checkout@v4
+        with:
+          repository: ARTPARK-SAHAI-ORG/calibrate
+          ref: main
+          path: docs-repo
+
+      - name: Gather the changes
+        if: steps.decide.outputs.check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          DOCS_PR: ${{ steps.decide.outputs.docs_pr }}
+          SAME_PR: ${{ inputs.same_pr }}
+        run: |
+          # ponytail: gh pr diff refuses a diff over 20,000 lines; read it with git if that happens.
+          mkdir -p .docs-check
+          gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json title,url,body --jq '"# \(.title)\n\n\(.url)\n\n\(.body // "")"' > .docs-check/change.md
+          gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" > .docs-check/change.diff
+          if [ "$SAME_PR" = true ]; then
+            cp .docs-check/change.diff .docs-check/docs.diff
+          elif [ -n "$DOCS_PR" ]; then
+            gh pr diff "$DOCS_PR" --repo ARTPARK-SAHAI-ORG/calibrate > .docs-check/docs.diff ||
+              { echo "✗ Could not read docs pull request #$DOCS_PR. Check the link in the Docs line."; exit 1; }
+          fi
+
+      - name: Ask Claude which pages need to change
+        if: steps.decide.outputs.check
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The caller's own token, so no Claude GitHub App is needed in the caller's repository.
+          github_token: ${{ github.token }}
+          display_report: false
+          claude_args: '--allowedTools "Read,Glob,Grep,Write"'
+          prompt: Read docs-repo/scripts/docs_check_prompt.md and do what it says.
+
+      - name: Read the verdict
+        if: ${{ !cancelled() && steps.decide.outputs.check }}
+        env:
+          DOCS_PR: ${{ steps.decide.outputs.docs_pr }}
+          SAME_PR: ${{ inputs.same_pr }}
+        run: python3 docs-repo/scripts/docs_check_verdict.py .docs-check/verdict.json "$DOCS_PR" "$SAME_PR"

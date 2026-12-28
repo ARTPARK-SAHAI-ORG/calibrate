@@ -60,6 +60,12 @@ git config core.hooksPath .githooks
 
 Every contributor needs to run it once.
 
+### Docs
+
+- A frontend or backend pull request that needs a docs change links to its docs pull request in this repository with a line in its description: `Docs: https://github.com/ARTPARK-SAHAI-ORG/calibrate/pull/<number>`. The docs pull request links back with `Change: <link to the frontend or backend pull request>`, is merged when that change goes live, and gets the videos of its changed pages recorded again.
+- A pull request that changes `calibrate_agent/` changes its docs pages in the same pull request.
+- The Docs check decides which pages need to change. If it is wrong, a maintainer can add the `docs-not-needed` label.
+
 ## Citation
 
 If you use Calibrate in your work, please cite it:

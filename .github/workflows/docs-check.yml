@@ -1,0 +1,18 @@
+name: Docs
+
+# A pull request that changes calibrate_agent/ must change, in the same pull
+# request, the docs pages that the change makes wrong or incomplete.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  Docs:
+    uses: ./.github/workflows/docs-check-shared.yml
+    with:
+      same_pr: true
+    secrets: inherit

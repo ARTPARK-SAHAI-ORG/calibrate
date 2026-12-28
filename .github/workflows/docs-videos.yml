@@ -1,0 +1,182 @@
+name: Docs videos
+
+# When a docs pull request changes a page that has a video, records that video
+# again from the code change named in its "Change:" line, and adds it to the
+# pull request. The recording runs the change's code, so it gets no token that
+# can push; a separate job pushes the videos.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: docs-videos-${{ github.event.pull_request.number }}
+
+env:
+  # The commit this workflow makes. A new commit with it does not record again.
+  MESSAGE: Record the videos of the changed pages again
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      only: ${{ steps.pick.outputs.only }}
+      pages: ${{ steps.pick.outputs.pages }}
+      frontend: ${{ steps.pick.outputs.frontend }}
+      backend: ${{ steps.pick.outputs.backend }}
+    steps:
+      - name: Pick the videos of the changed pages
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA" --jq .commit.message)" = "$MESSAGE" ]; then
+            echo "The last commit holds the videos this workflow recorded."; exit 0
+          fi
+          change=$(tr -d '\r' <<<"$BODY" | sed -nE 's#^Change: https://github\.com/ARTPARK-SAHAI-ORG/(calibrate-(frontend|backend))/pull/([0-9]+)/? *$#\1 \3#p' | head -1)
+          if [ -z "$change" ]; then echo "No Change line, so there is nothing to record from."; exit 0; fi
+          read -r repo n <<<"$change"
+          pages=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' | sed -nE 's#^docs/(templates/)?(.*)\.mdx$#\2#p' | paste -sd, -)
+          if [ -z "$pages" ]; then echo "No docs page is changed."; exit 0; fi
+
+          head=$(gh pr view "$n" --repo "ARTPARK-SAHAI-ORG/$repo" --json headRefOid --jq .headRefOid)
+          if [ "$repo" = calibrate-frontend ]; then frontend=$head backend=main; else frontend=main backend=$head; fi
+          gh api "repos/ARTPARK-SAHAI-ORG/calibrate-frontend/contents/e2e/docs-screenshots/videos.ts?ref=$frontend" \
+            -H "Accept: application/vnd.github.raw" > videos.ts
+
+          # videos.ts lists each video's file name, then the docs page it is on.
+          # A page with a ${...} in it is built from a name, and so is its file
+          # name: the page with dashes in place of slashes.
+          only=$(awk -v pages=",$pages," '
+            /^ *file: /{ f=$2 }
+            /^ *page: /{
+              p=$2; gsub(/[",`]/, "", f); gsub(/[",`]/, "", p)
+              if (p !~ /\$\{/) { if (index(pages, "," p ",")) print f; next }
+              re=p; gsub(/\$\{[^}]*\}/, "[^/,]+", re)
+              n=split(pages, a, ",")
+              for (i=1; i<=n; i++) if (a[i] ~ ("^" re "$")) { d=a[i]; gsub("/", "-", d); print d }
+            }
+          ' videos.ts | sort -u | paste -sd, -)
+          if [ -z "$only" ]; then echo "No changed page has a video."; exit 0; fi
+          echo "Recording: $only"
+          { echo "only=$only"; echo "pages=$pages"; echo "frontend=$frontend"; echo "backend=$backend"; } >> "$GITHUB_OUTPUT"
+
+  record:
+    needs: pick
+    if: needs.pick.outputs.only != ''
+    runs-on: ubuntu-latest
+    outputs:
+      copied: ${{ steps.copy.outputs.copied }}
+    env:
+      AUTH_SECRET: ci-placeholder-secret-not-used
+      GOOGLE_CLIENT_ID: ci-placeholder
+      GOOGLE_CLIENT_SECRET: ci-placeholder
+      CALIBRATE_BACKEND_DIR: ${{ github.workspace }}/backend
+    steps:
+      - name: Checkout the frontend
+        uses: actions/checkout@v4
+        with:
+          repository: ARTPARK-SAHAI-ORG/calibrate-frontend
+          ref: ${{ needs.pick.outputs.frontend }}
+          path: frontend
+          persist-credentials: false
+
+      - name: Checkout the backend
+        uses: actions/checkout@v4
+        with:
+          repository: ARTPARK-SAHAI-ORG/calibrate-backend
+          ref: ${{ needs.pick.outputs.backend }}
+          path: backend
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install the frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Install ffmpeg and the backend's system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libasound2-dev
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+
+      - name: Install the backend
+        working-directory: backend
+        run: uv sync --frozen
+
+      - name: Record the videos
+        working-directory: frontend
+        env:
+          DOCS_VIDEOS_ONLY: ${{ needs.pick.outputs.only }}
+        run: npm run docs:videos
+
+      - name: Keep the videos of the changed pages
+        id: copy
+        env:
+          PAGES: ${{ needs.pick.outputs.pages }}
+        run: |
+          mkdir out
+          python3 - <<'PY'
+          import json, os, shutil
+          pages = os.environ["PAGES"].split(",")
+          for v in json.load(open("frontend/docs-videos/manifest.json")):
+              if v["page"] in pages:
+                  shutil.copy(f"frontend/docs-videos/{v['file']}", f"out/{v['file']}")
+                  print("Kept", v["file"])
+          PY
+          if [ -n "$(ls out)" ]; then echo "copied=true" >> "$GITHUB_OUTPUT"; else echo "No video was recorded for these pages."; fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.copy.outputs.copied
+        with:
+          name: videos
+          path: out/
+          retention-days: 1
+
+  commit:
+    needs: record
+    if: needs.record.outputs.copied == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.SYNC_APP_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+
+      - name: Checkout the docs pull request
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: videos
+          path: docs/videos
+
+      - name: Commit the videos
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git add docs/videos
+          if git diff --cached --quiet; then echo "The videos did not change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE"
+          git push origin "HEAD:$BRANCH"
