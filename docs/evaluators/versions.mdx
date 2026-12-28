@@ -78,7 +78,7 @@ Deleting an evaluator removes it from everywhere it is used, and cannot be undon
 
 ## For developers
 
-You can also manage versions from your own code. You need an API key: see [API keys](/workspaces/api-keys) to create one. The evaluator ID is the part of the evaluator page's address after `/evaluators/`.
+You can also manage versions using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The evaluator ID is the part of the evaluator page's address after `/evaluators/`.
 
 Each new version needs its judge model and judge prompt. A rating evaluator also needs its scale. Variable names stay the same as in the first version. `make_live` set to `true` makes the new version the current one.
 
