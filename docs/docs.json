@@ -431,9 +431,14 @@
           "icon": "github"
         },
         {
-          "anchor": "WhatsApp",
+          "anchor": "Community",
           "href": "https://chat.whatsapp.com/JygDNcZ943a3VmZDXYMg5Z",
           "icon": "whatsapp"
+        },
+        {
+          "anchor": "Learning resources",
+          "href": "/reference/learning-resources",
+          "icon": "graduation-cap"
         },
         {
           "anchor": "Changelog",
@@ -450,7 +455,7 @@
   "navbar": {
     "links": [
       {
-        "label": "Join WhatsApp",
+        "label": "Join the Community",
         "href": "https://chat.whatsapp.com/JygDNcZ943a3VmZDXYMg5Z"
       },
       {
