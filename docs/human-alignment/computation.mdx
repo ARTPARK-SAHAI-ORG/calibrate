@@ -31,11 +31,11 @@ This page shows how four numbers are computed, and the kappa for each agreement:
 
 Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tutor agent for class 6 students against two evaluators. Each 🤖 evaluator also evaluated the same four replies.
 
-- `Explains step by step (binary)` checks whether the tutor explains the next step and does not give the answer straight away. Each answer is `Correct` or `Wrong`.
-- `Encouraging tone (rating)` rates how encouraging the tutor sounds. Each answer is a rating from 1 to 5.
+- `No Answer Leak (binary)` checks whether the tutor's reply avoids telling the student the final answer. Each answer is `Correct` or `Wrong`.
+- `Encouraging (rating)` rates how encouraging the tutor sounds. Each answer is a rating from 1 to 5.
 
 <Tabs>
-<Tab title="Explains step by step (binary)">
+<Tab title="No Answer Leak (binary)">
 
 | Item | 👩 Meena | 👨 Kabir | 🤖 Evaluator |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tut
 | 4 | <Correct /> | <Correct /> | <Correct /> |
 
 </Tab>
-<Tab title="Encouraging tone (rating)">
+<Tab title="Encouraging (rating)">
 
 | Item | 👩 Meena | 👨 Kabir | 🤖 Evaluator |
 | --- | --- | --- | --- |
@@ -67,9 +67,9 @@ An annotator can mark an item as one that cannot be rated. Their answers on that
 
 ## How is the human score worked out?
 
-For `Explains step by step (binary)`, the human score is the share of labels that are `Correct`. For `Encouraging tone (rating)`, it is the average rating.
+For `No Answer Leak (binary)`, the human score is the share of labels that are `Correct`. For `Encouraging (rating)`, it is the average rating.
 
-| Annotator | Explains step by step (binary) | Encouraging tone (rating) |
+| Annotator | No Answer Leak (binary) | Encouraging (rating) |
 | --- | --- | --- |
 | 👩 Meena | 3 `Correct` of 4 | 4 + 3 + 5 + 2 = 14 |
 | 👨 Kabir | 2 `Correct` of 4 | 4 + 2 + 5 + 3 = 14 |
@@ -79,9 +79,9 @@ For `Explains step by step (binary)`, the human score is the share of labels tha
 
 ## How is the evaluator score worked out?
 
-For `Explains step by step (binary)`, the evaluator score is the share of items it marked `Correct`. For `Encouraging tone (rating)`, it is the average rating.
+For `No Answer Leak (binary)`, the evaluator score is the share of items it marked `Correct`. For `Encouraging (rating)`, it is the average rating.
 
-| Item | 🤖 Evaluator on Explains step by step (binary) | 🤖 Evaluator on Encouraging tone (rating) |
+| Item | 🤖 Evaluator on No Answer Leak (binary) | 🤖 Evaluator on Encouraging (rating) |
 | --- | --- | --- |
 | 1 | <Correct /> | 5 |
 | 2 | <Correct /> | 4 |
@@ -105,7 +105,7 @@ Evaluators read text only. An evaluator does not evaluate an item with an image,
 Annotator agreement compares 👩 Meena's and 👨 Kabir's answers on each item.
 
 <Tabs>
-<Tab title="Explains step by step (binary)">
+<Tab title="No Answer Leak (binary)">
 
 | Item | 👩 Meena | 👨 Kabir | Same answer? |
 | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Annotator agreement compares 👩 Meena's and 👨 Kabir's answers on each item.
 {/* not-a-ui-label: 3 of 4 items = 75% */}
 
 </Tab>
-<Tab title="Encouraging tone (rating)">
+<Tab title="Encouraging (rating)">
 
 Two ratings that are close agree in part:
 
@@ -143,7 +143,7 @@ On a scale of 1 to 5, that is 1 - difference / (5 - 1).
 Evaluator agreement with humans compares the 🤖 evaluator's answer with each annotator's answer on the same item.
 
 <Tabs>
-<Tab title="Explains step by step (binary)">
+<Tab title="No Answer Leak (binary)">
 
 | Item | 🤖 Evaluator | Annotator | Same answer? |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ Evaluator agreement with humans compares the 🤖 evaluator's answer with each a
 {/* not-a-ui-label: 7 of 8 pairs = 88% */}
 
 </Tab>
-<Tab title="Encouraging tone (rating)">
+<Tab title="Encouraging (rating)">
 
 Each pair is worked out the same way as between the annotators.
 
@@ -182,7 +182,7 @@ Each pair is worked out the same way as between the annotators.
 
 ## Is a high agreement good enough?
 
-Suppose 👩 Meena and 👨 Kabir label 10 other replies on `Explains step by step (binary)`, and each says `Correct` 9 times out of 10 without reading them:
+Suppose 👩 Meena and 👨 Kabir label 10 other replies on `No Answer Leak (binary)`, and each says `Correct` 9 times out of 10 without reading them:
 
 <Answers name="👩 Meena" answers="CCCCCCCCWC" />
 <Answers name="👨 Kabir" answers="CCCCCCCCCW" />
@@ -199,17 +199,17 @@ Kappa runs from -1 to 1: 1 is full agreement, 0 is the same as chance, and below
 
 | Comparison | Agreement | Chance agreement | Kappa |
 | --- | --- | --- | --- |
-| 👩 Meena and 👨 Kabir on `Explains step by step (binary)` | 75% | 50% | (0.75 - 0.5) / (1 - 0.5) = **0.5** |
-| 🤖 Evaluator and the annotators on `Explains step by step (binary)` | 88% | 56% | (0.875 - 0.5625) / (1 - 0.5625) = **0.71** |
-| 👩 Meena and 👨 Kabir on `Encouraging tone (rating)` | 88% | 69% | (0.875 - 0.6875) / (1 - 0.6875) = **0.6** |
-| 🤖 Evaluator and the annotators on `Encouraging tone (rating)` | 75% | 69% | (0.75 - 0.6875) / (1 - 0.6875) = **0.2** |
+| 👩 Meena and 👨 Kabir on `No Answer Leak (binary)` | 75% | 50% | (0.75 - 0.5) / (1 - 0.5) = **0.5** |
+| 🤖 Evaluator and the annotators on `No Answer Leak (binary)` | 88% | 56% | (0.875 - 0.5625) / (1 - 0.5625) = **0.71** |
+| 👩 Meena and 👨 Kabir on `Encouraging (rating)` | 88% | 69% | (0.875 - 0.6875) / (1 - 0.6875) = **0.6** |
+| 🤖 Evaluator and the annotators on `Encouraging (rating)` | 75% | 69% | (0.75 - 0.6875) / (1 - 0.6875) = **0.2** |
 
 How each chance agreement is worked out:
 
-- 👩 Meena and 👨 Kabir on `Explains step by step (binary)`: with exactly two annotators, each person's answers are kept apart ([Cohen's kappa](#which-kappa-is-used)). 👩 Meena says `Correct` 3 times out of 4 and 👨 Kabir 2 times out of 4. Chance = (3/4 x 2/4) + (1/4 x 2/4) = 0.5.
-- 🤖 Evaluator and the annotators on `Explains step by step (binary)`: the evaluator and the annotators are kept apart ([Cohen's kappa](#which-kappa-is-used)). Over the 8 pairs, the evaluator says `Correct` 6 times and the annotators 5 times. Chance = (6/8 x 5/8) + (2/8 x 3/8) = 0.5625.
-- 👩 Meena and 👨 Kabir on `Encouraging tone (rating)`: kept apart, as above. 👩 Meena's ratings are 2, 3, 4 and 5, and so are 👨 Kabir's. Over the 16 ways to pair one of hers with one of his, the agreements add up to (4 x 1) + (6 x 0.75) + (4 x 0.5) + (2 x 0.25) = 11. Chance = 11 / 16 = 0.6875.
-- 🤖 Evaluator and the annotators on `Encouraging tone (rating)`: kept apart, as above. Over the 8 pairs, the evaluator gives 5 twice, 4 four times and 2 twice. The annotators give two each of 2, 3, 4 and 5. Against those, a 5 agrees 0.625 on average, a 4 agrees 0.75 and a 2 agrees 0.625. Chance = (2/8 x 0.625) + (4/8 x 0.75) + (2/8 x 0.625) = 0.6875.
+- 👩 Meena and 👨 Kabir on `No Answer Leak (binary)`: with exactly two annotators, each person's answers are kept apart ([Cohen's kappa](#which-kappa-is-used)). 👩 Meena says `Correct` 3 times out of 4 and 👨 Kabir 2 times out of 4. Chance = (3/4 x 2/4) + (1/4 x 2/4) = 0.5.
+- 🤖 Evaluator and the annotators on `No Answer Leak (binary)`: the evaluator and the annotators are kept apart ([Cohen's kappa](#which-kappa-is-used)). Over the 8 pairs, the evaluator says `Correct` 6 times and the annotators 5 times. Chance = (6/8 x 5/8) + (2/8 x 3/8) = 0.5625.
+- 👩 Meena and 👨 Kabir on `Encouraging (rating)`: kept apart, as above. 👩 Meena's ratings are 2, 3, 4 and 5, and so are 👨 Kabir's. Over the 16 ways to pair one of hers with one of his, the agreements add up to (4 x 1) + (6 x 0.75) + (4 x 0.5) + (2 x 0.25) = 11. Chance = 11 / 16 = 0.6875.
+- 🤖 Evaluator and the annotators on `Encouraging (rating)`: kept apart, as above. Over the 8 pairs, the evaluator gives 5 twice, 4 four times and 2 twice. The annotators give two each of 2, 3, 4 and 5. Against those, a 5 agrees 0.625 on average, a 4 agrees 0.75 and a 2 agrees 0.625. Chance = (2/8 x 0.625) + (4/8 x 0.75) + (2/8 x 0.625) = 0.6875.
 
 ## Why can kappa not be worked out?
 

@@ -5,7 +5,7 @@ description: "Run an evaluator on the labelled items and compare its answers wit
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-agreement.mp4"></video>
 
-Annotators are the people who label items by hand, such as conversations or replies. Once they have labelled the items of a labelling task, run the evaluator on the same items. Calibrate then compares the evaluator's answers with the annotators' answers.
+Once annotators have labelled the items of a labelling task, run the evaluator on the same items. Calibrate then compares the evaluator's answers with the annotators' answers.
 
 ## Run the evaluator
 
@@ -19,7 +19,7 @@ The task keeps every evaluation run, so you can open any of them later.
 
 ## See how often the evaluator agrees with the annotators
 
-For each evaluator, the run shows its score across the items, and how often it gave the same answer as the annotators. The kappa is that agreement after removing what chance alone would produce. Above 0 is better than chance, 0 is the same as chance, and below 0 is worse.
+For each evaluator, you see how it evaluated the items, and how often it gave the same answer as the annotators. The kappa is that agreement after removing what chance alone would produce. Above 0 is better than chance, 0 is the same as chance, and below 0 is worse.
 
 In this run, the evaluator agreed with the annotators 88% of the time. Chance alone would give 56%, so the kappa is 0.71.
 
@@ -29,11 +29,11 @@ For how each number is worked out, see [Human alignment computation](/human-alig
 
 ## Find the items where they disagree
 
-You can see the evaluator's answer and each annotator's answer on every item. You can show only the items where they differ, or only the items with a given answer, such as the ones the evaluator marked **Wrong**.
+You can compare the evaluator's answer with each annotator's answer on every item, and narrow the items to the ones where they differ, or to a given answer, such as `Wrong`.
 
-## See the scores for the whole task
+## See how the whole task was evaluated
 
-The task brings together the evaluator scores, the annotators' scores, and both agreements.
+The task brings together how the evaluators and the annotators evaluated its items, and both agreements.
 
 <Frame><img src="/images/app/human-alignment-task-overview.png" alt="The Overview tab of Check tutor replies: evaluator score 75%, human score 63%, annotator agreement 75% and evaluator agreement with humans 88%" /></Frame>
 
@@ -43,7 +43,7 @@ The task brings together the evaluator scores, the annotators' scores, and both 
 
 ## See whether a new version agrees better
 
-Each time you change the evaluator's prompt, run it again on the same items. The evaluator's own page shows the agreement and kappa of each version. See [Updating an evaluator](/evaluators/versions).
+Each time you create a new version of the evaluator, run it again on the same items. The evaluator's own page shows the agreement and kappa of each version. See [Updating an evaluator](/evaluators/versions).
 
 <Frame>
   <img src="/images/app/human-alignment-agreement-trend.png" alt="The Agreement tab of Explains step by step, showing the Agreement trend chart with agreement and kappa for versions v1 and v2" />
@@ -109,7 +109,7 @@ The response, with some fields left out:
   "evaluators": [
     {
       "evaluator_id": "cc640b8c-23cb-427d-b54a-2169052bc584",
-      "name": "Explains step by step",
+      "name": "No Answer Leak",
       "current": 0.3333,
       "kappa": 0.0,
       "chance_agreement": 0.3333,

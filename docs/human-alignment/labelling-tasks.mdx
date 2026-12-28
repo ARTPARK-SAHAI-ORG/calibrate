@@ -17,7 +17,7 @@ Create a labelling task named `Check tutor replies`.
 
 Choose what the annotators label. For the tutor, that is the whole conversation.
 
-Choose the evaluators the annotators answer, such as `Explains step by step`, which checks whether the tutor explains the next step instead of giving the answer. Only evaluators that judge what you chose are offered.
+Choose the evaluators the annotators answer, such as `No Answer Leak`, which checks whether the tutor's reply avoids telling the student the final answer. Only evaluators that judge what you chose are offered.
 
 ## Add items
 
@@ -39,7 +39,7 @@ Each item is one conversation for the annotators to label. You can add items in 
 
     <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-labelling-tasks-add-files.mp4"></video>
 
-    A file can be JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC, WAV, OGG or OPUS, of at most 25 MB.
+    Each file can be at most 25 MB.
 
     Evaluators read text only. They do not evaluate an item with an image, a video, or a voice note with no transcript.
 
@@ -71,8 +71,6 @@ Each item is one conversation for the annotators to label. You can add items in 
   </Accordion>
 </AccordionGroup>
 
-The task lists every item and who has labelled it.
-
 <Frame><img src="/images/app/human-alignment-dataset.png" alt="The Dataset tab of the Check tutor replies task with four items, each labelled by Kabir and Meena" /></Frame>
 
 ## Send items to annotators
@@ -95,8 +93,6 @@ Each job has these settings:
 The defaults come from the **Settings** tab of **Human alignment**, and apply to every new labelling job in the workspace. When a job's settings differ from the defaults, you can save them as the new defaults.
 
 Calibrate creates one labelling job for each annotator, each with its own link. Send each annotator their link.
-
-Each job shows its status and how many items the annotator has finished.
 
 <Frame><img src="/images/app/human-alignment-labelling-jobs.png" alt="The Labelling jobs tab with jobs for Meena and Kabir, both Completed with 4 of 4 items done" /></Frame>
 

@@ -13,43 +13,41 @@ Add each annotator by name, such as `Meena` and `Kabir`. You can also add one wh
 
 <Frame><img src="/images/app/human-alignment-annotators.png" alt="The Annotators tab listing Kabir and Meena, each with 1 job, 75% agreement with others and a binary kappa of 0.50" /></Frame>
 
-For each annotator, Calibrate shows how many labelling jobs they have, and how often their answers match the other annotators' answers on the same items, with its kappa: that agreement after removing what chance alone would produce. For how it is worked out, see [Human alignment computation](/human-alignment/computation).
+You can see how many labelling jobs each annotator has, and how often their answers match the other annotators' answers on the same items. See [Human alignment computation](/human-alignment/computation).
 
 ## Open a labelling job
 
-The first time an annotator opens their link, Calibrate shows what the job asks for and offers a short walkthrough of the page.
+The first time an annotator opens their link, Calibrate explains what the job asks for and offers a short walkthrough.
 
 <Frame><img src="/images/app/human-alignment-annotator-view.png" alt="Meena's labelling page for Check tutor replies, showing item 1 of 4 with Correct selected for Explains step by step" /></Frame>
 
-Annotators can go to any item, search the items by their text, and show only the items they have or have not finished.
+Annotators can find any item, by its text or by whether they have finished it.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-find-an-item.mp4"></video>
 
-An item can carry a description and details, which annotators can open. Annotators can view images full size and play videos and voice notes. A voice note comes with its transcript.
+Annotators can read an item's description and details, and view or play any file on it.
 
-## Label an item
+## How annotators label an item
 
-Pick an answer for each evaluator: one of its two labels for a binary evaluator, such as `Correct` or `Wrong`, or an option on the scale for a rating evaluator.
+Annotators give an answer for each evaluator: one of its two labels for a binary evaluator, such as `Correct` or `Wrong`, or a score on the scale for a rating evaluator.
 
 <Frame>
   <img src="/images/app/human-alignment-label-item.png" alt="Meena's labelling page on item 1 of 4, with Correct and Wrong not yet picked and the Submit & Next button greyed out" />
 </Frame>
 
-Give the reasoning for each answer when the job asks for it, and any comment about the item.
+They also give the reasoning for each answer when the job asks for it, and any comment about the item. The job is complete once every item is labelled.
 
-Save the item to go to the next one. An item with a required question left cannot be saved. The job is complete once every item is saved.
+## Items that cannot be rated
 
-## Mark an item that cannot be rated
-
-When an item cannot be judged, for example when the conversation is cut off, mark it as one that cannot be rated and write why.
+When an annotator cannot judge an item, for example because the conversation is cut off, they mark it as one that cannot be rated and write why.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-cannot-rate.mp4"></video>
 
-That annotator's answers on the item are left out of every score and agreement number. If they rate the item later, their answers count again.
+That annotator's answers on the item are left out of every number Calibrate works out. If they rate the item later, their answers count again.
 
 ## Change an answer
 
-Open a saved item, change the answer and save it again.
+Annotators can change an answer on an item they have already labelled.
 
 <Frame>
   <img src="/images/app/human-alignment-update-answer.png" alt="A finished item on Meena's labelling page, with Correct picked for Explains step by step and the Update button at the top right" />
@@ -57,7 +55,7 @@ Open a saved item, change the answer and save it again.
 
 ## Label on a phone
 
-On a phone, the item fills the screen and the questions open from the bottom of the screen.
+Annotators can label on a phone as well as on a laptop.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-label-on-a-phone.mp4"></video>
 
