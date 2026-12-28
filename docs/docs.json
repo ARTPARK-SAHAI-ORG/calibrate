@@ -50,7 +50,7 @@
             ]
           },
           {
-            "group": "Aligning LLM judges with human experts",
+            "group": "Align LLM judges with humans",
             "pages": [
               "human-alignment/overview",
               "human-alignment/labelling-tasks",
