@@ -1,0 +1,47 @@
+name: Merge the docs
+
+# Merges the docs pull request of a code change once that change is live. The
+# frontend calls it after a merge, the backend after a production release.
+# When it cannot merge, it says why on the docs pull request and fails.
+on:
+  workflow_call:
+    inputs:
+      docs_pr:
+        description: The number of the docs pull request.
+        type: number
+        required: true
+      code_pr_url:
+        description: The link to the code pull request it belongs to.
+        type: string
+        required: true
+    secrets:
+      DOCS_MERGE_TOKEN:
+        description: A token that can merge pull requests in ARTPARK-SAHAI-ORG/calibrate.
+        required: true
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Merge the docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge the docs pull request
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_MERGE_TOKEN }}
+          PR: ${{ inputs.docs_pr }}
+          CODE_PR: ${{ inputs.code_pr_url }}
+          REPO: ARTPARK-SAHAI-ORG/calibrate
+        run: |
+          info=$(gh pr view "$PR" --repo "$REPO" --json state,mergeable --jq '"\(.state) \(.mergeable)"')
+          read -r state mergeable <<<"$info"
+          case "$state" in
+            MERGED) echo "✓ Docs pull request #$PR is already merged."; exit 0 ;;
+            CLOSED) why="it is closed" ;;
+            *) if [ "$mergeable" = CONFLICTING ]; then why="it has conflicts with main"
+               elif out=$(gh pr merge "$PR" --repo "$REPO" --squash 2>&1); then echo "✓ Merged docs pull request #$PR."; exit 0
+               else why="GitHub refused the merge: $out"; fi ;;
+          esac
+          echo "✗ Could not merge docs pull request #$PR: $why."
+          gh pr comment "$PR" --repo "$REPO" --body "$CODE_PR is now live, but this docs pull request could not be merged: $why. Fix that, then merge it by hand."
+          exit 1

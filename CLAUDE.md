@@ -425,6 +425,22 @@ outside `docs/`. Other branches commit instantly. Activated per-clone with
   emails `aman.dalmia@artpark.in` on failure via `dawidd6/action-send-mail`.
 - **`.github/workflows/publish.yml`** — release-triggered. Builds the sdist
   and wheel, then publishes them. It runs no tests of its own.
+- **`.github/workflows/docs-check-shared.yml`** — the one Docs check, called by
+  calibrate-frontend and calibrate-backend (`uses: ARTPARK-SAHAI-ORG/calibrate/.github/workflows/docs-check-shared.yml@main`,
+  `secrets: inherit`) and by this repo's `docs-check.yml` with `same_pr: true`.
+  Claude follows `scripts/docs_check_prompt.md`, writes `.docs-check/verdict.json`
+  naming the pages the change needs, and `scripts/docs_check_verdict.py` passes or
+  fails on it. The pages go in the docs pull request linked by a
+  `Docs: <link>` line, or in the same pull request for `calibrate_agent/`. The
+  `docs-not-needed` label passes it.
+- **`.github/workflows/docs-merge-shared.yml`** — called by the frontend after a
+  merge and the backend after a production release, with `docs_pr`,
+  `code_pr_url` and the `DOCS_MERGE_TOKEN` secret. Merges the docs pull request,
+  or comments on it why it could not and fails.
+- **`.github/workflows/docs-videos.yml`** — on a docs pull request with a
+  `Change: <frontend or backend pull request>` line, records again the videos of
+  the changed pages from that change (`npm run docs:videos` in the frontend) and
+  pushes them to the pull request with the Sync App.
 - Secrets required: `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`,
   `MAIL_PASSWORD` (SMTP for failure emails) and `CODECOV_TOKEN`.
 
