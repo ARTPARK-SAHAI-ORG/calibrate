@@ -3,9 +3,9 @@ title: "Connect your own agent"
 description: "Connect the agent you already run so Calibrate can evaluate it"
 ---
 
-<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-agent-connections.mp4"></video>
+Connect your agent's API to Calibrate and start evaluating it.
 
-If your agent already runs on your own server, you can connect it to Calibrate. Calibrate then sends your agent messages to evaluate it.
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-agent-connections.mp4"></video>
 
 This page connects a math tutor agent for class 6 students that runs at `https://example.org/tutor/chat`.
 
@@ -50,7 +50,7 @@ A Basic agent runs only tests with a single user message. Pick **Conversation** 
 
 Any **Custom fields** you add to the connection are also sent in the body of every request.
 
-The body can also hold a `model` field, which names the LLM your agent should use for that request. Calibrate adds it only when you turn on benchmarking. See [Enable benchmarking across models](#enable-benchmarking-across-models).
+The body can also hold a `model` field, which names the LLM your agent should use for that request. Calibrate adds it only when you compare LLMs. See [Enable benchmarking across models](#enable-benchmarking-across-models).
 
 ### Response format
 
@@ -92,9 +92,9 @@ Each tool call can also have an `output` field: what the tool gave back when you
   both.
 </Warning>
 
-### Report cost, speed and tokens
+### Report cost, latency and tokens
 
-Your agent can also send a `metrics` object with each reply. Calibrate then shows the cost, speed and tokens for each test, and uses them when you compare LLMs.
+Your agent can also send a `metrics` object with each reply. Calibrate then shows the cost, latency and tokens for each test, and uses them when you compare LLMs.
 
 ```json
 {
@@ -112,7 +112,7 @@ Every field in `metrics` is optional, and so is the whole object.
 
 | Field | What it is |
 | --- | --- |
-| `cost` | What the reply cost |
+| `cost` | What the reply cost, in US dollars |
 | `prompt_tokens` | The number of tokens the LLM read |
 | `completion_tokens` | The number of tokens the LLM wrote |
 | `total_tokens` | The total number of tokens. Leave it out and Calibrate adds up `prompt_tokens` and `completion_tokens` |
@@ -195,16 +195,17 @@ Fill in your agent's connection details and save them.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Agent URL** | The web address Calibrate sends each `POST` request to, such as `https://example.org/tutor/chat`. Required | None |
+| **Agent URL** | The web address Calibrate sends each `POST` request to, such as `https://example.org/tutor/chat`. It must be a public address on the internet. Calibrate cannot reach `localhost` or a private network. Required | None |
 | **Headers** | Headers sent with every request, such as a key your agent checks before it answers | None |
 | **Custom fields** | Extra fields sent in the body of every request | None |
-| **Support benchmarking different models** | Adds a `model` field to each request, so you can run the same tests on several LLMs. See [Enable benchmarking across models](#enable-benchmarking-across-models) | Off |
+| **Support benchmarking different models** | Lets you run the same tests on several LLMs. Calibrate then adds a `model` field to each request of a model comparison. See [Enable benchmarking across models](#enable-benchmarking-across-models) | Off |
+| **Model provider** | The company your agent uses to call LLMs. It sets the format of the `model` field | OpenRouter |
 
 ## Verify your connection
 
-Calibrate checks that it can reach your agent and that the reply has the right format. Your agent must pass this check before you run tests or text simulations.
+Calibrate checks that it can reach your agent and that the reply has the right format. Your agent must pass this check before you run tests or text simulations on it, or share its chat link.
 
-Start the check with a sample conversation. You can change the conversation, and you see the exact request body before Calibrate sends it.
+Start the check with a sample message. You can change what is sent, and you see the exact request body before Calibrate sends it.
 
 <Frame>
   <img src="/images/app/agents-verify-connection.png" alt="The Verify connection dialog, with one user message on the left and the request body preview on the right" />
@@ -224,9 +225,9 @@ Calibrate can run the same tests on several LLMs, so you can see which one does 
   time.
 </Warning>
 
-Turn on **Support benchmarking different models**, and pick the **Model provider** your agent uses to call LLMs. The default provider is OpenRouter.
+Turn on **Support benchmarking different models**, and pick the **Model provider** your agent uses to call LLMs.
 
-Calibrate then adds a `model` field to each request:
+When you compare LLMs, Calibrate adds a `model` field to each request:
 
 ```json
 {
@@ -240,7 +241,7 @@ The format of `model` depends on the provider you pick:
 | **Model provider** | `model` sent |
 | --- | --- |
 | OpenRouter | The company and the model name, such as `openai/gpt-4.1` |
-| OpenAI | The model name only, such as `gpt-4.1` |
+| Any other provider, such as OpenAI | The model name only, such as `gpt-4.1`. You can compare only that provider's own LLMs |
 
 When you start a model comparison, Calibrate first checks the connection for each LLM you picked that it has not checked before. The comparison starts once those checks pass.
 
@@ -282,13 +283,13 @@ The answer says whether the check passed:
 
 The `config` takes these fields:
 
-| `config` field | Where it is in the app |
+| `config` field | Setting in the app |
 | --- | --- |
-| `agent_url` | **Agent URL** on the **Connection** tab |
-| `agent_headers` | **Headers** on the **Connection** tab, such as `{"Authorization": "Bearer <token>"}` |
-| `default_inputs` | **Custom fields** on the **Connection** tab, such as `{"student_id": "S-104"}` |
-| `supports_benchmark` | **Support benchmarking different models** on the **Connection** tab |
-| `benchmark_provider` | **Model provider** on the **Connection** tab |
+| `agent_url` | **Agent URL** |
+| `agent_headers` | **Headers**, such as `{"Authorization": "Bearer <token>"}` |
+| `default_inputs` | **Custom fields**, such as `{"student_id": "S-104"}` |
+| `supports_benchmark` | **Support benchmarking different models** |
+| `benchmark_provider` | **Model provider** |
 
 See the [Agents](/api-reference/agents/verify-agent-connection) section of the API reference.
 
