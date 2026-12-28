@@ -6,24 +6,24 @@ description: "Pick the evaluators that judge your agent's tests and production t
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-evaluators.mp4"></video>
 
-The evaluators you choose for an agent judge its replies and tool calls. To learn what an evaluator is, see [Evaluators (LLM judges)](/evaluators/overview).
+You choose the evaluators that judge each agent. An evaluator is an LLM judge: it reads what the agent did and evaluates it against criteria you set. See [Evaluators (LLM judges)](/evaluators/overview).
 
 Calibrate uses an agent's evaluators in two places:
 
-- [**Evaluate your agent with unit tests**](/llm-evaluation/tests): a new test starts with these evaluators.
-- [**Continuously monitor your agent**](/llm-evaluation/monitoring): Calibrate judges every production trace with these evaluators.
+- [**Evaluate your agent with unit tests**](/llm-evaluation/tests): a new test that checks the reply starts with these evaluators.
+- [**Continuously monitor your agent**](/llm-evaluation/monitoring): Calibrate judges the traces your app sends with these evaluators. A trace is one turn of a real conversation with your agent.
 
 ## Add evaluators to the agent
 
-You can add any evaluator in your workspace that suits the kind of agent you have.
+You can add any evaluator in your workspace that suits your kind of agent, conversation or basic. Which types suit each kind is listed in [Evaluators (LLM judges)](/evaluators/overview#types-of-evaluators).
 
 You can also create a new evaluator for the agent, or copy one you have and change the copy. Either one is added to the agent. See [Create an evaluator](/evaluators/create).
 
 ## Remove evaluators from the agent
 
-Removing an evaluator takes it off this agent only. It stays in your workspace and on every other agent that uses it.
+You can remove one or more evaluators from this agent. They stay in your workspace and on every other agent that uses them.
 
-You can also delete an evaluator you created. This takes it off every agent and cannot be undone.
+You can also delete an evaluator from your workspace. This removes it from every agent and everywhere else it is used. A deleted evaluator cannot be brought back.
 
 ## For developers
 
