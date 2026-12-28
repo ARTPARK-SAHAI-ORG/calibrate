@@ -35,7 +35,7 @@ structured errors and compact TOON output when an AI coding agent drives it.
     calibrate login
     ```
 
-    Create an API key under [**Workspace settings → API keys**](https://calibrate.artpark.ai/workspace-settings?tab=api-keys). See the [API keys guide](/workspaces/api-keys).
+    Create an API key under [**Your workspace → API keys**](https://calibrate.artpark.ai/workspace-settings?tab=api-keys). See the [API keys guide](/workspaces/api-keys).
   </Step>
   <Step title="Run agent tests">
     ```bash
@@ -80,7 +80,7 @@ All commands support these flags:
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--agent-mode` | — | — | Enable structured errors and default TOON output for AI coding agents. Automatically enabled when a known agent environment is detected (CLAUDE_CODE, CURSOR_AGENT, etc.). Use --agent-mode=false to disable. |
-| `--api-key-auth` | string | — | Workspace API key. Create one under Workspace settings → API keys. |
+| `--api-key-auth` | string | — | Workspace API key. Create one under Your workspace → API keys. |
 | `--color` | string | `auto` | Control colored output: auto (color when output is a TTY), always, or never. Respects NO_COLOR and FORCE_COLOR env vars. |
 | `-d, --debug` | — | — | Log request and response diagnostics to stderr |
 | `--dry-run` | — | — | Preview the request that would be sent without executing it (output to stderr) |
