@@ -77,7 +77,7 @@
             ]
           },
           {
-            "group": "Evaluate Text-to-Speech models",
+            "group": "Evaluate Text-to-speech models",
             "pages": [
               "text-to-speech/benchmark",
               "text-to-speech/metrics",
