@@ -44,6 +44,8 @@ The simulation opens on its **Config** tab.
 
 After you click **Create**, these choices are fixed. To try a different mix, add another simulation.
 
+One simulation has a limit on how many personas and scenarios it can have, shown on [Rate limits](/reference/rate-limits). A workspace that uses its own provider keys has no such limit.
+
 <Note>
   An agent you connect from your own server must pass a connection check first.
   If it has not, the Config tab shows **Verify the connection**, which takes you
@@ -65,6 +67,8 @@ Click **Launch** at the top right of the simulation, then pick one:
 </Frame>
 
 Calibrate has one conversation for each persona and scenario pair. Two personas and two scenarios give four conversations. The run page opens and fills in as each conversation finishes.
+
+To stop a run that is queued or running, click **Stop** at the top right of the run page, then click **Stop** again to confirm. Stopping a run cannot be undone.
 
 <Note>
   Voice simulations work only for agents built in Calibrate. An agent you
@@ -114,6 +118,15 @@ A voice run has the same cards and table. The **Overall Metrics** section has tw
 
 The transcript of a voice run has an audio player for each turn. **Hear the full conversation** at the top plays the whole call.
 
+## When a run fails
+
+A failed run shows a red box headed **Something went wrong** at the top of the run page.
+
+- If some conversations finished, the box says how many, and the table below shows them.
+- If no conversation finished, the box says the run failed before it produced any result.
+
+When Calibrate recorded a reason, it appears under **Details**. Click **Copy** to copy it.
+
 ## Find past runs
 
 Every run of a simulation is listed on its **Runs** tab, with its status, whether it was text or voice, and when it was created. Click a run to open it.
@@ -121,6 +134,15 @@ Every run of a simulation is listed on its **Runs** tab, with its status, whethe
 <Frame>
   <img src="/images/app/simulations-runs-tab.png" alt="The Runs tab of Tutor practice sessions listing Run 2, a voice run, and Run 1, a text run, both Done" />
 </Frame>
+
+To show only some runs, click the filter button next to the run count. Under **Status**, pick **Done**, **Failed**, **Running** or **Queued**, then click **Apply**. Click **Clear all filters** to see every run again.
+
+## Delete runs
+
+- To delete one run, click the bin button at the end of its row, then click **Delete**.
+- To delete several, tick their rows, click **Delete selected**, then click **Delete**.
+
+If a run is running when you delete it, Calibrate stops it first. Deleting a run cannot be undone.
 
 ## Share or label a run
 
