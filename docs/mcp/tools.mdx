@@ -687,9 +687,9 @@ See **POST /datasets** in the [API reference](/api-reference/introduction) tab f
 
 ### upload-dataset-item
 
-Upload one WAV clip (at most 25 MB and 10 minutes) with its
-ground-truth transcript and append it to an STT dataset in the
-caller's org.
+Append one item to a dataset in the caller's org. For an STT dataset,
+send a WAV clip (at most 25 MB and 10 minutes) with its ground-truth
+transcript. For a TTS dataset, send only the text.
 
 **Scope:** `write` · **Access:** Write
 
@@ -697,9 +697,9 @@ caller's org.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `dataset_id` | string | Yes | The STT dataset to add the item to |
-| `audio` | string | Yes | WAV file of the spoken audio, at most 25 MB and 10 minutes long |
-| `text` | string | Yes | Ground-truth transcript of the audio |
+| `dataset_id` | string | Yes | The dataset to add the item to |
+| `audio` | string | No | WAV file of the spoken audio, at most 25 MB and 10 minutes long. **Required for STT datasets. Must be omitted for TTS datasets** |
+| `text` | string | Yes | For STT, the ground-truth transcript of the audio. For TTS, the text to synthesize |
 
 See **POST /datasets/&#123;dataset_id&#125;/items/upload** in the [API reference](/api-reference/introduction) tab for the full schema.
 

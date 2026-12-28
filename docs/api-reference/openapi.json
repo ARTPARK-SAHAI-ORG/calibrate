@@ -1743,26 +1743,32 @@
         ],
         "title": "BenchmarkStatusResponse"
       },
-      "Body_upload_stt_item_datasets__dataset_id__items_upload_post": {
+      "Body_upload_item_datasets__dataset_id__items_upload_post": {
         "properties": {
           "audio": {
-            "type": "string",
-            "format": "binary",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Audio",
-            "description": "WAV file of the spoken audio, at most 25 MB and 10 minutes long"
+            "description": "WAV file of the spoken audio, at most 25 MB and 10 minutes long. **Required for STT datasets. Must be omitted for TTS datasets**"
           },
           "text": {
             "type": "string",
             "title": "Text",
-            "description": "Ground-truth transcript of the audio"
+            "description": "For STT, the ground-truth transcript of the audio. For TTS, the text to synthesize"
           }
         },
         "type": "object",
         "required": [
-          "audio",
           "text"
         ],
-        "title": "Body_upload_stt_item_datasets__dataset_id__items_upload_post"
+        "title": "Body_upload_item_datasets__dataset_id__items_upload_post"
       },
       "BulkCreateItemsResponse": {
         "properties": {
@@ -9912,9 +9918,9 @@
         "tags": [
           "datasets"
         ],
-        "summary": "Upload STT dataset item",
-        "description": "Upload one audio clip with its transcript and append it to an STT dataset",
-        "operationId": "upload_stt_item_datasets__dataset_id__items_upload_post",
+        "summary": "Upload dataset item",
+        "description": "Add one item to a dataset: a WAV file with its transcript for STT, or only the text for TTS",
+        "operationId": "upload_item_datasets__dataset_id__items_upload_post",
         "security": [
           {
             "ApiKeyAuth": []
@@ -9927,13 +9933,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The STT dataset to add the item to",
+              "description": "The dataset to add the item to",
               "examples": [
                 "f47ac10b-58cc-4372-a567-0e02b2c3d479"
               ],
               "title": "Dataset Id"
             },
-            "description": "The STT dataset to add the item to"
+            "description": "The dataset to add the item to"
           }
         ],
         "requestBody": {
@@ -9941,7 +9947,7 @@
           "content": {
             "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/Body_upload_stt_item_datasets__dataset_id__items_upload_post"
+                "$ref": "#/components/schemas/Body_upload_item_datasets__dataset_id__items_upload_post"
               }
             }
           }

@@ -46,9 +46,9 @@ calibrate datasets get [flags]
 calibrate datasets get --dataset-id f47ac10b-58cc-4372-a567-0e02b2c3d479
 ```
 
-## Upload STT dataset item
+## Upload dataset item
 
-Upload one audio clip with its transcript and append it to an STT dataset
+Add one item to a dataset: a WAV file with its transcript for STT, or only the text for TTS
 
 ```bash
 calibrate datasets upload-item [flags]
@@ -58,9 +58,9 @@ calibrate datasets upload-item [flags]
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `-a, --audio` | string | **Required.** WAV file of the spoken audio, at most 25 MB and 10 minutes long |
-| `--dataset-id` | string | **Required.** The STT dataset to add the item to |
-| `-t, --text` | string | **Required.** Ground-truth transcript of the audio |
+| `-a, --audio` | string | WAV file of the spoken audio, at most 25 MB and 10 minutes long. **Required for STT datasets. Must be omitted for TTS datasets** |
+| `--dataset-id` | string | **Required.** The dataset to add the item to |
+| `-t, --text` | string | **Required.** For STT, the ground-truth transcript of the audio. For TTS, the text to synthesize |
 
 **Examples**
 
