@@ -85,7 +85,7 @@
             ]
           },
           {
-            "group": "Teams",
+            "group": "Workspaces",
             "pages": [
               "app/workspace-settings/overview",
               "app/workspace-settings/members",
