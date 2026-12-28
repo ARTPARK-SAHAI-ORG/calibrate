@@ -1,11 +1,11 @@
 ---
 title: "Evaluating agent quality"
-description: "Choose how each simulated conversation is scored"
+description: "Choose how each simulated conversation is evaluated"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-metrics.mp4"></video>
 
-A simulation [evaluator](/evaluators/overview) is an LLM judge that scores a whole conversation in a simulation. It reads the complete transcript for each simulated conversation once it ends.
+A simulation [evaluator](/evaluators/overview) is an LLM judge that evaluates a whole conversation in a simulation. It reads the complete transcript for each simulated conversation once it ends.
 
 You can start with the evaluators that come in-built in Calibrate:
 
@@ -23,11 +23,13 @@ Or you can create your own custom evaluators. See [Create an evaluator for simul
 
 ## Add evaluators to a simulation
 
-When you set up a simulation, you choose which evaluators score its conversations.
+When you set up a simulation, you choose its evaluators.
 
 <Frame>
   <img src="/images/app/simulations-select-evaluators.png" alt="The Select evaluators section of a new simulation, with the Add evaluators button marked" />
 </Frame>
+
+You can read how each evaluator judges before you add it.
 
 <Frame>
   <img src="/images/app/simulations-add-evaluators.png" alt="The Add evaluators window listing Encouraging tone and Explains step by step, then three pre-built evaluators, with the prompt of Encouraging tone shown on the right" />

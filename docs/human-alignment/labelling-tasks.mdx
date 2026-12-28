@@ -5,7 +5,7 @@ description: "Create a labelling task, add the items to label, and send them to 
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-labelling-tasks.mp4"></video>
 
-A labelling task holds the items annotators label, and the evaluators they label them against. This page creates a task for a math tutor agent that helps class 6 students with their homework.
+A labelling task holds the items annotators label, and the evaluators they label them against. An item is one conversation, reply or audio clip. An annotator is a person who labels items by hand. This page creates a task for a math tutor agent that helps class 6 students with their homework.
 
 ## Create the task
 
@@ -41,9 +41,9 @@ Each item is one conversation for the annotators to label. You can add items in 
 
     A file can be JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC, WAV, OGG or OPUS, of at most 25 MB.
 
-    Evaluators read text only. They do not score an item with an image, a video, or a voice note with no transcript.
+    Evaluators read text only. They do not evaluate an item with an image, a video, or a voice note with no transcript.
 
-    When the task judges a single reply or the output of a basic agent, you can add the tool calls the agent should have made. Only tool call evaluators score an item with expected tool calls.
+    When the task judges a single reply or the output of a basic agent, you can add the tool calls the agent should have made. Only tool call evaluators evaluate an item with expected tool calls.
   </Accordion>
   <Accordion title="Upload many items from a CSV file" icon="upload">
     Upload a CSV file with one row per item: a name, an optional description and the transcript.
@@ -67,7 +67,7 @@ Each item is one conversation for the annotators to label. You can add items in 
     </Frame>
   </Accordion>
   <Accordion title="Send results from Calibrate" icon="share">
-    You can send test results, simulation runs, traces and replies on an agent's chat link to a new or existing labelling task.
+    You can send results from across Calibrate, such as test runs, simulation runs and traces, to a new or existing labelling task.
   </Accordion>
 </AccordionGroup>
 

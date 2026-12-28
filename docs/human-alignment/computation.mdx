@@ -29,7 +29,7 @@ This page shows how four numbers are computed, and the kappa for each agreement:
 
 ## Setup
 
-Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tutor agent for class 6 students against two evaluators. Each 🤖 evaluator also scored the same four replies.
+Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tutor agent for class 6 students against two evaluators. Each 🤖 evaluator also evaluated the same four replies.
 
 - `Explains step by step (binary)` checks whether the tutor explains the next step and does not give the answer straight away. Each answer is `Correct` or `Wrong`.
 - `Encouraging tone (rating)` rates how encouraging the tutor sounds. Each answer is a rating from 1 to 5.
@@ -79,7 +79,7 @@ For `Explains step by step (binary)`, the human score is the share of labels tha
 
 ## How is the evaluator score worked out?
 
-For `Explains step by step (binary)`, the evaluator score is the share of items it scored `Correct`. For `Encouraging tone (rating)`, it is the average rating.
+For `Explains step by step (binary)`, the evaluator score is the share of items it marked `Correct`. For `Encouraging tone (rating)`, it is the average rating.
 
 | Item | 🤖 Evaluator on Explains step by step (binary) | 🤖 Evaluator on Encouraging tone (rating) |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Only the evaluator's latest score on each item is used. Scores from versions of 
 </Note>
 
 <Note>
-Evaluators read text only. An evaluator does not score an item with an image, a video, or a voice note with no transcript. That item is left out of the evaluator score and of the evaluator's agreement with humans.
+Evaluators read text only. An evaluator does not evaluate an item with an image, a video, or a voice note with no transcript. That item is left out of the evaluator score and of the evaluator's agreement with humans.
 </Note>
 
 ## Do the annotators agree with each other?
@@ -245,7 +245,7 @@ Only annotators who labelled at least one item that another annotator also label
 - An annotator was deleted. Their answers are left out, including in evaluation runs that already finished.
 - A labelling job was deleted. The answers given in that job are left out, including in evaluation runs that already finished.
 - An evaluation run was deleted. Its scores are left out.
-- An item was deleted. It is left out, except in evaluation runs that already scored it.
+- An item was deleted. It is left out, except in evaluation runs that already evaluated it.
 - An evaluation run is in progress. Its scores are used as they arrive, before the run finishes.
 - An annotator marked an item as one that cannot be rated. Their answers on that item are left out.
 - An annotator rated an item they had marked as one that cannot be rated. Their answers on it count again.

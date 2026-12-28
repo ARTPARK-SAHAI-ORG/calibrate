@@ -7,7 +7,7 @@ description: "Change an evaluator's prompt, choose which version is used, and co
 
 Every change to how an evaluator judges is saved as a new version: v1, v2, v3 and so on. Earlier versions are kept, so you can go back to one.
 
-## See an evaluator's versions
+## Version control
 
 Open an evaluator to see its versions, and each version's judge model, prompt and labels.
 
@@ -26,7 +26,6 @@ To see how often it agrees with annotators, see [Check how well an evaluator agr
 | The labels or the rating scale | Yes |
 | The variables' descriptions | Yes |
 | The order or colours of the labels or scores | No: it saves to the current version |
-| The name or description | No: it saves to the evaluator itself |
 
 ## Update the prompt, model or labels
 
@@ -47,14 +46,6 @@ Variable names stay as they were when the evaluator was created.
 
 Changing only the order or colours of the labels or scores does not create a new version. It saves to the current version, and annotators see it the next time they open their labelling job. To set them, see [Create an evaluator](/evaluators/create#set-the-order-and-colour-annotators-see).
 
-## Change the name or description
-
-Changing the evaluator's name or description does not create a new version.
-
-<Frame>
-  <img src="/images/app/evaluators-edit.png" alt="The Edit evaluator window with Name and Description boxes" />
-</Frame>
-
 ## Go back to an older version
 
 Mark an older version as current. New tests use the current version.
@@ -64,30 +55,6 @@ Mark an older version as current. New tests use the current version.
 </Frame>
 
 For example, if v2 fails replies that v1 passed correctly, mark v1 as current again.
-
-## Delete a version
-
-You can delete any version except the current one.
-
-<Frame>
-  <img src="/images/app/evaluators-delete-version.png" alt="The Delete version window asking to confirm deleting v1" />
-</Frame>
-
-## Copy an evaluator
-
-Duplicate an evaluator to start a new one from its current version. The copy is a separate evaluator with its own versions.
-
-<Frame>
-  <img src="/images/app/evaluators-duplicate.png" alt="The Add evaluator form filled in with the name Copy of Explains step by step" />
-</Frame>
-
-## Delete an evaluator
-
-Deleting an evaluator removes it from everywhere it is used, and cannot be undone. Some in-built evaluators cannot be deleted.
-
-<Frame>
-  <img src="/images/app/evaluators-delete.png" alt="The Delete evaluator window asking to confirm deleting Explains step by step" />
-</Frame>
 
 ## For developers
 

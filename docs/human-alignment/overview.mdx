@@ -1,7 +1,7 @@
 ---
 title: "Human alignment overview"
 sidebarTitle: "Overview"
-description: "Check whether an LLM judge scores the way people do"
+description: "Check whether an LLM judge agrees with people"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-overview.mp4"></video>
@@ -17,7 +17,7 @@ For example, an evaluator named `Explains step by step` checks whether a math tu
 | [Labelling task](/human-alignment/labelling-tasks) | The items to label, and the evaluators to label them against | `Check tutor replies`, labelled against `Explains step by step` |
 | Item | One conversation, reply or audio clip to label | A student asks how to add 1/2 and 1/4, and the tutor replies |
 | [Annotator](/human-alignment/annotators) | A person who labels items by hand, through a link you send them | Meena, a teacher |
-| [Evaluation run](/human-alignment/agreement) | The evaluator scoring the same items, compared with the annotators | `Explains step by step` scores the items of `Check tutor replies` |
+| [Evaluation run](/human-alignment/agreement) | The evaluator run on the same items, compared with the annotators | `Explains step by step` evaluates the items of `Check tutor replies` |
 
 You create a labelling task, add items, and send them to annotators. Then you run the evaluator on the same items and compare.
 

@@ -6,7 +6,7 @@ description: "Write the system prompt, pick the models, add a knowledge base and
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-agents.mp4"></video>
 
-Build your agent in Calibrate when you want to try a prompt and a model without running your own server. This page builds the Math homework tutor.
+Build your agent in Calibrate when you want to try a prompt and a model without running your own server. This page builds a math tutor agent for class 6 students.
 
 <Tip>
   Your agent already runs somewhere else? See [Connect your own
@@ -15,17 +15,13 @@ Build your agent in Calibrate when you want to try a prompt and a model without 
 
 ## Create the agent
 
+Create an agent named `Math homework tutor`, with **Build your agent in Calibrate**, then **Conversation**.
+
 <Frame>
   <img src="/images/app/agents-new-agent-build.png" alt="The New agent window with Build your agent in Calibrate picked" />
 </Frame>
 
-Create an agent named `Math homework tutor`, with **Build your agent in Calibrate**, then **Conversation**. The agent page opens on the **Agent** tab.
-
 ## Write the system prompt and pick the models
-
-<Frame>
-  <img src="/images/app/agents-agent-tab.png" alt="The Agent tab of the Math homework tutor, with its system prompt on the left and the three model choices on the right" />
-</Frame>
 
 **System prompt** is where you tell the agent who it is and how to behave. The tutor's prompt is:
 
@@ -33,14 +29,18 @@ Create an agent named `Math homework tutor`, with **Build your agent in Calibrat
 You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words. Reply in the language the student uses (English or Hindi). Never give the final answer straight away: ask the student to try the next step first. If the student is upset, encourage them before continuing.
 ```
 
+<Frame>
+  <img src="/images/app/agents-agent-tab.png" alt="The Agent tab of the Math homework tutor, with its system prompt on the left and the three model choices on the right" />
+</Frame>
+
 <Tip>
   Write down the tone, what the agent should do, and what it must never do. Each
   rule you write here is something you can test later.
 </Tip>
 
-On the right, pick three models:
+Pick three models:
 
-- **Speech To Text**: the provider that turns the simulated user's voice into text. The tutor uses Sarvam.
+- **Speech To Text**: the provider that turns the user's voice into text. The tutor uses Sarvam.
 - **Text To Speech**: the provider that turns the tutor's reply into voice. The tutor uses Sarvam.
 - **LLM**: the model that writes the replies. The tutor uses `openai/gpt-4.1-mini`.
 
@@ -48,13 +48,13 @@ Calibrate uses the speech models only in voice simulations. Tests and text simul
 
 ## Add a knowledge base
 
-The knowledge base is information the agent reads together with its system prompt, such as programme details and FAQs. The agent uses it to answer users' questions.
+The knowledge base is information the agent reads together with its system prompt, such as programme details and FAQs. The agent uses it to answer users' questions. For the tutor, this could be the topics each class 6 chapter covers.
 
 <Frame>
   <img src="/images/app/agents-knowledge-base.png" alt="The Knowledge base tab of the Math homework tutor, with the topics of each class 6 chapter in the box and the character count under it" />
 </Frame>
 
-For the tutor, this could be the topics each class 6 chapter covers. The count under the box shows how many characters you have used, out of the most your workspace allows. Text over that limit cannot be saved.
+You can see how many characters you have used, out of the most your workspace allows. Text over that limit cannot be saved.
 
 The agent uses the saved text from its next reply on.
 
