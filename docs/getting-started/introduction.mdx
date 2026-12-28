@@ -17,14 +17,13 @@ Checking an AI agent by hand is slow, and two people checking the same agent oft
 
 A voice agent also has to hear the user correctly, speak naturally, reply without a long pause, and cope with a user who interrupts it or has a strong accent.
 
-Calibrate lets you evaluate your whole agent, before you deploy it and while people use it. Each evaluation uses evaluators: LLM judges that check your agent's work against criteria you write. See [Evaluators (LLM judges)](/evaluators/overview).
+Calibrate lets you evaluate your whole agent, before you deploy it and while people use it.
 
-- [**LLM evaluation**](/llm-evaluation/overview): evaluate your agent's replies and tool calls with tests, find the best LLM for your agent, and evaluate its replies in production.
-- [**Simulate conversations with your agent**](/simulations/overview): an LLM acts as a user and talks to your agent over text or voice, so you find where your agent fails before you deploy it.
-- [**Voice evaluations**](/voice-evaluation/speech-to-text): compare speech-to-text and text-to-speech providers, such as Google, Sarvam and ElevenLabs, on your own data in more than 10 Indian languages.
+- [**Evaluators (LLM judges)**](/evaluators/overview): an evaluator is an LLM judge. It evaluates your agent's replies and conversations, or a speech provider's transcripts and audio, against criteria you set.
+- [**LLM evaluation**](/llm-evaluation/overview): test your agent's replies and tool calls, find the best LLM for your agent, and evaluate its replies in production.
+- [**Simulate conversations with your agent**](/simulations/overview): an LLM acts as a user and chats with your agent, over text or by voice, so you find where your agent fails before you deploy it.
+- **Voice evaluations**: compare [Speech-to-Text](/voice-evaluation/speech-to-text) and [Text-to-Speech](/voice-evaluation/text-to-speech) providers, such as Google, Sarvam and ElevenLabs, on your own data in more than 10 Indian languages.
 - [**Align LLM judges with humans**](/human-alignment/overview): collect labels from people who know the subject, and change your LLM judges until they agree with those people.
-
-Each mistake you find can become a test, so you can check that it does not come back after you change your agent.
 
 ## Get started
 
@@ -41,29 +40,11 @@ Each mistake you find can become a test, so you can check that it does not come 
   <Card title="Set up your agent in Calibrate" icon="robot" href="/add-agent/overview">
     Build your agent in Calibrate or connect the one you already run
   </Card>
-  <Card title="LLM evaluation" icon="list-check" href="/llm-evaluation/overview">
-    Test your agent's replies and tool calls, and evaluate them in production
-  </Card>
-  <Card title="Simulate conversations with your agent" icon="comments" href="/simulations/overview">
-    Have an LLM act as a user and talk to your agent
-  </Card>
-  <Card title="Align LLM judges with humans" icon="users" href="/human-alignment/overview">
-    Check that your evaluators agree with the people who know the subject
-  </Card>
-  <Card title="Speech-to-Text" icon="microphone" href="/voice-evaluation/speech-to-text">
-    Compare how accurately providers turn your audio into text
-  </Card>
-  <Card title="Text-to-Speech" icon="volume-high" href="/voice-evaluation/text-to-speech">
-    Compare how well providers turn your text into speech
-  </Card>
 </CardGroup>
 
 ## Learn more
 
 <CardGroup cols={2}>
-  <Card title="AI agents" icon="robot" href="/agents/overview">
-    Teach your AI coding tool to evaluate your agent in Calibrate
-  </Card>
   <Card title="CLI" icon="terminal" href="/cli/calibrate/overview">
     Use Calibrate from your terminal
   </Card>
