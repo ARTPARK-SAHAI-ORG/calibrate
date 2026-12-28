@@ -10,15 +10,13 @@ This page creates two evaluators for a math tutor agent that helps class 6 stude
 - `No Answer Leak` checks whether the reply avoids giving the student the final answer.
 - `Encouraging` rates how encouraging the reply is, from 1 to 5.
 
-## Choose what the evaluator judges
+## Create an evaluator for your agent
 
-Create an evaluator, then pick the kind of agent it is for.
+Create an evaluator, then pick the kind of agent it is for and what it evaluates.
 
 <Frame>
   <img src="/images/app/evaluators-create.png" alt="The window that asks what the evaluator is for, with the Conversation and Basic choices" />
 </Frame>
-
-Then pick what it evaluates:
 
 | Agent | Choice | What it evaluates |
 | --- | --- | --- |
@@ -27,17 +25,13 @@ Then pick what it evaluates:
 | **Basic** | **The output** | A basic agent's output for a given input |
 | **Basic** | **The tool calls** | Whether a basic agent made the right tool calls |
 
-Both evaluators use **Conversation**, then **A single reply**. Calibrate fills in a starting name, judge prompt and judge model for that kind. You can change all three.
-
-## Choose binary or rating
-
-Name the first evaluator `No Answer Leak` and make it binary: each reply passes or fails.
+Make `No Answer Leak` a [binary](/evaluators/overview#binary) evaluator with two labels.
 
 <Frame>
   <img src="/images/app/evaluators-review-type-binary.png" alt="The Add evaluator form with Binary chosen and the Correct and Wrong labels" />
 </Frame>
 
-Name the second evaluator `Encouraging` and make it a rating: each reply is rated from 1 to 5.
+Make `Encouraging` a [rating](/evaluators/overview#rating) evaluator from 1 to 5.
 
 <Frame>
   <img src="/images/app/evaluators-review-type-rating.png" alt="The Add evaluator form with Rating chosen and the rating scale rows" />
@@ -50,23 +44,15 @@ Name the second evaluator `Encouraging` and make it a rating: each reply is rate
 | **Labels** | For a binary evaluator: the words for a pass and a fail, and what a reply needs to get each one | "Correct" and "Wrong" |
 | **Rating scale** | For a rating evaluator: a number and a label for each score. The highest number is the best result. Every score needs a label, and a scale needs at least two scores | 1, 2 and 3, with no labels |
 
-## Set the order and colour annotators see
+Set the order and colour annotators see the labels or scores in. This does not change how the LLM judge evaluates.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-create-order-and-colour.mp4"></video>
 
-Annotators see the labels or scores in the order you set, each in its own colour. Drag them into the order you want and pick a colour for each. Each one can be red, amber, green, blue, purple, pink or grey. Left at the default, it takes the colour of its place on the scale.
-
-The order and the colours do not change how the LLM judge evaluates.
-
-## Pick the judge model
-
-Pick the LLM that does the judging.
+Pick the LLM judge.
 
 <Frame>
   <img src="/images/app/evaluators-judge-model.png" alt="The Select LLM window with a search box and models grouped by provider" />
 </Frame>
-
-## Write the judge prompt
 
 Write the criteria as one clear question for the LLM judge.
 
@@ -78,13 +64,11 @@ Does the tutor's reply avoid telling the student the final answer?
 How encouraging is the tutor's reply? 1 is dismissive, 5 is warm and patient.
 ```
 
-To use one evaluator with different criteria in each test, put a variable in the prompt, such as `{{criteria}}`, and describe it in a few words. Each test fills in its own value. Variables can only be added when you create the evaluator.
+To use one evaluator with different criteria in each test, put a variable in the prompt, such as `{{criteria}}`. Each test fills in its own value. Variables can only be added when you create the evaluator.
 
 <Frame>
   <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
 </Frame>
-
-To evaluate production traces with an evaluator that has variables, see [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
 
 ## Create an evaluator for simulations
 
