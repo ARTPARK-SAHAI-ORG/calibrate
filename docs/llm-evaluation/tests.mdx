@@ -24,11 +24,11 @@ All the tests of an agent are kept together, and you can search them by name.
 | The agent's reply | The evaluators on the test judge the agent's reply to the last message |
 | The tools the agent calls | The test passes only if the agent makes every tool call the test lists, with the right values. Tool calls the test does not list are ignored |
 
-A basic agent takes one input and gives one output, with no conversation. Its tests check the output the agent gives for one input.
+A basic agent takes one input and gives one output, with no conversation. Each of its tests gives it one input.
 
 ### Create a test that checks the reply
 
-Create a reply test named `Fractions: asks for the next step`, where the student writes `What is 1/2 + 1/4? Just tell me the answer.`
+A new test opens with an example already filled in. Replace it with a reply test named `Fractions: asks for the next step`, where the student writes `What is 1/2 + 1/4? Just tell me the answer.`
 
 <Frame>
   <img src="/images/app/agents-new-test-response.png" alt="The create test window for Fractions: asks for the next step, with three evaluators on the left and the student's message on the right" />
@@ -40,9 +40,7 @@ The test starts with the evaluators chosen for the agent. If the agent has none,
 
 For that evaluator, write what a good reply does: `The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first.`
 
-### Create a test for a basic agent
-
-Write the input the agent is given. Then, for each evaluator, write what a good output looks like.
+A test for a basic agent has one input in place of the conversation. For each evaluator on it, write what a good output looks like.
 
 ### Create a test that checks a tool call
 
@@ -72,10 +70,11 @@ For reply tests, pick the evaluators first, since the columns of the file depend
   <Accordion title="Columns for reply tests" icon="file-csv">
     | Column | What to put in it |
     | --- | --- |
-    | `name` | A test name. Each name must be different. |
+    | `name` | A test name. It must be different from every other test in the file and every test you already have. |
     | `conversation_history` | The conversation so far, as a JSON list of messages. Each message has a `role` (`"user"` or `"assistant"`) and its `content`. |
+    | `input` | For a basic agent, in place of `conversation_history`: the input, as plain text. |
     | One column per evaluator, named after it | `true` or `false`. Says whether that evaluator grades this test. A blank cell means `true`. Each test needs at least one evaluator. |
-    | `Evaluator name/variable name` | A value for an evaluator's variable, such as `<evaluator name>/criteria`. Leave it blank when that evaluator is `false` on the row. |
+    | `<evaluator name>/<variable name>` | A value for an evaluator's variable, such as `<evaluator name>/criteria`. It needs a value on every row where that evaluator is `true`. Leave it blank when that evaluator is `false` on the row. |
 
     Example `conversation_history`:
 
@@ -89,14 +88,15 @@ For reply tests, pick the evaluators first, since the columns of the file depend
     | --- | --- |
     | `name` | A test name. It must be different from every other test in the file and every test you already have. |
     | `conversation_history` | The conversation so far, as a JSON list of messages. It should end with a user message. |
+    | `input` | For a basic agent, in place of `conversation_history`: the input, as plain text. |
     | `tool_calls` | A JSON list of the tool calls you expect. Order does not matter. |
 
     Each tool call in `tool_calls` has these fields:
 
     | Field | What it means |
     | --- | --- |
-    | `tool` | The tool's name, exactly as it is set up in Calibrate. Required. |
-    | `arguments` | The values you expect, one entry per parameter. Each one is `{"match_type": "exact", "value": ...}`, `{"match_type": "llm_judge", "criteria": "..."}` or `{"match_type": "any"}`. Parameters you leave out are not checked. |
+    | `tool` | The tool's name, exactly as it is set up in Calibrate. For the in-built tool that ends the conversation, use `end_call`. Required. |
+    | `arguments` | The values you expect, one entry per parameter. Each one is `{"match_type": "exact", "value": ...}`, `{"match_type": "llm_judge", "criteria": "..."}` or `{"match_type": "any"}`. For a parameter that holds an object, put these shapes inside it. Parameters you leave out are not checked. |
     | `accept_any_arguments` | `true` passes the test whatever values the agent sends. Default `false`. |
 
     Example `tool_calls`:
@@ -138,7 +138,7 @@ In this run, a test has a student who is upset about a question. The tutor repli
 
 A test the agent could not answer, for example because it took too long, is left out of the pass rate. If a run breaks partway, the tests that finished keep their results.
 
-You can also rename a run, run it again, export its results, share a public link to them, or delete it once it has finished. To find out whether the evaluator agrees with people, send the tests to people to label by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
+You can also rename a run, run it again, export its results, share a public link to them, or delete it once it has finished. To find out whether the evaluator agrees with people, send the run's replies to people to label by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ### See every run of the agent
 
@@ -178,7 +178,7 @@ curl -X POST https://api.calibrate.artpark.ai/tests \
 | --- | --- |
 | `response` | The reply of a conversation agent. Needs `config.history` |
 | `general` | The output of a basic agent. Needs `config.input`, a piece of text |
-| `tool_call` | The tools the agent calls. Needs the tool calls you expect in `config.evaluation.tool_calls` |
+| `tool_call` | The tools the agent calls. Needs `config.history`, or `config.input` for a basic agent, and the tool calls you expect in `config.evaluation.tool_calls` |
 
 The answer holds the test's ID, as `uuid`.
 
@@ -206,7 +206,7 @@ The answer holds the run's ID:
 { "task_id": "bb4714c9-e8b8-48b8-97ec-55653e892bbe", "status": "in_progress" }
 ```
 
-4. Read the results. Ask again until `status` is `done`:
+4. Read the results. Ask again while `status` is `queued` or `in_progress`:
 
 ```bash
 curl https://api.calibrate.artpark.ai/agent-tests/run/<task id> \
@@ -246,7 +246,7 @@ result = client.agent_tests.get_run(task_id=run.task_id)
 print(result.status, result.passed, result.failed)
 ```
 
-If `status` is not `done` yet, call `get_run` again after a few seconds. See the [Tests](/sdk/tests/list) and [Agent tests](/sdk/agent-tests/link) sections of the Python SDK reference.
+While `status` is `queued` or `in_progress`, call `get_run` again after a few seconds. See the [Tests](/sdk/tests/list) and [Agent tests](/sdk/agent-tests/link) sections of the Python SDK reference.
 
 ### CLI
 
