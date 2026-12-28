@@ -1,6 +1,6 @@
 ---
 title: "Human alignment computation"
-description: "How Calibrate computes human and evaluator scores, and measures agreement among humans and between evaluators and humans"
+description: "How Calibrate works out the human score, the evaluator score, and how often people and evaluators agree"
 ---
 
 export const Correct = () => <span style={{display: "inline-block", minWidth: "4.5em", textAlign: "center", padding: "2px 8px", borderRadius: "6px", fontSize: "0.85em", fontWeight: 500, background: "rgba(22,163,74,0.15)", color: "#16A34A"}}>Correct</span>;
@@ -20,23 +20,19 @@ export const Answers = ({ name, answers }) => (
   </div>
 );
 
-
-
-
-
 This page shows how four numbers are computed, and the kappa for each agreement:
 
 - [Human score](#how-is-the-human-score-worked-out)
 - [Evaluator score](#how-is-the-evaluator-score-worked-out)
-- [Inter-annotator agreement](#do-the-annotators-agree-with-each-other)
+- [Annotator agreement](#do-the-annotators-agree-with-each-other)
 - [Evaluator agreement with humans](#does-the-evaluator-agree-with-the-annotators)
 
 ## Setup
 
-Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from the math tutor against two evaluators. Each 🤖 evaluator also scored the same four replies.
+Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tutor agent for class 6 students against two evaluators. Each 🤖 evaluator also scored the same four replies.
 
-- `Explains step by step (binary)`: each answer is `Correct` or `Wrong`.
-- `Encouraging tone (rating)`: each answer is a rating from 1 to 5.
+- `Explains step by step (binary)` checks whether the tutor explains the next step and does not give the answer straight away. Each answer is `Correct` or `Wrong`.
+- `Encouraging tone (rating)` rates how encouraging the tutor sounds. Each answer is a rating from 1 to 5.
 
 <Tabs>
 <Tab title="Explains step by step (binary)">
@@ -106,7 +102,7 @@ Evaluators read text only. An evaluator does not score an item with an image, a 
 
 ## Do the annotators agree with each other?
 
-Inter-annotator agreement compares 👩 Meena's and 👨 Kabir's answers on each item.
+Annotator agreement compares 👩 Meena's and 👨 Kabir's answers on each item.
 
 <Tabs>
 <Tab title="Explains step by step (binary)">
@@ -124,7 +120,7 @@ Inter-annotator agreement compares 👩 Meena's and 👨 Kabir's answers on each
 </Tab>
 <Tab title="Encouraging tone (rating)">
 
-Two ratings that are close still agree partly:
+Two ratings that are close agree in part:
 
 **Agreement = 1 - difference between the two ratings / (highest rating on the scale - lowest rating on the scale)**
 
@@ -246,11 +242,11 @@ Only annotators who labelled at least one item that another annotator also label
 ## Why did a number change?
 
 - A different evaluator version was made the live one. Only the live version's scores are used, so the evaluator's agreement and score start again from that version.
-- An annotator was deleted. Their answers are no longer used, including in evaluation runs that already finished.
-- A labelling job was deleted. The answers given in that job are no longer used, including in evaluation runs that already finished.
-- An evaluation run was deleted. Its scores are no longer used.
-- An item was deleted. It is no longer used, except in evaluation runs that already scored it.
+- An annotator was deleted. Their answers are left out, including in evaluation runs that already finished.
+- A labelling job was deleted. The answers given in that job are left out, including in evaluation runs that already finished.
+- An evaluation run was deleted. Its scores are left out.
+- An item was deleted. It is left out, except in evaluation runs that already scored it.
 - An evaluation run is in progress. Its scores are used as they arrive, before the run finishes.
 - An annotator marked an item as one that cannot be rated. Their answers on that item are left out.
 - An annotator rated an item they had marked as one that cannot be rated. Their answers on it count again.
-- An evaluation run failed. Its scores are removed, so they are no longer used.
+- An evaluation run failed. Its scores are left out.

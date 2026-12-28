@@ -5,128 +5,65 @@ description: "Add the people who label items, and see how they label them"
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators.mp4"></video>
 
-An annotator is a person who labels items by hand. For the Math homework tutor, the annotators are two teachers, Meena and Kabir. Annotators do not need a Calibrate account. Each one labels items through a link you send them.
+An annotator is a person who labels items by hand. Annotators do not need a Calibrate account: each one labels through a link you send them. For example, for a math tutor agent for class 6 students, the annotators could be two teachers, Meena and Kabir.
 
 ## Add annotators
 
-1. Click **Human alignment** in the sidebar, then open the **Annotators** tab.
-2. Click **Add annotator**.
-3. Enter the name "Meena" and click **Add annotator**.
-4. Repeat for "Kabir".
-
-You can also add an annotator while sending items, from **Add annotator** in the **Assign annotators** window. See [Create a labelling task](/human-alignment/labelling-tasks#send-items-to-annotators).
-
-The **Annotators** tab lists each annotator with:
-
-- **Jobs**: how many labelling jobs they have.
-- **Agreement with others**: how often their answers match the other annotators' answers on the same items.
-- **Kappa (binary)** and **Kappa (rating)**: the same agreement after removing what chance alone would produce. See [Human alignment computation](/human-alignment/computation).
-
-Click the pencil next to an annotator to rename them, or the bin to remove them. Click an annotator's name to see their jobs. Use **Search annotators** to find one by name.
-
-To remove several annotators at once, tick them and click **Remove selected**. To tick every annotator, tick the box in the header row.
+Add each annotator by name, such as `Meena` and `Kabir`. You can also add one while sending items to annotators.
 
 <Frame><img src="/images/app/human-alignment-annotators.png" alt="The Annotators tab listing Kabir and Meena, each with 1 job, 75% agreement with others and a binary kappa of 0.50" /></Frame>
 
-## What an annotator sees
+For each annotator, Calibrate shows how many labelling jobs they have, and how often their answers match the other annotators' answers on the same items, with its kappa. For what kappa means, see [Human alignment computation](/human-alignment/computation).
 
-The first time Meena opens her link, a window reads **Welcome to your labelling task**. It shows an example of the job and one line on what to do. Click **Begin** for a walkthrough of the page, one card at a time, or **Skip** to start labelling. To see the window again, click **How this works** at the top of the page.
+## Open a labelling job
 
-The page has three parts:
-
-- On the left, one numbered button per item. Click a number to go to that item.
-- In the middle, the item to label. Use **Previous** and **Next** to move between items. The up and down arrow keys do the same.
-- On the right, one card per question to answer.
-
-A green line along the top of the page fills as items are saved. To see who the job is for, how many items it has and when it was made, hover over the "i" at the top right. The box that opens, **About this job**, has the rows **Labeller**, **Items to label** and **Date created**.
-
-To change how wide the two columns are, drag the line between the item and the questions. The width is kept for every job Meena opens in that browser.
+The first time an annotator opens their link, Calibrate shows what the job asks for and offers a short walkthrough of the page.
 
 <Frame><img src="/images/app/human-alignment-annotator-view.png" alt="Meena's labelling page for Check tutor replies, showing item 1 of 4 with Correct selected for Explains step by step" /></Frame>
 
-### Find an item
+Annotators can go to any item, search the items by their text, and show only the items they have or have not finished.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-find-an-item.mp4"></video>
 
-The button at the top of the numbered buttons opens the list of items. Its hover text reads "Show the text of each item". The list shows each item's number and the start of its text.
-
-- Type in **Search items** to find an item by its text.
-- Click **All**, **Unfinished** or **Finished** to show only those items.
-- When the items carry details, click the filter button beside the search box to show only the items with a given detail, then click **Apply**.
-
-The search, the tabs and the filter also decide which items the numbered buttons, **Previous** and **Next** move through.
-
-### Details about an item
-
-When an item has a description or details, a purple bar reading **View more details** sits above it. Click the bar to show them, and again to hide them.
-
-### Images, videos and voice notes
-
-A message in an item can carry an image, a video or a voice note. Click an image to see it full size. Play a video or a voice note in the page.
-
-Under a voice note, **Transcript** shows what was said. A voice note with no transcript reads "This voice note has no transcript".
+An item can carry a description and details, which annotators can open. Annotators can view images full size and play videos and voice notes. A voice note comes with its transcript.
 
 ## Label an item
 
-1. Read the item.
-2. On each evaluator's card, pick **Correct** or **Wrong** for a binary evaluator, or an option on the scale for a rating evaluator. To unselect an answer, click it again.
+Pick an answer for each evaluator: **Correct** or **Wrong** for a binary evaluator, or an option on the scale for a rating evaluator.
 
 <Frame>
   <img src="/images/app/human-alignment-label-item.png" alt="Meena's labelling page on item 1 of 4, with Correct and Wrong not yet picked and the Submit & Next button greyed out" />
 </Frame>
 
-3. After an answer is picked, a **Reasoning** box opens under it. The job decides, for each question, whether the box is optional, required, or not shown at all.
-4. If the job lets annotators leave comments, write any notes about the item in the **Comments** box below the questions.
-5. Click **Submit & Next** to save and move to the next item.
+Give the reasoning for each answer when the job asks for it, and any comment about the item.
 
-Each question card carries a number. The number fills in once the question is answered. When an item has more than one question, a bar above the cards shows how many are answered, with one numbered button per question. Click a number to go to that question. The bar reads **All questions answered** once every question has an answer.
-
-If Meena clicks **Submit & Next** with a required question left, the page goes to the first one and outlines every question still to answer in red.
-
-When the job hides the scores of rating options, each option shows only its name, with no number beside it.
-
-On the last item left, the button reads **Mark as complete**. Once every item is saved, the job shows **Completed**.
+Save the item to go to the next one. An item with a required question left cannot be saved. The job is complete once every item is saved.
 
 ## Mark an item that cannot be rated
 
+When an item cannot be judged, for example when the conversation is cut off, mark it as one that cannot be rated and write why.
+
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-cannot-rate.mp4"></video>
 
-Sometimes an item cannot be judged, for example when the conversation is cut off. To say so:
-
-1. Click **Cannot rate this item**, the red button beside the save button.
-2. In the **Cannot rate this item** window, write why under **Reasoning**. The reasoning is required.
-3. Click **Submit & Next**.
-
-The item counts as finished. Its questions are replaced by the reasoning, and it carries a red flag in the list of items. Meena's answers on that item are left out of every score and agreement number.
-
-To rate the item after all, open it and click **Rate this item**. The questions come back with any earlier answers. Answer them and click **Submit & Next**.
+That annotator's answers on the item are left out of every score and agreement number. If they rate the item later, their answers count again.
 
 ## Change an answer
 
-1. Open the item.
-2. Click a different answer. To remove an answer, click the answer that is already picked.
-3. Click **Update**.
+Open a saved item, change the answer and save it again.
 
 <Frame>
   <img src="/images/app/human-alignment-update-answer.png" alt="A finished item on Meena's labelling page, with Correct picked for Explains step by step and the Update button at the top right" />
 </Frame>
 
-If you leave an item after changing it without clicking **Update**, Calibrate asks whether to discard the changes.
-
 ## Label on a phone
+
+On a phone, the item fills the screen and the questions open from the bottom of the screen.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-label-on-a-phone.mp4"></video>
 
-On a phone, the link opens a layout of its own:
-
-- The top bar shows the task name and the item's place, such as "Item 2 of 4". Its first button opens the list of items. Its "i" button opens **About this job**, which also has **How this works**.
-- **View more details** and the item fill the screen.
-- The questions sit in a panel that slides up from the bottom. Tap **Label this item** to open it. To close it, tap the arrow beside the **Questions** heading, or drag the panel down.
-- **Cannot rate this item** sits beside the **Questions** heading in the panel.
-
 ## For developers
 
-This section is for developers who add annotators from their own code. You need an API key. To create one, see [API keys](/workspaces/api-keys).
+You can add annotators from your own code. You need an API key. To create one, see [API keys](/workspaces/api-keys).
 
 ### API
 
@@ -174,15 +111,15 @@ calibrate annotators create --name "Meena"
 calibrate annotators list
 ```
 
-See [Annotators](/cli/calibrate/annotators) in the CLI pages.
+See [Annotators](/cli/calibrate/annotators) in the CLI reference.
 
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Create a labelling task" href="/human-alignment/labelling-tasks">
-    Add the items and send them to annotators.
+  <Card title="Create a labelling task" icon="list-check" href="/human-alignment/labelling-tasks">
+    Create the task, add items, and send them to annotators
   </Card>
-  <Card title="Check how well an evaluator agrees with people" href="/human-alignment/agreement">
-    Run the evaluator on the labelled items and compare.
+  <Card title="Check how well an evaluator agrees with people" icon="scale-balanced" href="/human-alignment/agreement">
+    Run the evaluator on the labelled items and compare its answers with the annotators
   </Card>
 </CardGroup>

@@ -6,65 +6,59 @@ description: "What an evaluator is, the kinds Calibrate offers, and where you us
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-overview.mp4"></video>
 
-An LLM judge is an LLM that reads what your agent said and scores it against instructions you write. In Calibrate, an LLM judge is called an evaluator, and that is the word used in the app and on the rest of these pages.
+An evaluator is an LLM judge. It reads an output, such as an agent's reply, a simulated conversation, a speech-to-text model's transcript or a text-to-speech model's audio, and scores it against criteria specified by you.
 
-For example, the Math homework tutor has an evaluator called "Step-by-step reply". It checks one thing: "Does the tutor explain the next step instead of giving the final answer straight away?" Each time a test runs, the judge reads the tutor's reply, answers that question, and writes down why.
+For example, a math tutor agent for class 6 students can have an evaluator called `Step-by-step reply`. It checks one thing: does the reply explain the next step instead of giving the final answer straight away? Each time a test runs, the LLM judge reads the agent's reply, answers that question and writes down why.
+
+## Types of evaluators
+
+There are six types of evaluator, one for each kind of output an LLM judge can score:
+
+| Type | What the LLM judge reads | Where it is used |
+| --- | --- | --- |
+| **Conversation reply** | The conversation so far and the agent's next reply | Tests and monitoring of a Conversation agent |
+| **Agent Response** | The input and the agent's output | Tests and monitoring of a Basic agent |
+| **Tool call** | The conversation so far or the input, the agent's reply if it gave one, the tool calls it made, and the tool calls expected, if any | Tests and monitoring of both kinds of agent |
+| **Full conversation** | The whole transcript of a simulated conversation | Simulations |
+| **Speech to Text** | The reference transcript and the transcript a speech-to-text model made | Speech-to-Text evaluations |
+| **Text to Speech** | The text and the audio a text-to-speech model made from it | Text-to-Speech evaluations |
 
 ## Find your evaluators
 
-In the sidebar, click **Evaluators**, the entry under **Agents**. The page lists every evaluator you can add to an agent.
+Your evaluators are under **Evaluators** in the sidebar. The evaluators for simulations have their own list under **Agent simulations**, and the evaluators for speech are on the **Speech-to-Text** and **Text-to-Speech** pages.
+
+<Frame>
+  <img src="/images/app/evaluators-sidebar.png" alt="The sidebar with four places marked: Evaluators under Agents, Speech-to-Text, Text-to-Speech, and Evaluators under Agent simulations" />
+</Frame>
 
 <Frame>
   <img src="/images/app/evaluators-list.png" alt="The Evaluators page listing Step-by-step reply, Warm tone and the evaluators that come with Calibrate" />
 </Frame>
 
-The evaluators are in a table, with each evaluator's name and description. The icon beside a name shows what the evaluator judges. Hover over it to read the kind. On each row:
-
-- **View** opens a window that shows how the evaluator judges. Clicking the row does the same. From that window, **Open** takes you to the evaluator's own page, and **Edit** opens it ready to change.
-- **Duplicate** makes a copy you can change.
-- **Delete** removes it.
-
-Use **Search evaluators** to find one by its name or description.
-
-To delete several evaluators at once, tick them and click **Delete selected**. To tick every evaluator in the list, tick the box in the header row.
-
-Some evaluators that come with Calibrate cannot be deleted. Their row has no **Delete** button, and their tick box is greyed out with the hover text "This evaluator cannot be deleted".
-
-## What an evaluator judges
-
-Every evaluator on this page judges one of three things. The kind is the name you see when you hover over the icon:
-
-| Kind | What it judges |
-| --- | --- |
-| **Conversation reply** | The agent's next reply in a conversation |
-| **Agent Response** | The output of an agent that takes one input and gives one output |
-| **Tool call** | Whether the agent called the right tools with the right values |
-
-You can create all three kinds yourself. See [Create an evaluator](/evaluators/create).
-
 ## How an evaluator scores
 
-When you create an evaluator, you choose its review type: binary or rating.
+Each evaluator is a binary evaluator or a rating evaluator.
 
 ### Binary
 
-A binary evaluator gives a pass or fail for each reply. By default the two answers are labelled "Correct" and "Wrong", and you can rename them. An "Accuracy" evaluator is binary: the reply is either correct or it is not.
+A binary evaluator gives a pass or a fail. An "Accuracy" evaluator is binary: the reply is either correct or it is not.
 
 ### Rating
 
-A rating evaluator gives a score on a rating scale you set, such as 1 to 5. Give the label for the worst result the lowest number and the label for the best result the highest number. An "Empathy" evaluator is a rating: it scores a reply from 1 (dismissive) to 5 (warm and patient).
+A rating evaluator gives a score on a scale you set, such as 1 to 5. An "Empathy" evaluator is a rating evaluator: it scores a reply from 1 (dismissive) to 5 (warm and patient).
 
 ## Where you use evaluators
 
-- In tests: add evaluators to an agent on the **Evaluators** tab of the agent page. They score each reply when you run tests. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Run unit tests](/llm-evaluation/tests#run-unit-tests).
-- In monitoring: the same evaluators can score what your agent does in production. See [Continuously monitor your agent](/llm-evaluation/monitoring).
-- In human alignment: check how often an evaluator agrees with people who label the same replies. See [Human alignment overview](/human-alignment/overview).
-
-Evaluators that judge a whole conversation, such as "Goal Completion" and "Empathy & Tone", are under **Agent simulations** → **Evaluators** in the sidebar. They are used for simulations and human alignment. See [Evaluating agent quality](/simulations/evaluators).
+- [**Choose evaluators**](/llm-evaluation/evaluators): pick the evaluators that score one agent.
+- [**Evaluate your agent with unit tests**](/llm-evaluation/tests): score each reply when the agent's tests run.
+- [**Continuously monitor your agent**](/llm-evaluation/monitoring): score what the agent does in production.
+- [**Evaluating agent quality**](/simulations/evaluators): score each simulated conversation.
+- [**Speech-to-Text**](/voice-evaluation/speech-to-text) and [**Text-to-Speech**](/voice-evaluation/text-to-speech): score each transcript or each audio clip.
+- [**Human alignment overview**](/human-alignment/overview): check how often an evaluator agrees with people who label the same items.
 
 ## For developers
 
-This section is for developers who list evaluators from their own code. You need an API key. To create one, see [API keys](/workspaces/api-keys).
+You can list evaluators from your own code. You need an API key: see [API keys](/workspaces/api-keys) to create one.
 
 `evaluator_type` picks one kind. Leave it out to list every kind.
 

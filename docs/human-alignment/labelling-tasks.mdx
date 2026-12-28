@@ -5,40 +5,33 @@ description: "Create a labelling task, add the items to label, and send them to 
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-labelling-tasks.mp4"></video>
 
-A labelling task holds the items people label and the evaluators they label them against. This page creates the task "Check tutor replies" for the Math homework tutor.
+A labelling task holds the items annotators label, and the evaluators they label them against. This page creates a task for a math tutor agent that helps class 6 students with their homework.
 
 ## Create the task
 
-1. Click **Human alignment** in the sidebar, then **Create new labelling task**.
-2. In **Details**, enter the **Name** "Check tutor replies" and an optional **Description**. Click **Next**.
+Create a labelling task named `Check tutor replies`.
 
 <Frame>
   <img src="/images/app/human-alignment-create-task.png" alt="The Create labelling task window on the Details step, with the name Check tutor replies filled in" />
 </Frame>
 
-3. In **Type**, answer **What do you want to label?** For the tutor, click **Text**, then **Conversation**, then **The whole conversation**. Click **Next**.
-4. In **Evaluators**, select the evaluators to label, such as "Accuracy". Only evaluators of the type you picked are listed. To make one here, click **New evaluator**.
-5. Click **Create task**.
+Choose what the annotators label. For the tutor, that is the whole conversation.
 
-The task opens on its own page.
+Choose the evaluators the annotators answer, such as `Explains step by step`, which checks whether the tutor explains the next step instead of giving the answer. Only evaluators that judge what you chose are offered.
 
 ## Add items
 
-Each item is one conversation for annotators to label. There are three ways to add items.
+Each item is one conversation for the annotators to label. You can add items in three ways.
 
 <AccordionGroup>
   <Accordion title="Add one item by hand" icon="plus" defaultOpen>
-    Click **Add item** at the top of the task page. Give the item a name, such as "Fractions: asks for the next step", and enter the conversation. Click **Create**.
+    Give the item a name, such as `Hindi: replies in Hindi`, and type the conversation.
 
     <Frame>
       <img src="/images/app/human-alignment-add-item.png" alt="The add item window with the item name Hindi: replies in Hindi, a student message and the tutor reply in Hindi, and the Explains step by step evaluator" />
     </Frame>
 
-    To send an image, a video or a voice note in a message, click the blue paperclip beside the message and pick the file. Its hover text reads **Add an image, video or voice note**. The message's own box sits under the file. Type the caption there, or for a voice note, what was said. Both are optional. To take the file off, click the X on it.
-
-    For a task that labels the output of a basic agent, click **Add a file** above the input or the output.
-
-    A file can be JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC, WAV, OGG or OPUS, of at most 25 MB.
+    A message can carry an image, a video or a voice note. Its text is the caption, or what was said in the voice note. Both are optional.
 
     <Frame>
       <img src="/images/app/human-alignment-add-item-files.png" alt="The add item window for Fractions: homework image, with an image of the student's homework and its caption, the tutor's reply, and a voice note with Is it 8? typed under it" />
@@ -46,18 +39,20 @@ Each item is one conversation for annotators to label. There are three ways to a
 
     <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-labelling-tasks-add-files.mp4"></video>
 
-    Evaluators read text only. They do not run on an item with an image, a video, or a voice note with no transcript.
+    A file can be JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC, WAV, OGG or OPUS, of at most 25 MB.
 
-    For a task that judges a single reply, or the output of a basic agent, **Expected tool calls** holds the tool calls the agent should have made. Click **Add tool** to add one. An item with expected tool calls is scored only by tool call evaluators.
+    Evaluators read text only. They do not score an item with an image, a video, or a voice note with no transcript.
+
+    When the task judges a single reply or the output of a basic agent, you can add the tool calls the agent should have made. Only tool call evaluators score an item with expected tool calls.
   </Accordion>
   <Accordion title="Upload many items from a CSV file" icon="upload">
-    Click **Bulk upload**. Upload a CSV file with one row per item: a name, an optional description and the transcript. If people have already labelled these conversations, answer **Yes** to **Do you want to upload existing human labels?** and pick the annotator.
+    Upload a CSV file with one row per item: a name, an optional description and the transcript.
 
     <Frame>
       <img src="/images/app/human-alignment-bulk-upload.png" alt="The Bulk upload items window, asking whether to upload existing human labels, with a box to drop a CSV file" />
     </Frame>
 
-    A rating in the existing labels must be one of the evaluator's options. A row with any other score is refused, and the window lists the options.
+    If people have already labelled these conversations, upload their labels in the same file. A rating must be one of the evaluator's options.
 
     To send files with the items, name each file on its message in the transcript:
 
@@ -65,73 +60,60 @@ Each item is one conversation for annotators to label. There are three ways to a
     {"role": "user", "content": "I got this one wrong. Can you check?", "file": "homework.jpg"}
     ```
 
-    After you choose the CSV file, the window lists every file it names. Drop the files into the box, or click **Add more**. The upload button stays greyed out until every named file is added. A file the CSV does not name is not added.
+    Then add every file the CSV names. The items upload once every named file is added.
 
     <Frame>
       <img src="/images/app/human-alignment-bulk-upload-files.png" alt="The Bulk upload items window with tutor-items.csv chosen, 1 of 2 files added, homework.jpg ticked and question.mp3 still missing" />
     </Frame>
   </Accordion>
   <Accordion title="Send results from Calibrate" icon="share">
-    Test results, simulation runs and the **Traces** list on an agent's **Monitoring** tab each have a **Submit for labelling** button. Select the rows you want, click **Submit for labelling**, then choose **Use existing task** and pick "Check tutor replies", or choose **Create new task**.
-
-    On an agent's chat link, a member of the agent's workspace sees **Submit for labelling** beside each reply.
+    You can send test results, simulation runs, traces and replies on an agent's chat link to a new or existing labelling task.
   </Accordion>
 </AccordionGroup>
 
-## The Dataset tab
-
-The **Dataset** tab lists every item in the task. **Labelled by** shows who has labelled each item. Each row has these buttons:
-
-- **Label**: send this item to annotators.
-- **Evaluate**: run the task's evaluators on this item.
-- **Edit**: change the item.
-
-Use **Search by name** to find an item, and **Export CSV** to download the list.
-
-To act on several items at once, tick them. Click **Delete** to remove them, **Evaluate selected** to run the evaluators on them, or **Label selected** to send them to annotators.
+The task lists every item and who has labelled it.
 
 <Frame><img src="/images/app/human-alignment-dataset.png" alt="The Dataset tab of the Check tutor replies task with four items, each labelled by Kabir and Meena" /></Frame>
 
 ## Send items to annotators
 
-A labelling job is one annotator's set of items to label.
-
-1. On the **Dataset** tab, tick the items to send. To send every item, tick the box in the header row.
-2. Click **Label selected**.
-3. In **Assign annotators**, select Meena and Kabir. To add another person, click **Add annotator**.
-4. Under **Labels**, pick the evaluators annotators should answer. This section only shows when the task has more than one label to choose from.
-5. Under **Settings**, choose **Yes** or **No** for **Let annotators leave a comment on each item**. Under **Let annotators add reasoning**, choose **Optional**, **Required** or **Do not show** for each label. To use one choice for all labels, click the copy button beside it. When a label is a rating, choose **Yes** or **No** for **Show the scores for rating-style label options**. With **No**, annotators see each option by its name only.
+A labelling job is one annotator's set of items to label. Pick the items and the annotators to send them to.
 
 <Frame>
   <img src="/images/app/human-alignment-assign-annotators.png" alt="The Assign annotators window listing Kabir and Meena, with the setting for comments on each item and a reasoning choice for each label" />
 </Frame>
 
-6. Click **Assign**.
+Each job has these settings:
 
-The settings start from the workspace's defaults. To change the defaults, open the **Settings** tab on the **Human alignment** page. When the settings in this window differ from the defaults, a blue bar asks whether to update the default settings for all labelling jobs. Click **Update** to save these settings as the defaults.
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Labels** | Which of the task's evaluators the annotators answer. Shown when the task has more than one | Every evaluator of the task |
+| **Let annotators leave a comment on each item** | Gives annotators a box to write notes about each item | Yes |
+| **Let annotators add reasoning** | Whether annotators explain each answer: **Optional**, **Required** or **Do not show**, chosen for each label | Optional |
+| **Show the scores for rating-style label options** | Shows the number beside each option of a rating evaluator. With **No**, annotators see each option by its name only | Yes |
 
-Calibrate creates one labelling job for each annotator and shows a link for each one. Click **Copy** next to each link and send it to that annotator.
+The defaults come from the **Settings** tab of **Human alignment**, and apply to every new labelling job in the workspace. When a job's settings differ from the defaults, you can save them as the new defaults.
 
-## The Labelling jobs tab
+Calibrate creates one labelling job for each annotator, each with its own link. Send each annotator their link.
 
-The **Labelling jobs** tab lists every job, with its link, its status and how many items the annotator has finished. Click the copy button next to a link to copy it again, or the button beside it to open the job in a new tab.
+Each job shows its status and how many items the annotator has finished.
 
 <Frame><img src="/images/app/human-alignment-labelling-jobs.png" alt="The Labelling jobs tab with jobs for Meena and Kabir, both Completed with 4 of 4 items done" /></Frame>
 
 ## For developers
 
-This section is for developers who add items from their own code, files included. Both ways need:
+You can add items, files included, from your own code. You need:
 
 - An API key. To create one, see [API keys](/workspaces/api-keys).
 - The task's ID: the part of the task page's address after `/tasks/`.
 
-A file goes on the message it was sent with, as `file`. The task type decides which fields hold messages:
+A file goes on the message it was sent with, as `file`. What the task labels decides which fields hold messages:
 
-| Task type                  | Fields that take a file                                  |
-| -------------------------- | -------------------------------------------------------- |
-| **The whole conversation** | each message in `transcript`                             |
-| **A single reply**         | each message in `chat_history`, and `agent_response`     |
-| **Basic**                  | `input` and `output`                                     |
+| What the task labels       | Fields that take a file                              |
+| -------------------------- | ---------------------------------------------------- |
+| **The whole conversation** | each message in `transcript`                         |
+| **A single reply**         | each message in `chat_history`, and `agent_response` |
+| **The output**             | `input` and `output`                                 |
 
 Write `agent_response`, `input` or `output` as `{"content": "...", "file": ...}` to give it a file.
 
@@ -139,7 +121,7 @@ Each item's `name` must be unique within the task.
 
 ### API
 
-The API takes the file inside the message, in base64, after its type. This example adds an item with an image and a voice note to a task of the type **The whole conversation**:
+The API takes the file inside the message, in base64, after its type. This example adds an item with an image and a voice note to a task that labels **The whole conversation**:
 
 ```bash
 TASK_ID="<your task id>"
@@ -196,7 +178,7 @@ curl -X POST "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/items" 
 | WAV           | `data:audio/wav;base64,`     |
 | OGG and OPUS  | `data:audio/ogg;base64,`     |
 
-For every field of the request, see [Bulk create items](/api-reference/annotation-tasks/bulk-create-items) in the API reference. To change the messages of an item that exists, see [Bulk update items](/api-reference/annotation-tasks/bulk-update-items).
+See the [Annotation tasks](/api-reference/annotation-tasks/create-annotation-task) section of the API reference.
 
 ### Python SDK
 
@@ -236,15 +218,15 @@ client.annotation_tasks.add_items(
 )
 ```
 
-For every option, see [Bulk create items](/sdk/annotation-tasks/add_items) in the Python SDK pages. To change the messages of an item that exists, see [Bulk update items](/sdk/annotation-tasks/update_items).
+See the [Annotation tasks](/sdk/annotation-tasks/list) section of the Python SDK reference.
 
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Add annotators and see how they label" href="/human-alignment/annotators">
-    See what Meena and Kabir see when they open their link.
+  <Card title="Add annotators and see how they label" icon="user" href="/human-alignment/annotators">
+    Add the people who label items, and see how they label them
   </Card>
-  <Card title="Check how well an evaluator agrees with people" href="/human-alignment/agreement">
-    Run the evaluator on the items and compare.
+  <Card title="Check how well an evaluator agrees with people" icon="scale-balanced" href="/human-alignment/agreement">
+    Run the evaluator on the items and compare its answers with the annotators
   </Card>
 </CardGroup>

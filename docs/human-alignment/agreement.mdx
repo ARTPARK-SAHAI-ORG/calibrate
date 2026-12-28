@@ -5,79 +5,53 @@ description: "Run an evaluator on the labelled items and compare its answers wit
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-agreement.mp4"></video>
 
-Once Meena and Kabir have labelled the items in "Check tutor replies", run the evaluator on the same items. Calibrate then compares the evaluator's answers with theirs.
+Once annotators have labelled the items of a labelling task, run the evaluator on the same items. Calibrate then compares the evaluator's answers with the annotators' answers.
 
 ## Run the evaluator
 
-1. Open the task from the **Tasks** tab on the **Human alignment** page.
-2. On the **Dataset** tab, tick the items to evaluate. To pick every item, tick the box in the header row.
-3. Click **Evaluate selected**. To evaluate one item, click **Evaluate** on its row.
-4. In **Run evaluators**, select the evaluator and pick the version to run.
+Pick the items, then the evaluator and the version to run.
 
 <Frame>
   <img src="/images/app/human-alignment-run-evaluators.png" alt="The Run evaluators window with Explains step by step selected and version v2, marked Live, picked" />
 </Frame>
 
-5. Click **Run**.
+The task keeps every evaluation run, so you can open any of them later.
 
-The evaluation run page opens. Every run is also listed on the **Evaluation runs** tab of the task.
+## See how often the evaluator agrees with the annotators
 
-## Read the evaluation run
+For each evaluator, the run shows its score across the items, and how often it gave the same answer as the annotators. The kappa is that agreement after removing what chance alone would produce. Above 0 is better than chance, 0 is the same as chance, and below 0 is worse.
 
-The **Summary** tab of **Evaluator results** has one row per evaluator:
-
-- **Score**: what the evaluator scored across the items. Here, it marked 75% of the replies **Correct**.
-- **Agreement with humans**: how often the evaluator gave the same answer as the annotators, with its kappa. The line on the bar and the **Chance** figure under it show the agreement chance alone would produce.
-
-Here, the evaluator agreed with the annotators 88% of the time. Chance alone would give 56%, so the kappa is 0.71 and the bar is green. The evaluator agrees well with Meena and Kabir. It disagrees only with Kabir, on the reply "Saves progress after a solved question".
+In this run, the evaluator agreed with the annotators 88% of the time. Chance alone would give 56%, so the kappa is 0.71.
 
 <Frame><img src="/images/app/human-alignment-evaluation-run.png" alt="An evaluation run of Explains step by step v2, scoring 75% Correct with 88% agreement with humans, 56% chance and a kappa of 0.71" /></Frame>
 
-The **Items** tab shows the evaluator's answer and each annotator's answer on every item. To narrow the list:
+For how each number is worked out, see [Human alignment computation](/human-alignment/computation).
 
-- Click **Show disagreements only** to see only the items where they differ.
-- Click **+ Add filter**, pick the evaluator, then pick one or more of its answers. For example, "Accuracy is Wrong" shows only the items the evaluator marked **Wrong**. Add more filters to narrow the list further. Click **Clear all** to remove them.
+## Find the items where they disagree
 
-The filters stay in the page's address, so a reload or a copied link shows the same items.
+You can see the evaluator's answer and each annotator's answer on every item. You can show only the items where they differ, or only the items with a given answer, such as the ones the evaluator marked **Wrong**.
 
-Evaluators read text only. On an item with an image, a video, or a voice note with no transcript, the evaluator's card is orange and says why it did not judge the item, for example "The evaluator cannot run on this item because it has one or more images". These items are left out of the evaluator's score and agreement.
+## See the scores for the whole task
 
-When an annotator marked an item as one that cannot be rated, their answers on it are left out of every score and agreement number. The item shows a red **Cannot be rated** card with their reasoning.
-
-Other buttons at the top of the run page:
-
-- **Send for review**: send the items shown to annotators to label.
-- **Share**: make a public link to the run.
-
-## Read the task overview
-
-The **Overview** tab of the task brings the numbers together:
-
-- **Evaluator scores**: what each evaluator scored across the items.
-- **Human scores**: what the annotators scored across the same items.
-- **Score reliability**: the **Annotator agreement** and **Evaluator agreement with humans**, each with its kappa.
+The task brings together the evaluator scores, the annotators' scores, and both agreements.
 
 <Frame><img src="/images/app/human-alignment-task-overview.png" alt="The Overview tab of Check tutor replies: evaluator score 75%, human score 63%, annotator agreement 75% and evaluator agreement with humans 88%" /></Frame>
 
 <Tip>
-  Agreement between annotators shows how clear the question is. If Meena and Kabir often disagree, make the evaluator's question clearer before trusting any evaluator on it.
+  When the annotators often disagree with each other, the evaluator's question is unclear. Make it clearer before you trust any evaluator on it.
 </Tip>
 
-## Track agreement across versions
+## See whether a new version agrees better
 
-Each time you change the evaluator's prompt, run it again on the same items. To see whether a change helped, open the evaluator from **Agent simulations** → **Evaluators** in the sidebar and click the **Agreement** tab. The **Agreement trend** chart shows the agreement and kappa for each version.
+Each time you change the evaluator's prompt, run it again on the same items. The evaluator's own page shows the agreement and kappa of each version. See [Updating an evaluator](/evaluators/versions).
 
 <Frame>
   <img src="/images/app/human-alignment-agreement-trend.png" alt="The Agreement tab of Explains step by step, showing the Agreement trend chart with agreement and kappa for versions v1 and v2" />
 </Frame>
 
-## Learn how the numbers are worked out
-
-[Human alignment computation](/human-alignment/computation) walks through a full example with Meena, Kabir and the tutor's evaluators.
-
 ## For developers
 
-This section is for developers who run evaluators on a task and read the agreement from their own code. You need:
+You can run evaluators on a task and read the agreement from your own code. You need:
 
 - An API key. To create one, see [API keys](/workspaces/api-keys).
 - The task's ID: the part of the task page's address after `/tasks/`.
@@ -205,4 +179,4 @@ calibrate annotation-tasks get-evaluator-run \
 calibrate annotation-tasks get-agreement --task-uuid "<your task id>"
 ```
 
-See [Annotation tasks](/cli/calibrate/annotation-tasks) in the CLI pages.
+See [Annotation tasks](/cli/calibrate/annotation-tasks) in the CLI reference.

@@ -5,158 +5,118 @@ description: "Write a judge prompt, choose how it scores, and save it"
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-create.mp4"></video>
 
-This page creates the two evaluators the Math homework tutor uses: "Step-by-step reply" and "Warm tone". To learn what an evaluator is first, see [Evaluators overview](/evaluators/overview).
+This page creates two evaluators for a math tutor agent that helps class 6 students with their homework:
 
-## Open the create form
+- `Step-by-step reply` checks that the tutor explains the next step instead of giving the final answer.
+- `Warm tone` rates how encouraging and patient the tutor is, from 1 to 5.
 
-In the sidebar, click **Evaluators**, the entry under **Agents**. Then click **Create evaluator**.
+## Choose what the evaluator judges
 
-A window asks **What is this evaluator for?**
+Create an evaluator, then pick the kind of agent it is for.
 
 <Frame>
-  <img src="/images/app/evaluators-create.png" alt="The window that asks what the evaluator is for" />
+  <img src="/images/app/evaluators-create.png" alt="The window that asks what the evaluator is for, with the Conversation and Basic choices" />
 </Frame>
 
-Pick the card that matches your agent:
+Then pick what it judges:
 
-- **Conversation**: your agent has a conversation with a user. Pick this for the Math homework tutor.
-- **Basic**: your agent takes an input and gives an output.
-
-A second question asks what the evaluator judges:
-
-| First card | Second card | What the evaluator judges |
+| Your agent | What to judge | What the evaluator judges |
 | --- | --- | --- |
 | **Conversation** | **A single reply** | The agent's next reply in a conversation |
 | **Conversation** | **The tool calls** | Whether the agent made the right tool calls in a conversation |
 | **Basic** | **The output** | A basic agent's output for a given input |
 | **Basic** | **The tool calls** | Whether a basic agent made the right tool calls |
 
-For "Step-by-step reply", pick **Conversation**, then **A single reply**.
+Both evaluators use **Conversation**, then **A single reply**. Calibrate fills in a starting name, judge prompt and judge model for that kind. You can change all three.
 
-Click **Continue**. The **Add evaluator** form opens. Calibrate fills in a name, a starting judge prompt and a judge model for the kind you picked. You can change all three.
+## Choose how it scores
 
-## Fill in the form
-
-### Name
-
-The form opens with a name such as "New conversation reply evaluator". Replace it with your own, for example `Step-by-step reply`. Every evaluator needs its own name. If another evaluator already has it, the form says "An evaluator with this name already exists". The words `name` and `conversation_history` cannot be used as names.
-
-### Description
-
-Optional. One line that shows under the name in the list, for example `Checks the tutor teaches the next step instead of giving the answer`.
-
-### Review type
-
-Choose **Binary** or **Rating**.
-
-- **Binary** returns a pass or fail. Under **Labels**, the **True** row and the **False** row show "Correct" and "Wrong" until you type your own labels. Under each label you can add what a reply needs to get it. "Step-by-step reply" uses **Binary**.
+Name the first evaluator `Step-by-step reply` and make it a binary evaluator: each reply gets a pass or a fail.
 
 <Frame>
-  <img src="/images/app/evaluators-review-type-binary.png" alt="The Add evaluator form with Binary chosen and the True and False label rows" />
+  <img src="/images/app/evaluators-review-type-binary.png" alt="The Add evaluator form with the name Step-by-step reply, Binary chosen, and the Correct and Wrong labels" />
 </Frame>
 
-- **Rating** returns a score. Under **Rating scale**, each row has a number and a label. The highest number is the best and the lowest is the worst. The row with the highest number carries a **Best** tag, and the row with the lowest number a **Worst** tag. You need at least two rows, and every row needs a label. Click **Add row** to add more. "Warm tone" uses **Rating**, with rows 1 to 5.
+Name the second evaluator `Warm tone` and make it a rating evaluator: each reply gets a score from 1 to 5.
 
 <Frame>
   <img src="/images/app/evaluators-review-type-rating.png" alt="The Add evaluator form with Rating chosen and the rating scale rows" />
 </Frame>
 
-### Order and colour of the options
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | The name of the evaluator. It must differ from every other evaluator's name, and cannot be `name` or `conversation_history` | A name for the kind you picked |
+| **Description** | One line shown under the name in the list of evaluators | Empty |
+| **Labels** | For a binary evaluator: the words for a pass and a fail, and what a reply needs to get each one | "Correct" and "Wrong" |
+| **Rating scale** | For a rating evaluator: a number and a label for each score. The highest number is the best result. Every score needs a label, and a scale needs at least two scores | 1, 2 and 3, with no labels |
+
+## Set the order and colour annotators see
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-create-order-and-colour.mp4"></video>
 
-Annotators see the labels, or the rows of a rating scale, in the order of the list, each in its own colour.
+Annotators see the labels or scores in the order you set, each in its own colour. Drag them into the order you want and pick a colour for each. Each one can be red, amber, green, blue, purple, pink or grey. Left at the default, it takes the colour of its place on the scale.
 
-- To move a row, drag the handle at its left. You can also click the handle and press the up and down arrow keys.
-- To turn the whole list around, click **Reverse the order**.
-- To pick a row's colour, click the coloured dot on the row. Its hover text reads "Choose a colour". Pick **Red**, **Amber**, **Green**, **Blue**, **Purple**, **Pink** or **Grey**. **Default** gives the row the colour its place on the scale gives it.
+The order and the colours do not change how the LLM judge scores.
 
-The order and the colours do not change how the judge scores.
+## Pick the judge model
 
-
-### Judge model
-
-Click the box under **Judge model**. In the **Select LLM** window, search for or click the LLM that does the judging.
+Pick the LLM that does the judging.
 
 <Frame>
   <img src="/images/app/evaluators-judge-model.png" alt="The Select LLM window with a search box and models grouped by provider" />
 </Frame>
 
+## Write the judge prompt
 
-### Judge prompt
+Write what the LLM judge should check, as one clear question.
 
-Write what the judge should check. Keep it to one clear question.
-
-For "Step-by-step reply":
-
-```text
+```text Step-by-step reply
 Does the tutor explain the next step instead of giving the final answer straight away?
 ```
 
-For "Warm tone":
-
-```text
+```text Warm tone
 How encouraging and patient is the tutor's reply? 1 is dismissive, 5 is warm and patient.
 ```
 
-<Tip>
-  To reuse one evaluator across tests with a different value in each test, put a variable in the prompt, such as `{{criteria}}`. A **Variables** list then appears above the prompt. Give each variable a short description. When you add the evaluator to a test, you fill in that test's value. To score your agent's traces with it, open the agent's **Evaluators** tab and click **Configure for traces** on the evaluator. For each variable, pick the part of the trace that fills it, or pick **Fixed value** and type one value for every trace. Variables can only be added when you first create the evaluator.
-</Tip>
+To give one evaluator a different value in each test, put a variable in the prompt, such as `{{criteria}}`, and describe it in a few words. You fill in its value in each test. Variables can only be added when you create the evaluator.
 
 <Frame>
   <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
 </Frame>
 
+To score production traces with an evaluator that has variables, see [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
 
 ## Save the evaluator
 
-Click **Create evaluator**. If a required field is empty, nothing is saved and the field is outlined in red. An empty name shows "Name is required" under the box. Fill it in and click **Create evaluator** again.
-
-<Frame>
-  <img src="/images/app/evaluators-required-field.png" alt="The Add evaluator form showing Name is required under an empty name box" />
-</Frame>
-
-
-The evaluator appears in the list. Its first version is v1. To change it later, see [Updating an evaluator](/evaluators/versions).
+Create the evaluator. Its first version is v1. To change it later, see [Updating an evaluator](/evaluators/versions).
 
 ## Create an evaluator for simulations
 
-An evaluator for simulations reads a whole conversation from start to finish and scores it. Simulations and human alignment use these evaluators. See [Evaluating agent quality](/simulations/evaluators).
-
-1. In the sidebar, under **Agent simulations**, click **Evaluators**.
-2. Click **Create evaluator** at the top right of the page. The **Add evaluator** form opens straight away, with a name such as "New whole conversation evaluator".
-3. Enter a **Name**, such as "Empathy". **Description** is optional and shows in the list.
-4. Under **Review type**, pick **Binary** for pass or fail, or **Rating** for a score on a scale, as described above.
+An evaluator for simulations reads a whole simulated conversation and scores it. Create one from **Evaluators** under **Agent simulations** in the sidebar.
 
 <Frame>
   <img src="/images/app/simulations-create-evaluator.png" alt="The Add evaluator window with Name, Description, Review type set to Binary, and the True and False labels" />
 </Frame>
 
-5. Under **Judge model**, pick the LLM that does the scoring.
-6. Under **Judge prompt**, write what the judge should check.
-7. Click **Create evaluator** at the bottom of the window.
+Fill it in the same way as above. The LLM judge reads the whole conversation, so its prompt cannot use variables. Write a question it can answer from the conversation alone, such as:
 
-The judge reads the whole conversation, so the prompt cannot use `{{...}}` variables. Any you type are read as plain text.
-
-Write instructions the judge can answer clearly from the conversation alone. For example:
-
-```text Explains step by step
-Does the tutor explain the next step instead of giving the final answer
-straight away?
+```text
+Did the tutor let the student work out each step before giving the answer?
 ```
 
-```text Encouraging tone
-How encouraging and patient is the tutor's reply? 1 is dismissive,
-5 is warm and patient.
-```
+To add it to a simulation, see [Evaluating agent quality](/simulations/evaluators).
+
+## Create an evaluator for speech
+
+An evaluator for speech scores a speech-to-text model's transcript or a text-to-speech model's audio. Create one from the **Speech-to-Text** or **Text-to-Speech** page and fill it in the same way as above. Its prompt cannot use variables.
 
 ## For developers
 
-This section is for developers who create evaluators from their own code. You need an API key. To create one, see [API keys](/workspaces/api-keys).
+You can create evaluators from your own code. You need an API key: see [API keys](/workspaces/api-keys) to create one.
 
 `evaluator_type` decides what the evaluator judges:
 
-| `evaluator_type` | Cards picked in the app                         |
+| `evaluator_type` | Choices in the app                              |
 | ---------------- | ----------------------------------------------- |
 | `llm` (default)  | **Conversation**, then **A single reply**        |
 | `llm-general`    | **Basic**, then **The output**                   |
@@ -256,3 +216,14 @@ calibrate evaluators create \
 ```
 
 See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Choose evaluators" icon="check" href="/llm-evaluation/evaluators">
+    Pick the evaluators that score your agent
+  </Card>
+  <Card title="Updating an evaluator" icon="code-branch" href="/evaluators/versions">
+    Change the prompt and choose which version is used
+  </Card>
+</CardGroup>
