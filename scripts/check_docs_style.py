@@ -34,7 +34,7 @@ GENERATED_PREFIXES = (
     "docs/cli/calibrate/",
 )
 GENERATED_FILES = (
-    "docs/reference/api-keys.mdx",
+    "docs/workspaces/api-keys.mdx",
     "docs/reference/github-actions.mdx",
 )
 

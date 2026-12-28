@@ -189,7 +189,7 @@ def test_examples_block_adds_agent_connection_learn_more() -> None:
         ],
     )
     text = "\n".join(_examples_block(_tool("create-agent"), op))
-    assert "[Agent connections](/core-concepts/agent-connections)" in text
+    assert "[Agent connections](/add-agent/connect)" in text
 
 
 # --------------------------------------------------------------------------- #

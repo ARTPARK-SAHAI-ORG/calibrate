@@ -1,0 +1,74 @@
+---
+title: "Speech-to-text metrics"
+sidebarTitle: "Metrics"
+description: "What each speech-to-text score means"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-speech-to-text.mp4"></video>
+
+Each score compares a model's transcript, the **Prediction**, with the words you typed for that recording, the **Ground Truth**. The **About** tab on a results page explains every score that run produced.
+
+## Word error rate (WER)
+
+WER counts the words in the transcript that differ from the words you typed. A word can be wrong, missing, or extra. The count is divided by the number of words you typed.
+
+- Range: 0 and up. 0 means every word matches. Lower is better.
+- Every run measures it.
+
+| Words spoken | Transcript | WER |
+| --- | --- | --- |
+| मुझे भिन्न समझ नहीं आते | मुझे भिन्न समझ नहीं आते | 0.0 |
+| आधा और एक चौथाई जोड़ो | आधा और 1 चौथाई जोड़ो | 0.2 |
+| तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा | तीन बटा पाँच में दो बटा पाँच जोड़ने पर क्या आएगा | 0.09 |
+
+The second and third rows show the limit of WER. In the second row, "1" and "एक" mean the same thing, but WER counts it as a wrong word. In the third row, "दो" changes the question, yet its WER is lower.
+
+## Character error rate (CER)
+
+CER works the same way as WER, but counts letters instead of words. A small change inside a long word costs less than with WER. This helps with Hindi and other Indian languages, where one long word can carry a lot of meaning.
+
+- Range: 0 and up. 0 means every letter matches. Lower is better.
+- Every run measures it.
+
+## Meaning-based scores
+
+These scores appear when **Use built-in LLM-based evaluation metrics** is on in the **Evaluators** tab of a new evaluation. It is on by default. An AI model reads each transcript next to the words you typed and judges the meaning.
+
+| Score | What it shows | Range |
+| --- | --- | --- |
+| LLM-WER | WER again, but words that mean the same thing are not counted as errors. This covers numbers written as digits or words, other spellings, and other scripts. | 0 and up, lower is better |
+| LLM-CER | The same idea for letters. | 0 and up, lower is better |
+| Intent Score | Whether the transcript keeps what the simulated user meant. It fails when, for example, a number changes or a question turns into a statement. | Pass or fail |
+| Entity Score | The share of names, places, dates, times and numbers that came through correctly. | 0 to 1, higher is better |
+
+In the WER table above, the second row would get an LLM-WER of 0, because "1" and "एक" mean the same thing. The third row still counts as an error, because "दो" changes the question.
+
+## Your own evaluators
+
+You can also add evaluators that score each transcript in your own way. Click **Add evaluators** on the **Evaluators** tab of a new evaluation. Each evaluator gets its own column on the **Leaderboard** and **Results** tabs. See [Create an evaluator](/evaluators/create).
+
+<Frame>
+  <img src="/images/app/stt-evaluators-tab.png" alt="The Evaluators tab of a new speech-to-text evaluation, with the Add evaluators button" />
+</Frame>
+
+### See all speech-to-text evaluators
+
+In the sidebar, click **Speech-to-Text**, then click the **Evaluators** tab. It lists every speech-to-text evaluator in your workspace. There you can:
+
+- Click **Create evaluator** at the top right to make a new one.
+- Click **View** on a row to read how the evaluator judges.
+- Click **Duplicate** on a row to make a copy you can change.
+- Click **Delete** on a row to delete it. To delete several, tick their rows and click **Delete selected**.
+
+Deleting an evaluator removes it from everywhere it is used and cannot be undone.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Benchmark speech-to-text models" icon="play" href="/speech-to-text/benchmark">
+    Run an evaluation on your recordings
+  </Card>
+  <Card title="Speech-to-text datasets" icon="database" href="/speech-to-text/datasets">
+    Create and manage the recordings you test with
+  </Card>
+</CardGroup>

@@ -1,0 +1,28 @@
+---
+title: "Rate limits"
+description: "The rate limits on your workspace"
+---
+
+Calibrate runs your evaluations using AI providers such as OpenRouter and Deepgram. By default, Calibrate uses its own API keys for these providers and pays for the usage, so the rate limits are lower. If you [add your own API keys (BYOK)](/workspaces/byok) for these providers, your provider accounts pay instead, and most rate limits are removed.
+
+| Rate limit | Default | BYOK |
+| --- | --- | --- |
+| Number of tests in one agent evaluation run | 20 | No limit |
+| Tests times models in one model comparison | 20 | No limit |
+| Rows in one speech-to-text evaluation | 20 | No limit |
+| Rows in one text-to-speech evaluation | 20 | No limit |
+| Characters in one line of a text-to-speech evaluation | 200 | No limit |
+| Personas in one simulation | 2 | No limit |
+| Scenarios in one simulation | 5 | No limit |
+| Conversations in one simulation run (personas times scenarios) | 20 | No limit |
+| Number of evaluator scores in one run on a [labelling task](/human-alignment/labelling-tasks) | 20 | No limit |
+| Total production traces scored | 100 | No limit |
+| Production traces stored | 50,000 | 50,000 |
+| Messages an agent answers in a day on its chat link | 200 | No limit |
+| Characters in an agent's knowledge base | 5,000 | 5,000 |
+
+A day for the message limit starts at midnight UTC. To set the number of messages each agent answers, see [Talk to agent](/workspaces/general#talk-to-agent).
+
+## Request a rate limit increase
+
+If you want to continue using Calibrate's default API keys but want your rate limits increased, reach out to us using [this form](https://forms.gle/Y3ogh31jqRNiUXMJ7).

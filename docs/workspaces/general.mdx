@@ -1,0 +1,54 @@
+---
+title: "General"
+description: "Rename a workspace, choose how models are compared, and set how many messages a day each agent answers"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-workspace-settings-settings.mp4"></video>
+
+## Open workspace settings
+
+1. Click the workspace name at the top of the sidebar.
+2. Click **Workspace settings**.
+
+<Frame>
+  <img src="/images/app/workspace-settings-menu.png" alt="The workspace menu open under the workspace name, with Workspace settings below the list of workspaces" />
+</Frame>
+
+Workspace settings has four tabs: **Members**, **API keys**, **Bring your own keys (BYOK)** and **General**. This page covers the **General** tab.
+
+## General
+
+The **General** tab has three settings.
+
+<Frame>
+  <img src="/images/app/workspace-settings-general.png" alt="The General tab of Workspace settings, with the Name field and the Benchmarking choice" />
+</Frame>
+
+### Name
+
+Type a new name for the workspace and click **Save**.
+
+### Benchmarking
+
+Choose **Parallel** or **Sequential**. This sets how models run when you [compare models on your tests](/llm-evaluation/compare-models). **Parallel** is quicker but puts more load on your agent's server. Pick **Sequential** to avoid overloading it.
+
+Your choice is saved as soon as you click it.
+
+### Talk to agent
+
+Type the number of messages an agent answers each day on its chat link. Every agent uses this number unless it has its own. To give one agent its own number, open that agent's **Settings** tab.
+
+- A new workspace starts at 200 messages per day.
+- The number is saved when you click outside the box or press Enter.
+- The number cannot be higher than your workspace's maximum. Hover over the information icon next to **Talk to agent** to see it. A workspace that uses its own provider keys has no maximum. See [Rate limits](/workspaces/rate-limits).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Members" icon="users" href="/workspaces/members">
+    Invite your team to the workspace
+  </Card>
+  <Card title="Bring your own keys (BYOK)" icon="lock" href="/workspaces/byok">
+    Add your own provider keys
+  </Card>
+</CardGroup>

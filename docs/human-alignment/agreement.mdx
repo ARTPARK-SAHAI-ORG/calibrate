@@ -1,0 +1,208 @@
+---
+title: "Check how well an evaluator agrees with people"
+description: "Run an evaluator on the labelled items and compare its answers with the annotators"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-agreement.mp4"></video>
+
+Once Meena and Kabir have labelled the items in "Check tutor replies", run the evaluator on the same items. Calibrate then compares the evaluator's answers with theirs.
+
+## Run the evaluator
+
+1. Open the task from the **Tasks** tab on the **Human alignment** page.
+2. On the **Dataset** tab, tick the items to evaluate. To pick every item, tick the box in the header row.
+3. Click **Evaluate selected**. To evaluate one item, click **Evaluate** on its row.
+4. In **Run evaluators**, select "Explains step by step" and pick the version to run.
+
+<Frame>
+  <img src="/images/app/human-alignment-run-evaluators.png" alt="The Run evaluators window with Explains step by step selected and version v2, marked Live, picked" />
+</Frame>
+
+5. Click **Run**.
+
+The evaluation run page opens. Every run is also listed on the **Evaluation runs** tab of the task.
+
+## Read the evaluation run
+
+The **Summary** tab of **Evaluator results** has one row per evaluator:
+
+- **Score**: what the evaluator scored across the items. Here, it marked 75% of the replies **Correct**.
+- **Agreement with humans**: how often the evaluator gave the same answer as the annotators, with its kappa. The line on the bar and the **Chance** figure under it show the agreement chance alone would produce.
+
+Here, the evaluator agreed with the annotators 88% of the time. Chance alone would give 56%, so the kappa is 0.71 and the bar is green. The evaluator agrees well with Meena and Kabir. It disagrees only with Kabir, on the reply "Saves progress after a solved question".
+
+<Frame><img src="/images/app/human-alignment-evaluation-run.png" alt="An evaluation run of Explains step by step v2, scoring 75% Correct with 88% agreement with humans, 56% chance and a kappa of 0.71" /></Frame>
+
+The **Items** tab shows the evaluator's answer and each annotator's answer on every item. To narrow the list:
+
+- Click **Show disagreements only** to see only the items where they differ.
+- Click **+ Add filter**, pick the evaluator, then pick one or more of its answers. For example, "Explains step by step is Wrong" shows only the items the evaluator marked **Wrong**. Add more filters to narrow the list further. Click **Clear all** to remove them.
+
+The filters stay in the page's address, so a reload or a copied link shows the same items.
+
+Evaluators read text only. On an item with an image, a video, or a voice note with no transcript, the evaluator's card is orange and says why it did not judge the item, for example "The evaluator cannot run on this item because it has one or more images". These items are left out of the evaluator's score and agreement.
+
+When an annotator marked an item as one that cannot be rated, their answers on it are left out of every score and agreement number. The item shows a red **Cannot be rated** card with their reasoning.
+
+Other buttons at the top of the run page:
+
+- **Send for review**: send the items shown to annotators to label.
+- **Share**: make a public link to the run.
+
+## Read the task overview
+
+The **Overview** tab of the task brings the numbers together:
+
+- **Evaluator scores**: what each evaluator scored across the items.
+- **Human scores**: what the annotators scored across the same items.
+- **Score reliability**: the **Annotator agreement** and **Evaluator agreement with humans**, each with its kappa.
+
+<Frame><img src="/images/app/human-alignment-task-overview.png" alt="The Overview tab of Check tutor replies: evaluator score 75%, human score 63%, annotator agreement 75% and evaluator agreement with humans 88%" /></Frame>
+
+<Tip>
+  Agreement between annotators shows how clear the question is. If Meena and Kabir often disagree, make the evaluator's question clearer before trusting any evaluator on it.
+</Tip>
+
+## Track agreement across versions
+
+Each time you change the evaluator's prompt, run it again on the same items. To see whether a change helped, open the evaluator from **Agent simulations** → **Evaluators** in the sidebar and click the **Agreement** tab. The **Agreement trend** chart shows the agreement and kappa for each version.
+
+<Frame>
+  <img src="/images/app/human-alignment-agreement-trend.png" alt="The Agreement tab of Explains step by step, showing the Agreement trend chart with agreement and kappa for versions v1 and v2" />
+</Frame>
+
+## Learn how the numbers are worked out
+
+[Human alignment computation](/human-alignment/computation) walks through a full example with Meena, Kabir and the tutor's evaluators.
+
+## For developers
+
+This section is for developers who run evaluators on a task and read the agreement from their own code. You need:
+
+- An API key. To create one, see [API keys](/workspaces/api-keys).
+- The task's ID: the part of the task page's address after `/tasks/`.
+- The evaluator's ID: the part of the evaluator page's address after `/evaluators/`. The evaluator must be one of the task's evaluators.
+
+### API
+
+Start the run. `"select_all": true` runs the evaluator on every item in the task. To run it on some items only, send their IDs as `"item_ids"` in place of `"select_all"`.
+
+```bash
+TASK_ID="<your task id>"
+EVALUATOR_ID="<your evaluator id>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl -X POST "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/evaluator-runs" \
+  -H "X-API-Key: $CALIBRATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"evaluators\": [{\"evaluator_id\": \"$EVALUATOR_ID\"}], \"select_all\": true}"
+```
+
+The response holds the run's ID as `job_uuid`:
+
+```json
+{"job_uuid": "ba2bbbae-a8d0-4c87-ae1d-2d93792cbb11", "status": "in_progress", "evaluator_count": 1, "item_count": 2}
+```
+
+Read the run until its `status` is `completed`:
+
+```bash
+TASK_ID="<your task id>"
+RUN_ID="<the job_uuid from the response>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/evaluator-runs/$RUN_ID" \
+  -H "X-API-Key: $CALIBRATE_API_KEY"
+```
+
+Then read the agreement for the task:
+
+```bash
+TASK_ID="<your task id>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/agreement" \
+  -H "X-API-Key: $CALIBRATE_API_KEY"
+```
+
+The response, with some fields left out:
+
+```json
+{
+  "task_id": "97affa6a-974f-4c1d-a8cd-3e73c140022d",
+  "human_human": {"current": 1.0, "pair_count": 1},
+  "evaluators_with_humans": {"current": 0.3333, "pair_count": 3},
+  "evaluators": [
+    {
+      "evaluator_id": "cc640b8c-23cb-427d-b54a-2169052bc584",
+      "name": "Explains step by step",
+      "current": 0.3333,
+      "kappa": 0.0,
+      "chance_agreement": 0.3333,
+      "pair_count": 3,
+      "result": {"count": 2, "true_count": 2, "mean": null},
+      "human_result": {"count": 3, "true_count": 1, "mean": null}
+    }
+  ]
+}
+```
+
+Each field matches a number on the task's **Overview** tab:
+
+| Field                                | On the **Overview** tab                                       |
+| ------------------------------------ | ------------------------------------------------------------- |
+| `human_human.current`                | **Annotator agreement**                                       |
+| `evaluators_with_humans.current`     | **Evaluator agreement with humans**                           |
+| `evaluators[].current` and `kappa`   | That evaluator's agreement with humans, and its kappa         |
+| `evaluators[].result`                | **Evaluator scores**: answers counted, and how many passed    |
+| `evaluators[].human_result`          | **Human scores**: answers counted, and how many passed        |
+
+For a rating evaluator, `mean` holds the average score. See [Run evaluators on items](/api-reference/annotation-tasks/run-evaluators-on-items), [Get evaluator run](/api-reference/annotation-tasks/get-evaluator-run) and [Get task agreement](/api-reference/annotation-tasks/get-task-agreement) in the API reference.
+
+### Python SDK
+
+Install the library with `pip install calibrate-sdk`. This runs the evaluator, waits for the run to finish, and prints the agreement:
+
+```python
+import time
+
+from calibrate import Calibrate, EvaluatorRunRequestEntry
+
+client = Calibrate(api_key="<your API key>")
+
+run = client.annotation_tasks.create_evaluator_run(
+    task_uuid="<your task id>",
+    evaluators=[EvaluatorRunRequestEntry(evaluator_id="<your evaluator id>")],
+    select_all=True,
+)
+
+while client.annotation_tasks.get_evaluator_run(
+    task_uuid="<your task id>", job_uuid=run.job_uuid
+).status in ("queued", "in_progress"):
+    time.sleep(5)
+
+agreement = client.annotation_tasks.get_agreement(task_uuid="<your task id>")
+for evaluator in agreement.evaluators:
+    print(evaluator.name, evaluator.current, evaluator.kappa)
+```
+
+See [Run evaluators on items](/sdk/annotation-tasks/create_evaluator_run), [Get evaluator run](/sdk/annotation-tasks/get_evaluator_run) and [Get task agreement](/sdk/annotation-tasks/get_agreement) in the Python SDK pages.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate annotation-tasks create-evaluator-run \
+  --task-uuid "<your task id>" \
+  --evaluators '[{"evaluator_id": "<your evaluator id>"}]' \
+  --select-all
+
+calibrate annotation-tasks get-evaluator-run \
+  --task-uuid "<your task id>" \
+  --job-uuid "<the job_uuid from the response>"
+
+calibrate annotation-tasks get-agreement --task-uuid "<your task id>"
+```
+
+See [Annotation tasks](/cli/calibrate/annotation-tasks) in the CLI pages.

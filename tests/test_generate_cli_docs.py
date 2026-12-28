@@ -549,4 +549,4 @@ def test_subcommand_section_includes_learn_more_link() -> None:
     )
     examples = named_request_examples(_spec_two_examples()["paths"]["/agents"]["post"])
     section = "\n".join(_subcommand_section(cmd, {"agents create": examples}))
-    assert "[Agent connections](/core-concepts/agent-connections)" in section
+    assert "[Agent connections](/add-agent/connect)" in section

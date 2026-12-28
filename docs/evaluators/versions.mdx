@@ -1,0 +1,191 @@
+---
+title: "Edit an evaluator and manage versions"
+sidebarTitle: "Updating an evaluator"
+description: "Rename an evaluator, change its prompt, and choose which version tests use"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-versions.mp4"></video>
+
+Every change to how an evaluator judges is saved as a new version: v1, v2, v3 and so on. The old versions stay, so you can go back to one.
+
+## Open the evaluator page
+
+In the sidebar, click **Evaluators**, the entry under **Agents**. Click the evaluator, then click **Open**. The page below is for "Explains step by step", which is under **Agent simulations** → **Evaluators**. Every evaluator page works the same way.
+
+<Frame>
+  <img src="/images/app/evaluators-detail-versions.png" alt="The Explains step by step page with versions v2 and v1 on the Prompts tab" />
+</Frame>
+
+The page has two tabs:
+
+- **Prompts** lists the versions. Click a version to see its model, its prompt and its output labels.
+- **Agreement** shows how often the evaluator agrees with people who labelled the same replies. See [Check how well an evaluator agrees with people](/human-alignment/agreement).
+
+## Rename an evaluator
+
+Click the pencil next to the evaluator's name. Its hover text reads "Edit name and description". In the **Edit evaluator** window, change the **Name** or the **Description**, then click **Save**.
+
+<Frame>
+  <img src="/images/app/evaluators-edit.png" alt="The Edit evaluator window with Name and Description boxes" />
+</Frame>
+
+
+A new name or description does not make a new version.
+
+## Change the prompt
+
+Click **Edit** at the top of the page. The **Edit evaluator** window opens, starting from the current version.
+
+To start from an older version, click the document icon on that version in the list. Its tooltip reads "Edit, starting from" followed by the version, for example "Edit, starting from v1".
+
+In this window you can change:
+
+- **Judge prompt**, the question the judge answers.
+- **Labels** for a binary evaluator, or **Rating scale** for a rating evaluator.
+- **Judge model**.
+- **Summary of change**, an optional note on what you changed.
+
+Variable names stay the same as when the evaluator was created. You can change each variable's description.
+
+**Mark the new version as the live version** is ticked by default. Leave it ticked to use the new version straight away, and click **Create and mark live**. Untick it to save the version without using it, and click **Create version**.
+
+### Change only the order or colours
+
+When you change only the order of the labels or rows, or their colours, no new version is made. The window says "Only the order and colours changed, so this saves to the current version". Click **Save changes**. Annotators see the new order and colours the next time they open their labelling job. The judge scores the same way.
+
+For how to move a row and pick its colour, see [Order and colour of the options](/evaluators/create#order-and-colour-of-the-options).
+
+<Frame>
+  <img src="/images/app/evaluators-new-version.png" alt="The New version window with the judge prompt, labels, summary of change, live version tick box and judge model" />
+</Frame>
+
+
+## Choose the current version
+
+One version carries the **Current** label. New tests use the current version.
+
+To make an older version current, click the tick on that version in the list. Its tooltip reads **Mark as current**.
+
+<Frame>
+  <img src="/images/app/evaluators-mark-current.png" alt="The Mark as current tooltip on version v1" />
+</Frame>
+
+
+For example, if v2 of "Explains step by step" fails replies that v1 passed correctly, mark v1 as current again.
+
+## Delete a version
+
+Click the bin on a version in the list, then click **Delete** to confirm. You cannot delete the current version. Mark another version as current first.
+
+<Frame>
+  <img src="/images/app/evaluators-delete-version.png" alt="The Delete version window asking to confirm deleting v1" />
+</Frame>
+
+
+## Duplicate an evaluator
+
+Click **Duplicate** at the top of the page. **Duplicate** is also on the evaluator's row in the list, in the window that **View** opens, on the agent's **Evaluators** tab, and on each evaluator chosen while you set up a speech evaluation or a simulation. The create form opens filled in from the current version, named "Copy of" followed by the original name. Change what you need and click **Create evaluator**. The copy is a separate evaluator with its own versions.
+
+<Frame>
+  <img src="/images/app/evaluators-duplicate.png" alt="The Add evaluator form filled in with the name Copy of Explains step by step" />
+</Frame>
+
+
+## Delete an evaluator
+
+Click the bin at the top right of the evaluator page, then click **Delete** to confirm. You can also click **Delete** on the evaluator's row in the list.
+
+<Frame>
+  <img src="/images/app/evaluators-delete.png" alt="The Delete evaluator window asking to confirm deleting Explains step by step" />
+</Frame>
+
+
+Deleting an evaluator removes it from everywhere it is used. This cannot be undone. Some evaluators that come with Calibrate cannot be deleted, so they have no delete button.
+
+## For developers
+
+This section is for developers who add versions from their own code. You need:
+
+- An API key. To create one, see [API keys](/workspaces/api-keys).
+- The evaluator's ID: the part of the evaluator page's address after `/evaluators/`.
+
+Each new version needs its judge model and judge prompt. A rating evaluator also needs its scale. Variable names stay the same as in the first version. `make_live` set to `true` makes the new version the current one.
+
+### API
+
+```bash
+EVALUATOR_ID="<your evaluator id>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl -X POST "https://api.calibrate.artpark.ai/evaluators/$EVALUATOR_ID/versions" \
+  -H "X-API-Key: $CALIBRATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "judge_model": "openai/gpt-4.1",
+    "system_prompt": "How encouraging and patient is the tutor in this reply? Praise for effort counts as encouraging.",
+    "output_config": {
+      "scale": [
+        {"value": 1, "name": "Dismissive", "color": "red"},
+        {"value": 3, "name": "Neutral"},
+        {"value": 5, "name": "Warm and patient", "color": "green"}
+      ]
+    },
+    "make_live": true
+  }'
+```
+
+The response holds the new version's ID and number:
+
+```json
+{"version_uuid": "e614bf67-0d2d-482a-a753-1e628e748dcd", "version_number": 2}
+```
+
+To read the evaluator with all its versions, send `GET /evaluators/<your evaluator id>`. See [Create evaluator version](/api-reference/evaluators/create-evaluator-version) and [Get evaluator](/api-reference/evaluators/get-evaluator) in the API reference.
+
+### Python SDK
+
+Install the library with `pip install calibrate-sdk`.
+
+```python
+from calibrate import Calibrate, OutputConfig, OutputScaleEntry
+
+client = Calibrate(api_key="<your API key>")
+
+version = client.evaluators.create_version(
+    evaluator_uuid="<your evaluator id>",
+    judge_model="openai/gpt-4.1",
+    system_prompt="How encouraging and patient is the tutor in this reply? Praise for effort counts as encouraging.",
+    output_config=OutputConfig(
+        scale=[
+            OutputScaleEntry(value=1, name="Dismissive", color="red"),
+            OutputScaleEntry(value=3, name="Neutral"),
+            OutputScaleEntry(value=5, name="Warm and patient", color="green"),
+        ]
+    ),
+    make_live=True,
+)
+print(version.version_number)
+```
+
+See [Create evaluator version](/sdk/evaluators/create_version) and [Get evaluator](/sdk/evaluators/get) in the Python SDK pages.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate evaluators create-version \
+  --evaluator-uuid "<your evaluator id>" \
+  --judge-model openai/gpt-4.1 \
+  --system-prompt "How encouraging and patient is the tutor in this reply? Praise for effort counts as encouraging." \
+  --output-config '{
+    "scale": [
+      {"value": 1, "name": "Dismissive", "color": "red"},
+      {"value": 3, "name": "Neutral"},
+      {"value": 5, "name": "Warm and patient", "color": "green"}
+    ]
+  }' \
+  --make-live
+```
+
+See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.

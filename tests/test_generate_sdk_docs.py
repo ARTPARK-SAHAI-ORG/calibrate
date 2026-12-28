@@ -84,7 +84,7 @@ def test_examples_section_includes_learn_more_link() -> None:
         NamedExample(key="connect", summary="Connect", description="", value={"name": "b"}),
     ]
     page = render_method_page(_ROUTE, _DOC, examples)
-    assert "[Agent connections](/core-concepts/agent-connections)" in page
+    assert "[Agent connections](/add-agent/connect)" in page
 
 
 def test_hand_written_text_is_added_to_the_end_of_its_page(tmp_path, monkeypatch) -> None:

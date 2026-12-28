@@ -30,7 +30,7 @@ Claude Code finds where an evaluator disagrees with your experts and changes the
 
 ## Create an API key
 
-Your AI coding tool reaches your workspace with an API key. Create one under **API keys** in your workspace settings. See [API keys](/reference/api-keys).
+Your AI coding tool reaches your workspace with an API key. Create one under **API keys** in your workspace settings. See [API keys](/workspaces/api-keys).
 
 ## Install the Calibrate command line tool and sign in
 
@@ -82,13 +82,13 @@ Each request below is something you can type in your AI coding tool, in your own
 
 > Connect my support agent at https://example.org/chat to Calibrate.
 
-It adds the agent to your workspace and checks that Calibrate can reach it. If your agent has no address Calibrate can call yet, open the AI coding tool in your agent's code and ask it to add one. See [Connect your own agent](/core-concepts/agent-connections).
+It adds the agent to your workspace and checks that Calibrate can reach it. If your agent has no address Calibrate can call yet, open the AI coding tool in your agent's code and ask it to add one. See [Connect your own agent](/add-agent/connect).
 
 ### Write the tests and the evaluators
 
 > Write 20 tests for my agent from these real conversations, and an evaluator that checks the reply never gives the final answer.
 
-It writes each test, creates the evaluators that score them, and adds both to the agent. See [Evaluate your agent with unit tests](/app/agents/tests) and [Create an evaluator](/app/evaluators/create).
+It writes each test, creates the evaluators that score them, and adds both to the agent. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Create an evaluator](/evaluators/create).
 
 ### Run the tests and find what went wrong
 
@@ -100,19 +100,19 @@ It runs every test, reads each failed test and its evaluator's reasoning, and sa
 
 > Make a labelling task from the failed replies, and send it to Asha and Ravi.
 
-It makes the labelling task, adds the items, and gives each annotator their own labelling job with a link to open. See [Create a labelling task](/app/human-alignment/labelling-tasks).
+It makes the labelling task, adds the items, and gives each annotator their own labelling job with a link to open. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ### See where the evaluator and your experts disagree
 
 > Once Asha and Ravi are done, show me where they disagree with the evaluator.
 
-It runs the evaluator on the same items and lists each item where its verdict and the annotators' differ, with both reasons side by side. See [Measure agreement](/app/human-alignment/agreement).
+It runs the evaluator on the same items and lists each item where its verdict and the annotators' differ, with both reasons side by side. See [Measure agreement](/human-alignment/agreement).
 
 ### Improve the evaluator until it agrees with your experts
 
 > Change the evaluator so it agrees with Asha and Ravi.
 
-It writes a new version of the evaluator's prompt, runs it on the same items, and keeps going while the agreement goes up. It makes the version that agrees best the one in use. See [Update an evaluator and track its versions](/app/evaluators/versions).
+It writes a new version of the evaluator's prompt, runs it on the same items, and keeps going while the agreement goes up. It makes the version that agrees best the one in use. See [Edit an evaluator and manage versions](/evaluators/versions).
 
 ## Next steps
 
