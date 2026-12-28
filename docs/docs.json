@@ -16,9 +16,9 @@
           {
             "group": "Get started",
             "pages": [
-              "getting-started/ai-coding-tool",
               "getting-started/introduction",
-              "getting-started/quickstart"
+              "getting-started/quickstart",
+              "getting-started/ai-coding-tool"
             ]
           },
           {
