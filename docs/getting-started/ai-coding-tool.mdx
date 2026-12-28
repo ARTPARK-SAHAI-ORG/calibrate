@@ -6,7 +6,7 @@ description: "Let Claude Code, Codex, Cursor or Windsurf connect your agent, wri
 
 An AI coding tool, such as Claude Code, Codex, Cursor or Windsurf, can do the work in Calibrate for you. You ask in plain words, and it does each step in your workspace.
 
-## See it in use
+## Watch it evaluate an agent and improve an evaluator
 
 Claude Code connects an agent, writes its tests, runs them, explains what went wrong and suggests fixes:
 
@@ -18,7 +18,7 @@ Claude Code connects an agent, writes its tests, runs them, explains what went w
   allowFullScreen
 ></iframe>
 
-Claude Code finds where an evaluator disagrees with your experts and changes the evaluator until they agree:
+Claude Code finds where an evaluator disagrees with people who know the subject, and changes the evaluator until they agree:
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -30,7 +30,7 @@ Claude Code finds where an evaluator disagrees with your experts and changes the
 
 ## Create an API key
 
-Your AI coding tool reaches your workspace with an API key. Create one on the **API keys** tab of **Your workspace**. See [API keys](/workspaces/api-keys).
+Your AI coding tool reaches your workspace with an API key. See [API keys](/workspaces/api-keys) to create one.
 
 ## Install the Calibrate command line tool and sign in
 
@@ -50,7 +50,7 @@ calibrate login
 
 ## Teach your AI coding tool how to use Calibrate
 
-Run the command for your tool. It installs the Calibrate skills, which teach the tool every step on this page:
+Run the command for your tool. It installs the Calibrate skills. Each skill teaches your AI coding tool one job in Calibrate, such as running your agent's tests:
 
 <CodeGroup>
 ```bash Claude Code
@@ -72,47 +72,49 @@ npx skills add dalmia/calibrate-skills --agent windsurf -g
 
 `-g` installs the skills for every project on your computer. Close your AI coding tool and open it again so it finds them.
 
-To be walked through everything at once, type `/onboard` in your AI coding tool.
+To have it walk you through your first evaluation, from connecting your agent to running its tests, type `/onboard` in your AI coding tool. See [Guided onboarding](/agents/onboarding).
 
 ## What to ask it
 
-Each request below is something you can type in your AI coding tool, in your own words.
+The requests below are for a math tutor agent for class 6 students. Write yours in your own words.
 
 ### Connect your agent
 
-> Connect my support agent at https://example.org/chat to Calibrate.
+> Connect my math tutor agent at https://example.org/tutor/chat to Calibrate.
 
 It adds the agent to your workspace and checks that Calibrate can reach it. If your agent has no address Calibrate can call yet, open the AI coding tool in your agent's code and ask it to add one. See [Connect your own agent](/add-agent/connect).
 
 ### Write the tests and the evaluators
 
-> Write 20 tests for my agent from these real conversations, and an evaluator that checks the reply never gives the final answer.
+> Write 20 tests for my agent from these real conversations, and an evaluator that checks the reply does not give away the final answer.
 
-It writes each test, creates the evaluators that score them, and adds both to the agent. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Create an evaluator](/evaluators/create).
+It writes each test, creates the evaluators that judge the replies, and adds both to the agent. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Create an evaluator](/evaluators/create).
 
 ### Run the tests and find what went wrong
 
 > Run my agent's tests and tell me what to fix.
 
-It runs every test, reads each failed test and its evaluator's reasoning, and says what the failures have in common and what to change in the prompt. Ask it to make the change and run the tests again.
+It runs every test and reads the LLM judge's reasoning for each failed test. It tells you what the failures have in common and what to change in the prompt. Ask it to make the change and run the tests again.
 
-### Send items to your experts
+### Send the failed replies to your experts to label
+
+Your experts are the people who know the subject, such as Asha and Ravi, two class 6 math teachers.
 
 > Make a labelling task from the failed replies, and send it to Asha and Ravi.
 
-It makes the labelling task, adds the items, and gives each annotator their own labelling job with a link to open. See [Create a labelling task](/human-alignment/labelling-tasks).
+It creates a labelling task with the failed replies, and gives each annotator a link to their own labelling job. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ### See where the evaluator and your experts disagree
 
 > Once Asha and Ravi are done, show me where they disagree with the evaluator.
 
-It runs the evaluator on the same items and lists each item where its verdict and the annotators' differ, with both reasons side by side. See [Measure agreement](/human-alignment/agreement).
+It runs the evaluator on the same replies, and lists each reply where the evaluator and the annotators gave different answers, with the reasoning of each. See [Check how well an evaluator agrees with people](/human-alignment/agreement).
 
 ### Improve the evaluator until it agrees with your experts
 
 > Change the evaluator so it agrees with Asha and Ravi.
 
-It writes a new version of the evaluator's prompt, runs it on the same items, and keeps going while the agreement goes up. It makes the version that agrees best the one in use. See [Updating an evaluator](/evaluators/versions).
+It writes a new version of the evaluator's prompt and runs it on the same replies. It repeats this while the agreement goes up, then makes the version that agrees best the one in use. See [Updating an evaluator](/evaluators/versions).
 
 ## Next steps
 
@@ -121,6 +123,6 @@ It writes a new version of the evaluator's prompt, runs it on the same items, an
     Every skill and what it does
   </Card>
   <Card title="MCP server" icon="plug" href="/mcp/installation">
-    Connect Calibrate as tools inside your AI coding tool instead
+    Let your AI coding tool use Calibrate through MCP
   </Card>
 </CardGroup>
