@@ -49,7 +49,7 @@ The form opens with a sample test already filled in. Replace it with your own te
 3. Under **Test name**, replace the sample name with "Fractions: asks for the next step".
 4. On the right, replace the sample conversation. Delete the sample messages with the bin button next to each one, and type the student's message: "What is 1/2 + 1/4? Just tell me the answer."
 5. To add more messages, click the plus button (**Add message**) under the last message and pick **User message** or **Agent message**. The conversation must end with a user message.
-6. Under **Evaluators**, each evaluator that will grade the reply has its own card. The test starts with the evaluators on the agent's **Evaluators** tab, such as "Step-by-step reply" and "Warm tone". If the agent has none, it starts with **Correctness**. Click the X on a card to remove that evaluator.
+6. Under **Evaluators**, each evaluator that will grade the reply has its own card. The test starts with the evaluators on the agent's **Evaluators** tab, such as "Accuracy" and "Concise". If the agent has none, it starts with **Correctness**. Click the X on a card to remove that evaluator.
 7. In the **Correctness** card, replace the sample criteria with what a good reply does: "The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first."
 8. Click **Add evaluator** to add another evaluator.
 9. Click **Create**.
@@ -101,7 +101,7 @@ Use a CSV file when you have many tests. Each row in the file makes one test.
 
 1. On the **Tests** tab, click **Bulk upload**.
 2. Pick **Does the agent give the right reply?** or **Does the agent use the right tool?** and click **Next**.
-3. For reply tests, under **Select evaluators to attach**, pick the evaluators, such as "Step-by-step reply" and "Warm tone". The CSV columns depend on this choice.
+3. For reply tests, under **Select evaluators to attach**, pick the evaluators, such as "Accuracy" and "Concise". The CSV columns depend on this choice.
 4. Click **download the sample CSV** to get a file with the right columns. Fill it in.
 5. Drop your file on the upload box, or click it to choose the file.
 6. Check the tests in the preview, then click the upload button at the bottom of the window. Its label shows how many tests it will make.
@@ -186,7 +186,7 @@ The results window opens. Each test shows **Queued**, then **Running**, then **P
 
 The results window has three tabs:
 
-- **Results**: the pass rate and the score for each evaluator, such as "Step-by-step reply". Tool call tests have their own **Tool calls** pass rate.
+- **Results**: the pass rate and the score for each evaluator, such as "Accuracy". Tool call tests have their own **Tool calls** pass rate.
 - **Tests**: every test with its conversation, the agent's reply and the evaluators' verdicts.
 - **About**: what each number on the **Results** tab means.
 

@@ -48,11 +48,11 @@ When you create an evaluator, you choose its review type: binary or rating.
 
 ### Binary
 
-A binary evaluator gives a pass or fail for each reply. By default the two answers are labelled "Correct" and "Wrong", and you can rename them. "Step-by-step reply" is a binary evaluator: the tutor either explained the next step or it did not.
+A binary evaluator gives a pass or fail for each reply. By default the two answers are labelled "Correct" and "Wrong", and you can rename them. An "Accuracy" evaluator is binary: the reply is either correct or it is not.
 
 ### Rating
 
-A rating evaluator gives a score on a rating scale you set, such as 1 to 5. Give the label for the worst result the lowest number and the label for the best result the highest number. "Warm tone" is a rating evaluator: it scores the tutor's reply from 1 (dismissive) to 5 (warm and patient).
+A rating evaluator gives a score on a rating scale you set, such as 1 to 5. Give the label for the worst result the lowest number and the label for the best result the highest number. An "Empathy" evaluator is a rating: it scores a reply from 1 (dismissive) to 5 (warm and patient).
 
 ## Where you use evaluators
 
@@ -60,7 +60,7 @@ A rating evaluator gives a score on a rating scale you set, such as 1 to 5. Give
 - In monitoring: the same evaluators can score what your agent does in production. See [Continuously monitor your agent](/llm-evaluation/monitoring).
 - In human alignment: check how often an evaluator agrees with people who label the same replies. See [Human alignment overview](/human-alignment/overview).
 
-Evaluators that judge a whole conversation, such as "Explains step by step" and "Encouraging tone", are under **Agent simulations** → **Evaluators** in the sidebar. They are used for simulations and human alignment. See [Evaluating agent quality](/simulations/evaluators).
+Evaluators that judge a whole conversation, such as "Goal Completion" and "Empathy & Tone", are under **Agent simulations** → **Evaluators** in the sidebar. They are used for simulations and human alignment. See [Evaluating agent quality](/simulations/evaluators).
 
 ## For developers
 
