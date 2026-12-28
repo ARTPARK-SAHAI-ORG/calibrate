@@ -66,7 +66,8 @@
               "simulations/personas",
               "simulations/scenarios",
               "simulations/evaluators",
-              "simulations/run"
+              "simulations/run-text",
+              "simulations/run-voice"
             ]
           },
           {
@@ -585,7 +586,11 @@
     },
     {
       "source": "/quickstart/simulations",
-      "destination": "/simulations/run"
+      "destination": "/simulations/run-text"
+    },
+    {
+      "source": "/simulations/run",
+      "destination": "/simulations/run-text"
     },
     {
       "source": "/quickstart/speech-to-text",
