@@ -22,3 +22,55 @@ client.annotation_tasks.add_items(
 ## API endpoint
 
 See **POST /annotation-tasks/\{task_uuid}/items** in the [API reference](/api-reference/introduction) tab.
+
+## Add an image, video or voice note to a message
+
+`item_file` reads a file from your computer and puts it in a message:
+
+```python
+from calibrate import Calibrate
+from calibrate.item_files import item_file
+
+client = Calibrate(
+    api_key="your_api_key",
+)
+
+client.annotation_tasks.add_items(
+    task_uuid="f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    items=[
+        {
+            "payload": {
+                "name": "rash-1",
+                "transcript": [
+                    {
+                        "role": "user",
+                        "content": "She has had this since yesterday",
+                        "file": item_file("rash.jpg"),
+                    },
+                    {"role": "assistant", "content": "Please take her to a doctor today."},
+                ],
+            }
+        }
+    ],
+)
+```
+
+This is the message `add_items` sends:
+
+```json
+{
+  "role": "user",
+  "content": "She has had this since yesterday",
+  "file": { "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..." }
+}
+```
+
+| File        | What `content` holds                                   |
+| ----------- | ------------------------------------------------------ |
+| Image       | Its caption, or `""` for an image on its own           |
+| Video       | Its caption, or `""` for a video on its own            |
+| Voice note  | Its transcript, or `""` when there is none             |
+
+- A file goes on a `user` or `assistant` message in `chat_history` or `transcript`, or on `input`, `output` or `agent_response` written as `{"content": "...", "file": item_file("rash.jpg")}`.
+- `item_file` takes JPG, PNG, WebP, GIF, MP4, WebM, MOV, MP3, M4A, AAC, WAV, OGG and OPUS files of at most 25 MB.
+- Evaluators read text only. They do not run on an item with an image, a video, or a voice note whose `content` is `""`.

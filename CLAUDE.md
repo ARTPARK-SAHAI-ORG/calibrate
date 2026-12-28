@@ -141,6 +141,12 @@ Some pages are **generated** from templates in `docs/templates/` by
 output, then re-run the script. Currently templated: `api-reference/introduction.mdx`,
 `reference/api-keys.mdx`, `reference/github-actions.mdx`.
 
+A Python SDK method page can carry hand-written text too: `generate_sdk_docs.py`
+adds `docs/templates/sdk/<group>/<method>.mdx` to the end of the generated
+`docs/sdk/<group>/<method>.mdx` on every run (today: `annotation-tasks/add_items`
+and `update_items`, which show `item_file` from the SDK's hand-written
+`calibrate.item_files`).
+
 The **cloud `calibrate` CLI** pages under `docs/cli/calibrate/**` are also
 generated — from the Cobra markdown that the separate `dalmia/calibrate-cli`
 repo ships in its `docs/` folder. `scripts/generate_cli_docs.py` (parser in
