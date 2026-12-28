@@ -13,16 +13,19 @@ Evaluation runs are billed to your own provider accounts.
 
 ### No limits on evaluation runs
 
-On Calibrate's default keys, your workspace has two [rate limits](/reference/rate-limits):
+With your own keys, these [rate limits](/reference/rate-limits) are removed:
 
 - The number of rows a single evaluation run can process.
 - The number of [production traces](/app/agents/monitoring) Calibrate scores automatically.
+- The number of personas and scenarios in one simulation.
+- The length of each line of text in a text-to-speech evaluation.
+- The highest number of messages an agent can answer in a day when people talk to it on Calibrate.
 
-With your own keys, both limits are removed. The limit on how many production traces your workspace can store stays the same.
+The limits on how many production traces your workspace can store and how long an agent's knowledge base can be stay the same. [Rate limits](/reference/rate-limits) lists every limit and its number.
 
 ## Add a key
 
-1. [Open settings](/app/workspace-settings/settings#open-settings).
+1. [Open workspace settings](/app/workspace-settings/settings#open-workspace-settings).
 2. Click the **Bring your own keys (BYOK)** tab.
 3. Paste a provider's API key into its field. See [Setup](/integrations/setup) for how to get a key from each provider.
 4. Click **Save** next to the field. For your first key, click **Save the key** to confirm. Calibrate checks the key with the provider before saving it.

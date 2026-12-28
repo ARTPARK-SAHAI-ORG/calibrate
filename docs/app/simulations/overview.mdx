@@ -20,6 +20,8 @@ You set up three things before you run a simulation. Each one has its own page i
 
 When you run a simulation, Calibrate has one conversation for every persona and scenario pair. Two personas and two scenarios give four conversations.
 
+One simulation has a limit on how many personas and scenarios it can have, shown on [Rate limits](/reference/rate-limits). A workspace that uses its own provider keys has no such limit.
+
 ## Text or voice
 
 You choose the kind of run each time you click **Launch**:
@@ -32,6 +34,15 @@ You choose the kind of run each time you click **Launch**:
   [connect from your own server](/core-concepts/agent-connections) can run text
   simulations.
 </Note>
+
+## Runs
+
+Every run you launch is listed on the simulation's **Runs** tab. On that tab you can:
+
+- Filter the runs by status: **Done**, **Failed**, **Running** or **Queued**. See [Find past runs](/quickstart/simulations#find-past-runs).
+- Delete one run, or tick several and click **Delete selected**. See [Delete runs](/quickstart/simulations#delete-runs).
+
+On a run page you can click **Stop** while the run is queued or running. A failed run says so in a red box at the top of the page. See [When a run fails](/quickstart/simulations#when-a-run-fails).
 
 ## Next steps
 
