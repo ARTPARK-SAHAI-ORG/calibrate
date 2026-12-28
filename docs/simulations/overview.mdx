@@ -18,7 +18,7 @@ A simulation is made of three parts:
 | --- | --- | --- |
 | [Persona](/simulations/personas) | Who the simulated user is and how they talk | "A class 6 student who is stuck on fractions homework. Gets frustrated quickly and gives short answers" |
 | [Scenario](/simulations/scenarios) | What the simulated user wants from the conversation | "The student needs help adding 1/2 and 1/4 for homework" |
-| [Evaluators](/simulations/evaluators) | One or more LLM judges. Each one reads the whole conversation and gives it a score, such as pass or fail, or a rating from 1 to 5 | "Does the tutor explain the next step instead of giving the final answer?" |
+| [Evaluators](/simulations/evaluators) | One or more LLM judges. Each judge evaluates the agent's performance based on the conversation transcript | "Does the tutor explain the next step instead of giving the final answer?" |
 
 When you run a simulation, Calibrate has one conversation for every persona and scenario pair. Two personas and two scenarios give four conversations.
 
