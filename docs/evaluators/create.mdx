@@ -58,8 +58,8 @@ Pick the LLM judge.
 | --- | --- | --- |
 | Your agent | `openai/gpt-5.4-mini` | LLMs that read text |
 | Simulations | `openai/gpt-5.4-mini` | LLMs that read text |
-| Speech-to-text | `openai/gpt-5.4-mini` | LLMs that read text |
-| Text-to-speech | `openai/gpt-audio` | Only LLMs that can listen to audio |
+| Speech-to-text | `openai/gpt-5.4-mini` | LLMs that read text, since the LLM judge reads the transcript and the reference transcript |
+| Text-to-speech | `openai/gpt-audio` | Only LLMs that can listen to audio, since the LLM judge listens to the audio the model generates. Calibrate lists no other LLMs |
 
 Write the criteria as one clear question for the LLM judge.
 
