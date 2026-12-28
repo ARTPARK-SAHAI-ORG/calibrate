@@ -20,13 +20,15 @@ When you add an agent, you also say what it does:
 | **Conversation** | Has a conversation with a user, over many turns |
 | **Basic** | Takes one input and gives one output |
 
+You cannot change this later. To switch, copy the agent as the other kind.
+
 ## For developers
 
 You can also manage agents using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one.
 
 ### API
 
-Create a built agent:
+Create an agent built in Calibrate:
 
 ```bash
 curl -X POST https://api.calibrate.artpark.ai/agents \
@@ -113,6 +115,12 @@ See [Agents](/cli/calibrate/agents) in the CLI reference.
     Write the prompt and pick the models
   </Card>
   <Card title="Connect your own agent" icon="link" href="/add-agent/connect">
-    Point Calibrate at your agent's URL
+    Connect the agent you already run so Calibrate can evaluate it
+  </Card>
+  <Card title="Add tools to an agent" icon="wrench" href="/add-agent/tools">
+    Let your agent save details from the conversation or call an outside service
+  </Card>
+  <Card title="Chat with your agent" icon="comments" href="/add-agent/chat-link">
+    Share a link anyone can use to chat with your agent and say which replies were good
   </Card>
 </CardGroup>
