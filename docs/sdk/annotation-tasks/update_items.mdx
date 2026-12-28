@@ -33,7 +33,7 @@ See **PUT /annotation-tasks/\{task_uuid}/items** in the [API reference](/api-ref
 
 ## Change the image, video or voice note in a message
 
-`update_items` replaces the whole payload of an item. Put a new file in a message with `item_file`, which reads it from your computer:
+`update_items` replaces the whole payload of an item. Put a new file in a message with `item_file`. It reads the file from your computer:
 
 ```python
 from calibrate import Calibrate
