@@ -20,7 +20,7 @@ export const Answers = ({ name, answers }) => (
   </div>
 );
 
-This page shows how four numbers are computed, and the kappa for each agreement:
+This page shows how four numbers are worked out, and how much of each agreement is more than chance (its kappa):
 
 - [Human score](#how-is-the-human-score-worked-out)
 - [Evaluator score](#how-is-the-evaluator-score-worked-out)
@@ -29,7 +29,7 @@ This page shows how four numbers are computed, and the kappa for each agreement:
 
 ## Setup
 
-Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tutor agent for class 6 students against two evaluators. Each 🤖 evaluator also evaluated the same four replies.
+Two annotators, 👩 Meena and 👨 Kabir, labelled four replies from a math tutor agent for class 6 students against two evaluators. An annotator is a person who labels items by hand. Each reply here is one item. An evaluator is an LLM judge. Each 🤖 evaluator also evaluated the same four replies.
 
 - `No Answer Leak (binary)` checks whether the tutor's reply avoids telling the student the final answer. Each answer is `Correct` or `Wrong`.
 - `Encouraging (rating)` rates how encouraging the tutor sounds. Each answer is a rating from 1 to 5.
@@ -189,7 +189,7 @@ Suppose 👩 Meena and 👨 Kabir label 10 other replies on `No Answer Leak (bin
 
 They agree on 8 of 10 replies, 80%. By chance alone they would agree (0.9 x 0.9) + (0.1 x 0.1) = 82% of the time. So 80% sounds good, but it is slightly worse than chance.
 
-## How much of the agreement is more than luck?
+## How much of the agreement is more than chance?
 
 Kappa is agreement after removing what chance alone would produce.
 
@@ -215,9 +215,9 @@ How each chance agreement is worked out:
 
 | Case | Why | What to do |
 | --- | --- | --- |
-| Every pair comes from one item | One item cannot show what chance alone would produce. | Label more items for this evaluator. |
-| Everyone gave the same answer | Chance agreement is 100%, so the formula divides by 0. | Nothing is wrong. Kappa can be worked out once someone gives a different answer. |
-| Nothing to compare | For example, only one annotator labelled the items. | Have a second annotator label the same items, or run the evaluator. |
+| Every pair comes from one item | One item cannot show what chance alone would produce | Label more items for this evaluator |
+| Everyone gave the same answer | Chance agreement is 100%, so the formula divides by 0 | Kappa can be worked out once someone gives a different answer |
+| Nothing to compare | For example, only one annotator labelled the items | Have a second annotator label the same items, or run the evaluator |
 
 ## Which kappa is used?
 
