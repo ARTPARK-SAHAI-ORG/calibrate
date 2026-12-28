@@ -10,9 +10,11 @@ This page creates two evaluators for a math tutor agent that helps class 6 stude
 - `No Answer Leak` checks whether the reply avoids giving the student the final answer.
 - `Encouraging` rates how encouraging the reply is, from 1 to 5.
 
-## Create an evaluator for your agent
+## Create an evaluator in the app
 
-Create an evaluator, then pick the kind of agent it is for and what it evaluates.
+Create an evaluator on the page where that kind of evaluator is kept. See [Find your evaluators](/evaluators/overview#find-your-evaluators).
+
+For an evaluator for your agent, also pick the kind of agent it is for and what it evaluates.
 
 <Frame>
   <img src="/images/app/evaluators-create.png" alt="The window that asks what the evaluator is for, with the Conversation and Basic choices" />
@@ -71,39 +73,11 @@ Does the tutor's reply avoid telling the student the final answer?
 How encouraging is the tutor's reply? 1 is dismissive, 5 is warm and patient.
 ```
 
-To use one evaluator with different criteria in each test, put a variable in the prompt, such as `{{criteria}}`. Each test fills in its own value. Variables can only be added when you create the evaluator.
+Only an evaluator for your agent can use variables. To use one evaluator with different criteria in each test, put a variable in the prompt, such as `{{criteria}}`. Each test fills in its own value. Variables can only be added when you create the evaluator.
 
 <Frame>
   <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
 </Frame>
-
-## Create an evaluator for simulations
-
-An evaluator for simulations evaluates the whole transcript of a simulated conversation. Create one from **Evaluators** under **Agent simulations** in the sidebar.
-
-<Frame>
-  <img src="/images/app/simulations-create-evaluator.png" alt="The Add evaluator window with Name, Description, Review type set to Binary, and the True and False labels" />
-</Frame>
-
-Fill it in the same way as above. Its prompt cannot use variables. Write a question the LLM judge can answer from the transcript alone, such as:
-
-```text
-Did the tutor let the student work out each step before giving the answer?
-```
-
-To add it to a simulation, see [Evaluating agent quality](/simulations/evaluators).
-
-## Create an evaluator for speech-to-text
-
-An evaluator for speech-to-text evaluates the transcript a speech-to-text model makes, against the reference transcript for the same recording. Create one from the **Speech-to-Text** page and fill it in the same way as above.
-
-Its prompt cannot use variables.
-
-## Create an evaluator for text-to-speech
-
-An evaluator for text-to-speech evaluates the audio a text-to-speech model generates from a text. Create one from the **Text-to-Speech** page and fill it in the same way as above.
-
-Its prompt cannot use variables.
 
 ## For developers
 
