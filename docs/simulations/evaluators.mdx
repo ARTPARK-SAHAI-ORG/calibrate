@@ -7,19 +7,19 @@ description: "Choose how each simulated conversation is scored"
 
 A simulation [evaluator](/evaluators/overview) is an LLM judge that scores a whole conversation in a simulation. It reads the complete transcript for each simulated conversation once it ends.
 
-To write your own, see [Create an evaluator for simulations](/evaluators/create#create-an-evaluator-for-simulations).
-
-## In-built evaluators in Calibrate
-
-<Frame>
-  <img src="/images/app/simulations-evaluators.png" alt="The simulation Evaluators page listing Encouraging tone, Explains step by step and three pre-built evaluators" />
-</Frame>
+You can start with the evaluators that come in-built in Calibrate:
 
 | Evaluator | What it judges |
 | --- | --- |
 | Empathy & Tone | How empathetic and fitting the agent's tone was throughout the conversation |
 | Goal Completion | Whether the agent helped the user reach their goal |
 | Persona Adherence | Whether the agent stayed in its assigned role throughout the conversation |
+
+Or you can create your own custom evaluators. See [Create an evaluator for simulations](/evaluators/create#create-an-evaluator-for-simulations).
+
+<Frame>
+  <img src="/images/app/simulations-evaluators.png" alt="The simulation Evaluators page listing two custom evaluators, Encouraging tone and Explains step by step, then the three in-built ones" />
+</Frame>
 
 ## Add evaluators to a simulation
 
