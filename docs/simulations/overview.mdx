@@ -16,9 +16,9 @@ A simulation is made of three parts:
 
 | Part | What it says | Example |
 | --- | --- | --- |
-| [Persona](/simulations/personas) | Who the simulated user is and how they talk | "Riya, stuck on fractions" |
+| [Persona](/simulations/personas) | Who the simulated user is and how they talk | "A class 6 student who is stuck on fractions homework. Gets frustrated quickly and gives short answers" |
 | [Scenario](/simulations/scenarios) | What the simulated user wants from the conversation | "The student needs help adding 1/2 and 1/4 for homework" |
-| [Simulation evaluator](/simulations/evaluators) | How each conversation is scored | "Explains step by step" |
+| [Evaluators](/simulations/evaluators) | One or more LLM judges. Each one reads every conversation and scores it on one thing | "Does the tutor explain the next step instead of giving the final answer?" |
 
 When you run a simulation, Calibrate has one conversation for every persona and scenario pair. Two personas and two scenarios give four conversations.
 
@@ -39,7 +39,7 @@ The simulated user and your agent speak to each other. See [Run a voice simulati
   <Card title="Scenarios" icon="file-lines" href="/simulations/scenarios">
     Describe what the simulated user wants
   </Card>
-  <Card title="Simulation evaluators" icon="check" href="/simulations/evaluators">
+  <Card title="Evaluators" icon="check" href="/simulations/evaluators">
     Choose how each conversation is scored
   </Card>
   <Card title="Run a text simulation" icon="comments" href="/simulations/run-text">
