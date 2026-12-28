@@ -54,6 +54,13 @@ Pick the LLM judge.
   <img src="/images/app/evaluators-judge-model.png" alt="The Select LLM window with a search box and models grouped by provider" />
 </Frame>
 
+| Evaluator for | LLM judge you start with | LLMs you can pick |
+| --- | --- | --- |
+| Your agent | `openai/gpt-5.4-mini` | LLMs that read text |
+| Simulations | `openai/gpt-5.4-mini` | LLMs that read text |
+| Speech-to-text | `openai/gpt-5.4-mini` | LLMs that read text |
+| Text-to-speech | `openai/gpt-audio` | Only LLMs that can listen to audio |
+
 Write the criteria as one clear question for the LLM judge.
 
 ```text No Answer Leak
@@ -86,9 +93,17 @@ Did the tutor let the student work out each step before giving the answer?
 
 To add it to a simulation, see [Evaluating agent quality](/simulations/evaluators).
 
-## Create an evaluator for speech
+## Create an evaluator for speech-to-text
 
-An evaluator for speech evaluates the transcript a speech-to-text model makes, or the audio a text-to-speech model generates. Create one from the **Speech-to-Text** or **Text-to-Speech** page and fill it in the same way as above. Its prompt cannot use variables.
+An evaluator for speech-to-text evaluates the transcript a speech-to-text model makes, against the reference transcript for the same recording. Create one from the **Speech-to-Text** page and fill it in the same way as above.
+
+Its LLM judge reads the two transcripts as text, so it starts with `openai/gpt-5.4-mini`. Its prompt cannot use variables.
+
+## Create an evaluator for text-to-speech
+
+An evaluator for text-to-speech evaluates the audio a text-to-speech model generates from a text. Create one from the **Text-to-Speech** page and fill it in the same way as above.
+
+Its LLM judge has to listen to the audio, so Calibrate lists only LLMs that can take audio, and it starts with `openai/gpt-audio`. Its prompt cannot use variables.
 
 ## For developers
 
