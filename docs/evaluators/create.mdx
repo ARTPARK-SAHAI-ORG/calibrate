@@ -97,13 +97,13 @@ To add it to a simulation, see [Evaluating agent quality](/simulations/evaluator
 
 An evaluator for speech-to-text evaluates the transcript a speech-to-text model makes, against the reference transcript for the same recording. Create one from the **Speech-to-Text** page and fill it in the same way as above.
 
-Its LLM judge reads the two transcripts as text, so it starts with `openai/gpt-5.4-mini`. Its prompt cannot use variables.
+Its prompt cannot use variables.
 
 ## Create an evaluator for text-to-speech
 
 An evaluator for text-to-speech evaluates the audio a text-to-speech model generates from a text. Create one from the **Text-to-Speech** page and fill it in the same way as above.
 
-Its LLM judge has to listen to the audio, so Calibrate lists only LLMs that can take audio, and it starts with `openai/gpt-audio`. Its prompt cannot use variables.
+Its prompt cannot use variables.
 
 ## For developers
 
