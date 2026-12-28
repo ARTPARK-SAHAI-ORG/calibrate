@@ -7,15 +7,6 @@ description: "Run simulated end-to-end text conversations with your agent"
 
 In a text simulation, an LLM acts as a user and chats with your agent over text. Every simulated conversation is evaluated using LLM judges reviewing the conversation transcript. This page runs one simulation for the Math homework tutor, with two personas and two scenarios.
 
-## Before you start
-
-You need these four things. Each link shows how to make them.
-
-- An agent: the [Math homework tutor](/add-agent/build), or [your own agent connected to Calibrate](/add-agent/connect).
-- At least one [persona](/simulations/personas): "Riya, stuck on fractions" and "Arjun, wants the answer fast".
-- At least one [scenario](/simulations/scenarios): "Fractions homework" and "Asks for the answer only".
-- Any [simulation evaluators](/simulations/evaluators) you want. This page uses "Explains step by step", which checks whether the tutor explained the next step instead of giving the answer, and "Encouraging tone", which rates the tutor's tone from 1 to 5.
-
 ## Set up the simulation
 
 <Frame>
@@ -51,7 +42,7 @@ Start a text run of the simulation. A run can be stopped while it is queued or r
 
 The cards show each evaluator's score for the whole run. The table shows each conversation's own result, with the judge's reasoning.
 
-In this run, Arjun asked for the answer only, and the tutor gave it straight away. That conversation failed "Explains step by step" and scored 2/5 for "Encouraging tone".
+In this run, Arjun asked for the answer only, and the tutor gave it straight away. That conversation failed the evaluator that checks the tutor explains the next step, and scored 2/5 for tone.
 
 ## Review conversations
 
