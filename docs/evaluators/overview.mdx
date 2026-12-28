@@ -76,22 +76,24 @@ A rating evaluator scores how well the output meets the specified criteria, on a
 ## Where you use evaluators
 
 - [**LLM evaluation**](/llm-evaluation/overview): score your agent's replies in its tests and in production.
-- [**Simulate conversations with your agent**](/simulations/overview): score each simulated conversation.
-- **Voice evaluations**: score each transcript on [Speech-to-Text](/voice-evaluation/speech-to-text), or each audio clip on [Text-to-Speech](/voice-evaluation/text-to-speech).
-- [**Align LLM judges with humans**](/human-alignment/overview): check how often an evaluator agrees with people who label the same items.
+- [**Simulate conversations with your agent**](/simulations/overview): evaluate the agent's performance in each simulated conversation.
+- [**Speech-to-Text**](/voice-evaluation/speech-to-text): score each transcript a speech-to-text model makes.
+- [**Text-to-Speech**](/voice-evaluation/text-to-speech): score each audio clip a text-to-speech model makes.
 
 ## For developers
 
-You can list evaluators from your own code. You need an API key: see [API keys](/workspaces/api-keys) to create one.
+You can create evaluators, add new versions, and list or get them from your own code. You need an API key: see [API keys](/workspaces/api-keys) to create one.
 
-`evaluator_type` picks one kind. Leave it out to list every kind.
+`evaluator_type` picks one type of evaluator. Leave it out to list every type.
 
-| `evaluator_type` | Kind in the app          |
-| ---------------- | ------------------------ |
-| `llm`            | **Conversation reply**   |
-| `llm-general`    | **Agent Response**       |
-| `tool-call`      | **Tool call**            |
-| `conversation`   | **Full conversation**    |
+| `evaluator_type` | Type of evaluator |
+| --- | --- |
+| `llm` | **Conversation reply** |
+| `llm-general` | **Agent Response** |
+| `tool-call` | **Tool call** |
+| `conversation` | **Full conversation** |
+| `stt` | **Speech to Text** |
+| `tts` | **Text to Speech** |
 
 ### API
 
