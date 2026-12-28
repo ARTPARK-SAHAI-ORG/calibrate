@@ -16,8 +16,8 @@ There are six types of evaluator, one for each kind of output an LLM judge can s
 
 | Type | What the LLM judge reads | Where it is used |
 | --- | --- | --- |
-| **Conversation reply** | The conversation so far and the agent's next reply | Tests and monitoring of a Conversation agent |
-| **Agent Response** | The input and the agent's output | Tests and monitoring of a Basic agent |
+| **Conversation reply** | The conversation so far and the agent's next reply | Tests and monitoring of a [Conversation agent](/add-agent/overview#conversation-or-basic) |
+| **Agent Response** | The input and the agent's output | Tests and monitoring of a [Basic agent](/add-agent/overview#conversation-or-basic) |
 | **Tool call** | The conversation so far or the input, the agent's reply if it gave one, the tool calls it made, and the tool calls expected, if any | Tests and monitoring of both kinds of agent |
 | **Full conversation** | The whole transcript of a simulated conversation | Simulations |
 | **Speech to Text** | The reference transcript and the transcript a speech-to-text model made | Speech-to-Text evaluations |
