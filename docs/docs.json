@@ -27,8 +27,7 @@
               "app/agents/overview",
               "core-concepts/agents",
               "core-concepts/agent-connections",
-              "core-concepts/tools",
-              "app/agents/chat-link"
+              "core-concepts/tools"
             ]
           },
           {
@@ -45,7 +44,8 @@
               "app/agents/evaluators",
               "app/agents/tests",
               "app/agents/compare-models",
-              "app/agents/monitoring"
+              "app/agents/monitoring",
+              "app/agents/chat-link"
             ]
           },
           {
