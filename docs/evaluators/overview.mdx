@@ -65,17 +65,16 @@ A binary evaluator says whether the output passed or failed the specified criter
 
 ### Rating
 
-A rating evaluator scores how well the output meets the specified criteria, on a scale you set, such as 1 to 5.
+A rating evaluator scores how well the output meets the specified criteria, on a scale you set, such as 1 to 3, 1 to 5 or 1 to 10.
 
 | Example criteria | Scale |
 | --- | --- |
-| How empathetic is the reply? | 1 is dismissive, 5 is warm and patient |
-| How easy is the reply to follow for someone new to the topic? | 1 is confusing, 5 is very clear |
-| How natural does the generated speech sound? | 1 is robotic, 5 sounds like a person |
+| How empathetic is the reply? | 1 is dismissive, 2 is polite, 3 is warm and patient |
+| How easy is the reply to follow for someone new to the topic? | 1 is confusing to 5 is very clear |
+| How natural does the generated speech sound? | 1 is robotic to 10 sounds like a person |
 
 ## Where you use evaluators
 
-- [**Choose evaluators**](/llm-evaluation/evaluators): pick the evaluators that score one agent.
 - [**Evaluate your agent with unit tests**](/llm-evaluation/tests): score each reply when the agent's tests run.
 - [**Continuously monitor your agent**](/llm-evaluation/monitoring): score what the agent does in production.
 - [**Evaluating agent quality**](/simulations/evaluators): score each simulated conversation.
