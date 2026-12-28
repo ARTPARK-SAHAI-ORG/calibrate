@@ -21,7 +21,7 @@ Set up the simulation the same way as [a text simulation](/simulations/run-text#
   <img src="/images/app/simulations-voice-run.png" alt="A finished voice run of Tutor practice sessions with Performance and Latency tabs" />
 </Frame>
 
-The **Performance** tab shows the evaluators' scores. The **Latency** tab shows how long each part of your agent took, averaged across the conversations:
+A voice run shows the evaluators' scores, and how long each part of your agent took, averaged across the conversations:
 
 <Frame>
   <img src="/images/app/simulations-voice-latency.png" alt="The Latency tab of a voice run with six cards, such as stt/ttft at 310ms and llm/ttft at 580ms" />
@@ -29,18 +29,20 @@ The **Performance** tab shows the evaluators' scores. The **Latency** tab shows 
 
 | Card | What it shows |
 | --- | --- |
-| `stt/ttft` | Speech-to-text: time to first output |
-| `stt/processing_time` | Speech-to-text: total time |
-| `llm/ttft` | LLM: time to first output |
-| `llm/processing_time` | LLM: total time |
-| `tts/ttft` | Text-to-speech: time to first output |
-| `tts/processing_time` | Text-to-speech: total time |
+| `stt/ttft` | Speech-to-text: time until the first transcribed word |
+| `stt/processing_time` | Speech-to-text: time to transcribe the whole turn |
+| `llm/ttft` | LLM: time until the first word of the reply |
+| `llm/processing_time` | LLM: time to write the whole reply |
+| `tts/ttft` | Text-to-speech: time until the first audio |
+| `tts/processing_time` | Text-to-speech: time to turn the whole reply into audio |
 
 ## Review conversations
 
-The play button at the start of a row opens its transcript. Each turn can be played, or the whole call with **Hear the full conversation**.
+<Frame>
+  <img src="/images/app/simulations-voice-transcript.png" alt="The transcript of a voice conversation, with audio for the whole call and for each turn of the agent and the simulated user" />
+</Frame>
 
-Failed runs, past runs, sharing and labelling work the same as for [text simulations](/simulations/run-text#after-a-run).
+Each conversation's transcript comes with its audio, so you can listen to any turn or to the whole call.
 
 ## Next steps
 
