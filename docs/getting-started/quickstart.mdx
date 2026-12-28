@@ -9,7 +9,7 @@ This page builds a math homework tutor for class 6 students in [Calibrate](https
 
 ## Create the agent
 
-Create an agent named `Math homework tutor`, built in Calibrate, for a conversation. Give it this system prompt and save it:
+Create an agent named `Math homework tutor`, built in Calibrate, that has a conversation with a user. Give it this system prompt and save it:
 
 ```text
 You are a friendly math tutor for class 6 students. Explain one step at a time in simple words.
@@ -33,7 +33,7 @@ The tutor replies "Great question! 1/2 + 1/4 = 3/4." It gave the answer away. A 
 
 An evaluator is an LLM judge. It evaluates each reply against criteria specified by you.
 
-Create three binary evaluators for the agent, each one for a single reply:
+Create three binary evaluators for the agent. Each one evaluates a single reply and says whether it passed or failed:
 
 | Name | Judge prompt |
 | --- | --- |
@@ -44,14 +44,14 @@ Create three binary evaluators for the agent, each one for a single reply:
 The agent now has four evaluators: these three, and one every new agent starts with, which checks whether a reply is correct.
 
 <Frame>
-  <img src="/images/quickstart/quickstart-evaluators.png" alt="The Evaluators tab of the Math homework tutor listing Correctness, Encouraging, Concise and No Answer Leak" />
+  <img src="/images/quickstart/quickstart-evaluators.png" alt="The Evaluators tab of the Math homework tutor listing No Answer Leak, Concise, Encouraging and the evaluator that checks whether a reply is correct" />
 </Frame>
 
 ## Chat more and see how each reply is evaluated
 
 On the chat page, ask `What is 1/2 + 1/4?` again, then `What is 2/3 of 9?`, then `Can you help me with fractions?`.
 
-Each reply is saved as a trace, and the three evaluators evaluate every trace that arrives after they were added. `No Answer Leak` fails the two replies that gave the answer. The first reply arrived before the evaluators, so it was not evaluated.
+Each reply is saved as a trace, and the three evaluators evaluate every trace that arrives after they were added. The fourth, which checks whether a reply is correct, needs criteria for each reply, so it does not evaluate traces. `No Answer Leak` fails the two replies that gave the answer. The first reply arrived before the evaluators, so it was not evaluated.
 
 <Frame>
   <img src="/images/quickstart/quickstart-traces.png" alt="The Monitoring tab with the tutor's replies and a verdict from each of the three evaluators, two of them failed by No Answer Leak" />
