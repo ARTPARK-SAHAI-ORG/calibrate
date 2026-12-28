@@ -15,21 +15,10 @@ Open an evaluator to see its versions, and each version's judge model, prompt an
   <img src="/images/app/evaluators-detail-versions.png" alt="An evaluator page with versions v2 and v1, showing the judge model, prompt and labels of v2" />
 </Frame>
 
-To see how often it agrees with annotators, see [Check how well an evaluator agrees with people](/human-alignment/agreement).
 
-## What makes a new version
+## Update the judge prompt
 
-| Change | New version? |
-| --- | --- |
-| The judge prompt | Yes |
-| The judge model | Yes |
-| The labels or the rating scale | Yes |
-| The variables' descriptions | Yes |
-| The order or colours of the labels or scores | No: it saves to the current version |
-
-## Update the prompt, model or labels
-
-Edit the evaluator to update its judge prompt, judge model, or labels and rating scale. This creates a new version. It starts from the current version, or from any older version you pick.
+Edit the judge prompt to create a new version. It starts from the current version, or from any older version you pick.
 
 <Frame>
   <img src="/images/app/evaluators-new-version.png" alt="The Edit evaluator window with the judge prompt, labels, summary of change, live version tick box and judge model" />
@@ -40,7 +29,13 @@ Edit the evaluator to update its judge prompt, judge model, or labels and rating
 | **Summary of change** | A note on what changed in this version | Empty |
 | **Mark the new version as the live version** | New tests use this version from the moment it is created | On |
 
-Variable names stay as they were when the evaluator was created.
+## Update the judge model
+
+Changing the LLM judge creates a new version.
+
+## Update the labels or rating scale
+
+Changing the labels of a binary evaluator, or the scores and labels of a rating evaluator, creates a new version.
 
 ## Reorder or recolour the options
 
