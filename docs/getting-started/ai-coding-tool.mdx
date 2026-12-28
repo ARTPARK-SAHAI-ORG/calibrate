@@ -72,7 +72,7 @@ npx skills add dalmia/calibrate-skills --agent antigravity -g
 
 `-g` installs the skills for every project on your computer. Close your AI coding tool and open it again so it finds them.
 
-To have it walk you through your first evaluation, from connecting your agent to running its tests, type `/onboard` in your AI coding tool. See [Guided onboarding](/agents/onboarding).
+To have it walk you through your first evaluation, from connecting your agent to running its tests, type `/onboard` in your AI coding tool. In Codex, type `$onboard`. See [Guided onboarding](/agents/onboarding).
 
 ## What to ask it
 
@@ -88,21 +88,21 @@ It adds the agent to your workspace and checks that Calibrate can reach it. If y
 
 > Write 20 tests for my agent from these real conversations, and an evaluator that checks the reply does not give away the final answer.
 
-It writes each test, creates the evaluators that judge the replies, and adds both to the agent. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Create an evaluator](/evaluators/create).
+It creates the evaluator, writes each test with the evaluator on it, and adds the tests to the agent. A test is one short conversation and a check on what your agent does next. An evaluator is an LLM judge. It evaluates each reply against criteria you set. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Create an evaluator](/evaluators/create).
 
 ### Run the tests and find what went wrong
 
 > Run my agent's tests and tell me what to fix.
 
-It runs every test and reads the LLM judge's reasoning for each failed test. It tells you what the failures have in common and what to change in the prompt. Ask it to make the change and run the tests again.
+It runs every test and reads the LLM judge's reasoning for each failed test. It tells you what the failures have in common and what to change in your agent's prompt. Ask it to make the change and run the tests again.
 
 ### Send the failed replies to your experts to label
 
-Your experts are the people who know the subject, such as Asha and Ravi, two class 6 math teachers.
+Your experts are the people who know the subject, such as Asha and Ravi, two class 6 math teachers. In Calibrate, each expert is an annotator: a person who labels replies by hand.
 
-> Make a labelling task from the failed replies, and send it to Asha and Ravi.
+> Make a labelling task from the failed replies for Asha and Ravi to label.
 
-It creates a labelling task with the failed replies, and gives each annotator a link to their own labelling job. See [Create a labelling task](/human-alignment/labelling-tasks).
+It creates a labelling task with the failed replies. A labelling task holds the replies annotators label, and the evaluator they label them against. Your AI coding tool then gives you a link for each annotator. The link opens their labelling job: their own set of replies to label. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ### See where the evaluator and your experts disagree
 
@@ -114,7 +114,7 @@ It runs the evaluator on the same replies, and lists each reply where the evalua
 
 > Change the evaluator so it agrees with Asha and Ravi.
 
-It writes a new version of the evaluator's prompt and runs it on the same replies. It repeats this while the agreement goes up, then makes the version that agrees best the one in use. See [Updating an evaluator](/evaluators/versions).
+Calibrate keeps track of the changes to an evaluator as versions. Your AI coding tool writes a new version with a changed prompt, makes it the one in use, and runs it on the same replies. It repeats this until the evaluator agrees with Asha and Ravi about as often as they agree with each other. See [Updating an evaluator](/evaluators/versions).
 
 ## Next steps
 
