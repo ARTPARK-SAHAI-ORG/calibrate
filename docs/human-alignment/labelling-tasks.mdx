@@ -5,7 +5,7 @@ description: "Create a labelling task, add the items to label, and send them to 
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-labelling-tasks.mp4"></video>
 
-A labelling task holds the items annotators label, and the evaluators they label them against. An item is one conversation, reply or audio clip. An annotator is a person who labels items by hand. This page creates a task for a math tutor agent that helps class 6 students with their homework.
+A labelling task holds the items annotators label, and the evaluators they label them against. An item is one thing to label, such as a conversation, a reply or an audio clip. An annotator is a person who labels items by hand. An evaluator is an LLM judge. This page creates a task for a math tutor agent that helps class 6 students with their homework.
 
 ## Create the task
 
@@ -15,27 +15,29 @@ Create a labelling task named `Check tutor replies`.
   <img src="/images/app/human-alignment-create-task.png" alt="The Create labelling task window on the Details step, with the name Check tutor replies filled in" />
 </Frame>
 
-Choose what the annotators label. For the tutor, that is the whole conversation.
+Choose what the annotators label. For the tutor, that is a single reply.
 
 Choose the evaluators the annotators answer, such as `No Answer Leak`, which checks whether the tutor's reply avoids telling the student the final answer. Only evaluators that judge what you chose are offered.
 
 ## Add items
 
-Each item is one conversation for the annotators to label. You can add items in three ways.
+For the tutor, each item is one reply and the conversation that led to it. You can add items in three ways.
 
 <AccordionGroup>
   <Accordion title="Add one item by hand" icon="plus" defaultOpen>
-    Give the item a name, such as `Hindi: replies in Hindi`, and type the conversation.
+    Give the item a name, such as `Hindi: replies in Hindi`, and type the conversation, ending with the reply to label.
 
     <Frame>
-      <img src="/images/app/human-alignment-add-item.png" alt="The add item window with the item name Hindi: replies in Hindi, a student message and the tutor reply in Hindi, and the Explains step by step evaluator" />
+      <img src="/images/app/human-alignment-add-item.png" alt="The add item window with the item name Hindi: replies in Hindi, a student message and the tutor reply in Hindi, and the No Answer Leak evaluator" />
     </Frame>
 
-    A message can carry an image, a video or a voice note. Its text is the caption, or what was said in the voice note. Both are optional.
+    A message can carry an image, a video or a voice note. Its text is then the caption, or what was said in the voice note, and can be left blank.
 
     <Frame>
       <img src="/images/app/human-alignment-add-item-files.png" alt="The add item window for Fractions: homework image, with an image of the student's homework and its caption, the tutor's reply, and a voice note with Is it 8? typed under it" />
     </Frame>
+
+    To add a file, attach it to a message, then write its caption or transcript.
 
     <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-labelling-tasks-add-files.mp4"></video>
 
@@ -46,21 +48,21 @@ Each item is one conversation for the annotators to label. You can add items in 
     When the task judges a single reply or the output of a basic agent, you can add the tool calls the agent should have made. Only tool call evaluators evaluate an item with expected tool calls.
   </Accordion>
   <Accordion title="Upload many items from a CSV file" icon="upload">
-    Upload a CSV file with one row per item: a name, an optional description and the transcript.
+    Upload a CSV file with one row per item: a name, an optional description, the conversation so far in `conversation_history` and the reply to label in `agent_response`.
 
     <Frame>
       <img src="/images/app/human-alignment-bulk-upload.png" alt="The Bulk upload items window, asking whether to upload existing human labels, with a box to drop a CSV file" />
     </Frame>
 
-    If people have already labelled these conversations, upload their labels in the same file. A rating must be one of the evaluator's options.
+    If an annotator has already labelled these replies, upload their labels in the same file. A rating must be one of the evaluator's options.
 
-    To send files with the items, name each file on its message in the transcript:
+    To send files with the items, name each file on its message in `conversation_history`:
 
     ```json
     {"role": "user", "content": "I got this one wrong. Can you check?", "file": "homework.jpg"}
     ```
 
-    Then add every file the CSV names. The items upload once every named file is added.
+    Then add every file the CSV names. You can upload the items once every named file is added.
 
     <Frame>
       <img src="/images/app/human-alignment-bulk-upload-files.png" alt="The Bulk upload items window with tutor-items.csv chosen, 1 of 2 files added, homework.jpg ticked and question.mp3 still missing" />
@@ -70,6 +72,8 @@ Each item is one conversation for the annotators to label. You can add items in 
     You can send results from across Calibrate, such as test runs, simulation runs and traces, to a new or existing labelling task.
   </Accordion>
 </AccordionGroup>
+
+The task lists its items and the annotators who labelled each one.
 
 <Frame><img src="/images/app/human-alignment-dataset.png" alt="The Dataset tab of the Check tutor replies task with four items, each labelled by Kabir and Meena" /></Frame>
 
@@ -85,20 +89,32 @@ Each job has these settings:
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Labels** | Which of the task's evaluators the annotators answer. Shown when the task has more than one | Every evaluator of the task |
-| **Let annotators leave a comment on each item** | Gives annotators a box to write notes about each item | Yes |
+| **Labels** | Which of the task's evaluators the annotators answer. Shown when there is more than one to choose from | Every evaluator of the task |
+| **Let annotators leave a comment on each item** | Lets annotators write a note about each item | Yes |
 | **Let annotators add reasoning** | Whether annotators explain each answer: **Optional**, **Required** or **Do not show**, chosen for each label | Optional |
-| **Show the scores for rating-style label options** | Shows the number beside each option of a rating evaluator. With **No**, annotators see each option by its name only | Yes |
+| **Show the scores for rating-style label options** | Shows the number beside each option of a rating evaluator. With **No**, annotators see each option by its name only. Shown when a rating evaluator is picked | Yes |
 
-The defaults come from the **Settings** tab of **Human alignment**, and apply to every new labelling job in the workspace. When a job's settings differ from the defaults, you can save them as the new defaults.
+Each workspace sets the defaults for its new labelling jobs in **Human alignment**, under **Settings**. When a job's settings differ from the defaults, you can save them as the new defaults.
 
 Calibrate creates one labelling job for each annotator, each with its own link. Send each annotator their link.
 
 <Frame><img src="/images/app/human-alignment-labelling-jobs.png" alt="The Labelling jobs tab with jobs for Meena and Kabir, both Completed with 4 of 4 items done" /></Frame>
 
+### Change the welcome window
+
+An annotator sees a welcome window the first time they open a labelling job. A task can change it for its own jobs, in the task's **Settings**.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Welcome heading** | The heading of the welcome window | Same as the workspace |
+| **Welcome description** | The text under the heading | Same as the workspace |
+| **Show the example image** | Whether the welcome window shows an example picture of a labelling job | Same as the workspace |
+
+The workspace's own welcome window, logo and primary colour are set in [Settings](/workspaces/settings). When a task's welcome window differs from the workspace's, you can save it as the workspace's too.
+
 ## For developers
 
-You can also manage labelling tasks using the API or the Python SDK. You need:
+You can also manage labelling tasks using the API, the Python SDK or the CLI. You need:
 
 - An API key. To create one, see [API keys](/workspaces/api-keys).
 - The task's ID: the part of the task page's address after `/tasks/`.
@@ -215,6 +231,16 @@ client.annotation_tasks.add_items(
 ```
 
 See the [Annotation tasks](/sdk/annotation-tasks/list) section of the Python SDK reference.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`. `add-items` takes the same body as the API, so it can send the `items.json` file from the API example:
+
+```bash
+calibrate annotation-tasks add-items --task-uuid "<your task id>" --body "$(cat items.json)"
+```
+
+See [Annotation tasks](/cli/calibrate/annotation-tasks) in the CLI reference.
 
 ## Next steps
 
