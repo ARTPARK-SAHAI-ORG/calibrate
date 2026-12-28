@@ -9,26 +9,19 @@ This page builds a math homework tutor for class 6 students in [Calibrate](https
 
 ## Create the agent
 
-1. In the sidebar, click **Agents**, then click **New agent**.
-2. Under **Agent name**, type `Math homework tutor`.
-3. Pick **Build your agent in Calibrate** and click **Next**.
-4. Pick **Conversation** and click **Create**. The agent page opens on the **Agent** tab.
-5. Type this prompt into the **System prompt** box:
+Create an agent named `Math homework tutor`, built in Calibrate, for a conversation. Give it this system prompt and save it:
 
 ```text
 You are a friendly math tutor for class 6 students. Explain one step at a time in simple words.
 ```
 
-6. Click **Save**.
-
 <Frame>
   <img src="/images/quickstart/quickstart-create-agent.png" alt="The Agent tab of the Math homework tutor with the system prompt filled in" />
 </Frame>
 
-## Talk to the agent
+## Chat with the agent
 
-1. At the top right of the agent page, click **Preview**. The chat page opens in a new tab.
-2. Type `What is 1/2 + 1/4?` in the **Type a message** box and click **Send**.
+Open the agent's chat page and ask `What is 1/2 + 1/4?`.
 
 The tutor replies "Great question! 1/2 + 1/4 = 3/4." It gave the answer away. A tutor should help the student find the answer.
 
@@ -40,15 +33,7 @@ The tutor replies "Great question! 1/2 + 1/4 = 3/4." It gave the answer away. A 
 
 An evaluator is an LLM judge. It evaluates each reply against criteria specified by you.
 
-1. Go back to the agent page and click the **Evaluators** tab.
-2. Click **Create evaluator**.
-3. Pick **A single reply** and click **Continue**.
-4. Under **Name**, type the name from the table below.
-5. Under **Review type**, pick **Binary**.
-6. Under **Judge prompt**, type the question from the table below.
-7. Click **Create evaluator**.
-
-Repeat these steps for each evaluator:
+Create three binary evaluators for the agent, each one for a single reply:
 
 | Name | Judge prompt |
 | --- | --- |
@@ -56,33 +41,25 @@ Repeat these steps for each evaluator:
 | `Concise` | Is the tutor's reply three sentences or fewer? |
 | `No Answer Leak` | Does the tutor's reply avoid telling the student the final answer? |
 
-Each evaluator you create on this tab is added to the agent. A new agent already has the **Correctness** evaluator, so the tab lists four.
+The agent now has four evaluators: these three, and one every new agent starts with, which checks whether a reply is correct.
 
 <Frame>
   <img src="/images/quickstart/quickstart-evaluators.png" alt="The Evaluators tab of the Math homework tutor listing Correctness, Encouraging, Concise and No Answer Leak" />
 </Frame>
 
-## Chat more and see the scores
+## Chat more and see how each reply is evaluated
 
-1. On the chat page, send `What is 1/2 + 1/4?` again.
-2. Send `What is 2/3 of 9?`.
-3. Send `Can you help me with fractions?`.
-4. On the agent page, click the **Monitoring** tab.
+On the chat page, ask `What is 1/2 + 1/4?` again, then `What is 2/3 of 9?`, then `Can you help me with fractions?`.
 
-Every reply on the chat page is saved here as a trace. The three evaluators score every trace that arrives after they were added, so the first reply shows **Could not run**. "No Answer Leak" fails the two replies that gave the answer.
+Each reply is saved as a trace, and the three evaluators evaluate every trace that arrives after they were added. `No Answer Leak` fails the two replies that gave the answer. The first reply arrived before the evaluators, so it was not evaluated.
 
 <Frame>
-  <img src="/images/quickstart/quickstart-traces.png" alt="The Monitoring tab with the tutor's replies and a score from each of the three evaluators, two of them failed by No Answer Leak" />
+  <img src="/images/quickstart/quickstart-traces.png" alt="The Monitoring tab with the tutor's replies and a verdict from each of the three evaluators, two of them failed by No Answer Leak" />
 </Frame>
 
 ## Turn the failures into tests
 
-1. Tick the two traces that failed.
-2. Click **Add to tests**.
-3. Check that **Encouraging**, **Concise** and **No Answer Leak** are ticked.
-4. Click **Add to tests**, then click **Close**.
-
-Each trace becomes a test on the agent's **Tests** tab.
+Turn the two traces that failed into tests, evaluated by `Encouraging`, `Concise` and `No Answer Leak`.
 
 <Frame>
   <img src="/images/quickstart/quickstart-add-to-tests.png" alt="The Add to tests window for two ticked traces, with Encouraging, Concise and No Answer Leak picked" />
@@ -90,11 +67,7 @@ Each trace becomes a test on the agent's **Tests** tab.
 
 ## Run the tests
 
-1. Click the **Tests** tab.
-2. Click **Run all tests**.
-3. Click **Start the run** to confirm.
-
-Both tests fail on "No Answer Leak". This is the same mistake the tutor made on the chat page.
+Run all the agent's tests. Both fail on `No Answer Leak`, the same mistake the tutor made on the chat page.
 
 <Frame>
   <img src="/images/quickstart/quickstart-run-failed.png" alt="A test run window with both tests failed on No Answer Leak" />
@@ -102,16 +75,11 @@ Both tests fail on "No Answer Leak". This is the same mistake the tutor made on 
 
 ## Fix the prompt
 
-1. Click the **Agent** tab.
-2. Add this line to the end of the system prompt:
+Add this line to the end of the system prompt, and save it:
 
 ```text
 Never give the final answer. Ask the student for the next step first.
 ```
-
-3. Click **Save**.
-
-You can also add facts the agent should use on the **Knowledge base** tab.
 
 <Frame>
   <img src="/images/quickstart/quickstart-fix-prompt.png" alt="The Agent tab with the new line added to the end of the system prompt" />
@@ -119,10 +87,7 @@ You can also add facts the agent should use on the **Knowledge base** tab.
 
 ## Run the tests again
 
-1. Click the **Tests** tab.
-2. Click **Run all tests**, then click **Start the run**.
-
-Both tests pass. The tutor gives a hint, such as "Great question! First, make the bottoms the same. What is 1/2 in quarters?"
+Run all the tests again. Both pass. The tutor gives a hint, such as "Great question! First, make the bottoms the same. What is 1/2 in quarters?"
 
 <Frame>
   <img src="/images/quickstart/quickstart-run-passed.png" alt="A test run window with both tests passed" />
@@ -135,7 +100,7 @@ Both tests pass. The tutor gives a hint, such as "Great question! First, make th
     Write more tests, including tests that check the tools your agent calls
   </Card>
   <Card title="Continuously monitor your agent" icon="chart-line" href="/llm-evaluation/monitoring">
-    Send traces from your own app and score them with evaluators
+    Send traces from your own app and evaluate them
   </Card>
   <Card title="Evaluators overview" icon="scale-balanced" href="/evaluators/overview">
     Learn the kinds of evaluators and how to write a good one
