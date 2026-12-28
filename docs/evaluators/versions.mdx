@@ -17,30 +17,43 @@ Open an evaluator to see its versions, and each version's judge model, prompt an
 
 To see how often it agrees with annotators, see [Check how well an evaluator agrees with people](/human-alignment/agreement).
 
-## Change the name or description
+## What makes a new version
 
-Edit the evaluator's name or description. This does not make a new version.
+| Change | New version? |
+| --- | --- |
+| The judge prompt | Yes |
+| The judge model | Yes |
+| The labels or the rating scale | Yes |
+| The variables' descriptions | Yes |
+| The order or colours of the labels or scores | No: it saves to the current version |
+| The name or description | No: it saves to the evaluator itself |
 
-<Frame>
-  <img src="/images/app/evaluators-edit.png" alt="The Edit evaluator window with Name and Description boxes" />
-</Frame>
+## Update the prompt, model or labels
 
-## Make a new version
-
-Edit the evaluator to make a new version. It starts from the current version, or from any older version you pick.
+Edit the evaluator to update its judge prompt, judge model, or labels and rating scale. This creates a new version. It starts from the current version, or from any older version you pick.
 
 <Frame>
   <img src="/images/app/evaluators-new-version.png" alt="The Edit evaluator window with the judge prompt, labels, summary of change, live version tick box and judge model" />
 </Frame>
-
-You can change the judge prompt, the labels or rating scale, and the judge model. Variable names stay as they were when the evaluator was created, and their descriptions can change.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **Summary of change** | A note on what changed in this version | Empty |
 | **Mark the new version as the live version** | New tests use this version from the moment it is created | On |
 
-Changing only the order or colours of the labels or scores makes no new version. It saves to the current version, and annotators see it the next time they open their labelling job. To set them, see [Create an evaluator](/evaluators/create#set-the-order-and-colour-annotators-see).
+Variable names stay as they were when the evaluator was created.
+
+## Reorder or recolour the options
+
+Changing only the order or colours of the labels or scores does not create a new version. It saves to the current version, and annotators see it the next time they open their labelling job. To set them, see [Create an evaluator](/evaluators/create#set-the-order-and-colour-annotators-see).
+
+## Change the name or description
+
+Changing the evaluator's name or description does not create a new version.
+
+<Frame>
+  <img src="/images/app/evaluators-edit.png" alt="The Edit evaluator window with Name and Description boxes" />
+</Frame>
 
 ## Go back to an older version
 
