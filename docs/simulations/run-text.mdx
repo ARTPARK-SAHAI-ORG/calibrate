@@ -1,6 +1,5 @@
 ---
-title: "Run a text simulation"
-sidebarTitle: "Run text simulations"
+title: "Run text simulations"
 description: "Run simulated end-to-end text conversations with your agent"
 ---
 
@@ -17,47 +16,32 @@ You need these four things. Each link shows how to make them.
 - At least one [scenario](/simulations/scenarios): "Fractions homework" and "Asks for the answer only".
 - Any [simulation evaluators](/simulations/evaluators) you want: "Explains step by step" and "Encouraging tone".
 
-## Create the simulation
+## Set up the simulation
 
-1. In the sidebar, under **Agent simulations**, click **Simulations**.
-2. Click **Add simulation**, enter a name such as "Tutor practice sessions", and click **Create Simulation**.
+<Frame>
+  <img src="/images/app/simulations-add-simulation.png" alt="The Create your simulation window with the name Tutor practice sessions entered" />
+</Frame>
 
-   <Frame>
-     <img src="/images/app/simulations-add-simulation.png" alt="The Create your simulation window with the name Tutor practice sessions entered" />
-   </Frame>
+Add a simulation under **Agent simulations** → **Simulations**, with a name such as "Tutor practice sessions".
 
-## Choose the agent, personas, scenarios and evaluators
+<Frame>
+  <img src="/images/app/simulations-config.png" alt="The Config tab of Tutor practice sessions with the agent, two personas, two scenarios and two evaluators chosen" />
+</Frame>
 
-1. On the **Config** tab, under **Select agent**, pick "Math homework tutor".
-2. Under **Select personas** and **Select scenarios**, pick both of each.
-3. Under **Select evaluators**, click **Add evaluators** and pick "Explains step by step" and "Encouraging tone".
-4. Click **Create** at the bottom to save the simulation.
-
-   <Frame>
-     <img src="/images/app/simulations-config.png" alt="The Config tab of Tutor practice sessions with the agent, two personas, two scenarios and two evaluators chosen" />
-   </Frame>
-
-After you click **Create**, these choices are fixed. To try a different mix, add another simulation.
-
-One simulation has a limit on how many personas and scenarios it can have, shown on [Rate limits](/workspaces/rate-limits). A workspace that uses its own provider keys has no such limit.
+On its **Config** tab, pick the agent, the personas, the scenarios and the evaluators, then save it with **Create**. After that the choices are fixed: to try a different mix, add another simulation. The number of personas and scenarios one simulation can have is on [Rate limits](/workspaces/rate-limits).
 
 <Note>
-  An agent you connect from your own server must pass a connection check first.
-  Until it does, **Launch** stays greyed out. See [Verify your
-  connection](/add-agent/connect#verify-your-connection).
+  An agent you connect from your own server must pass a connection check
+  before it can run. See [Verify your connection](/add-agent/connect#verify-your-connection).
 </Note>
 
-## Launch a run
-
-Click **Launch** at the top right of the simulation, then click **Text Simulation**.
+## Start a run
 
 <Frame>
   <img src="/images/app/simulations-launch-menu.png" alt="The Launch menu open with Text Simulation and Voice Simulation" />
 </Frame>
 
-Calibrate has one conversation for each persona and scenario pair. Two personas and two scenarios give four conversations.
-
-To stop a run that is queued or running, click **Stop** at the top right of the run page. Stopping a run cannot be undone.
+Start it from **Launch** → **Text Simulation**. A run can be stopped from its page while it is queued or running.
 
 ## See how your agent did
 
@@ -65,44 +49,23 @@ To stop a run that is queued or running, click **Stop** at the top right of the 
   <img src="/images/app/simulations-text-run.png" alt="A finished text run of Tutor practice sessions showing Encouraging tone at 4.25/5, Explains step by step at 75%, and four conversations" />
 </Frame>
 
-Each evaluator gives the whole run one score. "Encouraging tone" is the average rating, 4.25/5. "Explains step by step" is the share of conversations that passed, 75%.
-
-Each evaluator also scores each conversation. To read why the judge gave a score, hover over the small circle next to it.
+The cards show each evaluator's score for the whole run. The table shows each conversation's own result, with the judge's reasoning behind the small circle next to it.
 
 In this run, Arjun asked for the answer only, and the tutor gave it straight away. That conversation failed "Explains step by step" and scored 2/5 for "Encouraging tone".
 
 ## Read a transcript
 
-Click the play button at the start of a row to open its transcript.
-
 <Frame>
   <img src="/images/app/simulations-transcript.png" alt="The transcript of Arjun asking the tutor for 1/2 plus 1/4 and reaching 3/4 himself" />
 </Frame>
 
-## When a run fails
+The play button at the start of a row opens its transcript.
 
-If a run fails, Calibrate keeps the conversations that finished. To see why it failed, open **Details** in the red box at the top of the run page.
+## After a run
 
-## Find past runs
-
-To open a past run, click it on the simulation's **Runs** tab. To show only runs with one status, click the filter button next to the run count.
-
-<Frame>
-  <img src="/images/app/simulations-runs-tab.png" alt="The Runs tab of Tutor practice sessions listing Run 2, a voice run, and Run 1, a text run, both Done" />
-</Frame>
-
-## Delete runs
-
-On the **Runs** tab, click the bin button on a run's row, or tick several runs and click **Delete selected**. A run that is running is stopped first. Deleting a run cannot be undone.
-
-## Share or label a run
-
-- **Share** makes a finished run public. Anyone with the link can see the scores and transcripts without a Calibrate account. Click **Public** to make it private again.
-- **Submit for labelling** sends the conversations you tick to people who score them by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
-
-<Frame>
-  <img src="/images/app/simulations-run-share.png" alt="A text run made public, with the Public and Copy link buttons next to Submit for labelling" />
-</Frame>
+- If a run fails, the conversations that finished are kept. **Details** in the red box at the top says why.
+- Past runs are on the simulation's **Runs** tab, where they can also be deleted. Deleting cannot be undone.
+- **Share** makes a finished run public, and **Submit for labelling** sends its conversations to annotators. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ## Next steps
 
@@ -110,7 +73,7 @@ On the **Runs** tab, click the bin button on a run's row, or tick several runs a
   <Card title="Run voice simulations" icon="phone" href="/simulations/run-voice">
     Have the simulated user and your agent speak to each other
   </Card>
-  <Card title="Personas" icon="user" href="/simulations/personas#best-practices">
+  <Card title="User Personas" icon="user" href="/simulations/personas#best-practices">
     Write personas that test your agent well
   </Card>
 </CardGroup>

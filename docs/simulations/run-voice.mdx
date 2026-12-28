@@ -1,6 +1,5 @@
 ---
-title: "Run a voice simulation"
-sidebarTitle: "Run voice simulations"
+title: "Run voice simulations"
 description: "Run simulated end-to-end voice conversations with your agent"
 ---
 
@@ -12,50 +11,9 @@ In a voice simulation, a simulated user speaks to your agent. Calibrate scores e
   simulations](/simulations/run-text).
 </Note>
 
-## Before you start
+## Set up and start a run
 
-You need these four things. Each link shows how to make them.
-
-- An agent [built in Calibrate](/add-agent/build), such as the Math homework tutor.
-- At least one [persona](/simulations/personas), such as "Riya, stuck on fractions".
-- At least one [scenario](/simulations/scenarios), such as "Fractions homework".
-- Any [simulation evaluators](/simulations/evaluators) you want, such as "Explains step by step".
-
-## Create the simulation
-
-1. In the sidebar, under **Agent simulations**, click **Simulations**.
-2. Click **Add simulation**, enter a name such as "Tutor practice sessions", and click **Create Simulation**.
-
-   <Frame>
-     <img src="/images/app/simulations-add-simulation.png" alt="The Create your simulation window with the name Tutor practice sessions entered" />
-   </Frame>
-
-## Choose the agent, personas, scenarios and evaluators
-
-1. On the **Config** tab, under **Select agent**, pick your agent.
-2. Under **Select personas** and **Select scenarios**, pick the ones to use.
-3. Under **Select evaluators**, click **Add evaluators** and pick the ones to use.
-4. Click **Create** at the bottom to save the simulation.
-
-   <Frame>
-     <img src="/images/app/simulations-config.png" alt="The Config tab of Tutor practice sessions with the agent, two personas, two scenarios and two evaluators chosen" />
-   </Frame>
-
-After you click **Create**, these choices are fixed. To try a different mix, add another simulation.
-
-One simulation has a limit on how many personas and scenarios it can have, shown on [Rate limits](/workspaces/rate-limits). A workspace that uses its own provider keys has no such limit.
-
-## Launch a run
-
-Click **Launch** at the top right of the simulation, then click **Voice Simulation**.
-
-<Frame>
-  <img src="/images/app/simulations-launch-menu.png" alt="The Launch menu open with Text Simulation and Voice Simulation" />
-</Frame>
-
-Calibrate has one conversation for each persona and scenario pair. Two personas and two scenarios give four conversations.
-
-To stop a run that is queued or running, click **Stop** at the top right of the run page. Stopping a run cannot be undone.
+Set up the simulation the same way as [a text simulation](/simulations/run-text#set-up-the-simulation), with an agent built in Calibrate. Then start it from **Launch** → **Voice Simulation**.
 
 ## See how your agent did
 
@@ -63,9 +21,7 @@ To stop a run that is queued or running, click **Stop** at the top right of the 
   <img src="/images/app/simulations-voice-run.png" alt="A finished voice run of Tutor practice sessions with Performance and Latency tabs" />
 </Frame>
 
-Each evaluator gives the whole run one score: the average rating, or the share of conversations that passed. Each evaluator also scores each conversation. To read why the judge gave a score, hover over the small circle next to it.
-
-To see how long each part of your agent took, averaged across the conversations, click **Latency**:
+The **Performance** tab shows the evaluators' scores, the same as for a text run. The **Latency** tab shows how long each part of your agent took, averaged across the conversations:
 
 | Card | What it measures |
 | --- | --- |
@@ -77,28 +33,9 @@ To see how long each part of your agent took, averaged across the conversations,
 
 ## Listen to a conversation
 
-Click the play button at the start of a row to open its transcript. You can play each turn, or click **Hear the full conversation** to play the whole call.
+The play button at the start of a row opens its transcript. Each turn can be played, or the whole call with **Hear the full conversation**.
 
-## When a run fails
-
-If a run fails, Calibrate keeps the conversations that finished. To see why it failed, open **Details** in the red box at the top of the run page.
-
-## Find past runs
-
-To open a past run, click it on the simulation's **Runs** tab. To show only runs with one status, click the filter button next to the run count.
-
-<Frame>
-  <img src="/images/app/simulations-runs-tab.png" alt="The Runs tab of Tutor practice sessions listing Run 2, a voice run, and Run 1, a text run, both Done" />
-</Frame>
-
-## Delete runs
-
-On the **Runs** tab, click the bin button on a run's row, or tick several runs and click **Delete selected**. A run that is running is stopped first. Deleting a run cannot be undone.
-
-## Share or label a run
-
-- **Share** makes a finished run public. Anyone with the link can see the scores and listen to the conversations without a Calibrate account. Click **Public** to make it private again.
-- **Submit for labelling** sends the conversations you tick to people who score them by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
+Failed runs, past runs, sharing and labelling work the same as for [text simulations](/simulations/run-text#after-a-run).
 
 ## Next steps
 
