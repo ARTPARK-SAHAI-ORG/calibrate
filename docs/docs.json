@@ -27,7 +27,8 @@
               "add-agent/overview",
               "add-agent/build",
               "add-agent/connect",
-              "add-agent/tools"
+              "add-agent/tools",
+              "add-agent/chat-link"
             ]
           },
           {
@@ -45,8 +46,7 @@
               "llm-evaluation/evaluators",
               "llm-evaluation/tests",
               "llm-evaluation/compare-models",
-              "llm-evaluation/monitoring",
-              "llm-evaluation/chat-link"
+              "llm-evaluation/monitoring"
             ]
           },
           {
@@ -502,6 +502,10 @@
   },
   "redirects": [
     {
+      "source": "/llm-evaluation/chat-link",
+      "destination": "/add-agent/chat-link"
+    },
+    {
       "source": "/workspaces/general",
       "destination": "/workspaces/settings"
     },
@@ -551,7 +555,7 @@
     },
     {
       "source": "/app/agents/chat-link",
-      "destination": "/llm-evaluation/chat-link"
+      "destination": "/add-agent/chat-link"
     },
     {
       "source": "/app/human-alignment/overview",
