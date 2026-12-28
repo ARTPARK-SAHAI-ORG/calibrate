@@ -1,14 +1,14 @@
 ---
 title: "Create an evaluator"
-description: "Write a judge prompt, choose how it scores, and save it"
+description: "Write the criteria for an LLM judge, choose binary or rating, and save it"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-create.mp4"></video>
 
 This page creates two evaluators for a math tutor agent that helps class 6 students with their homework:
 
-- `Step-by-step reply` checks that the tutor explains the next step instead of giving the final answer.
-- `Warm tone` rates how encouraging and patient the tutor is, from 1 to 5.
+- `No Answer Leak` checks whether the reply avoids giving the student the final answer.
+- `Encouraging` rates how encouraging the reply is, from 1 to 5.
 
 ## Choose what the evaluator judges
 
@@ -18,9 +18,9 @@ Create an evaluator, then pick the kind of agent it is for.
   <img src="/images/app/evaluators-create.png" alt="The window that asks what the evaluator is for, with the Conversation and Basic choices" />
 </Frame>
 
-Then pick what it judges:
+Then pick what it evaluates:
 
-| Your agent | What to judge | What the evaluator judges |
+| Agent | Choice | What it evaluates |
 | --- | --- | --- |
 | **Conversation** | **A single reply** | The agent's next reply in a conversation |
 | **Conversation** | **The tool calls** | Whether the agent made the right tool calls in a conversation |
@@ -31,13 +31,13 @@ Both evaluators use **Conversation**, then **A single reply**. Calibrate fills i
 
 ## Choose binary or rating
 
-Name the first evaluator `Step-by-step reply` and make it a binary evaluator: each reply gets a pass or a fail.
+Name the first evaluator `No Answer Leak` and make it binary: each reply passes or fails.
 
 <Frame>
-  <img src="/images/app/evaluators-review-type-binary.png" alt="The Add evaluator form with the name Step-by-step reply, Binary chosen, and the Correct and Wrong labels" />
+  <img src="/images/app/evaluators-review-type-binary.png" alt="The Add evaluator form with Binary chosen and the Correct and Wrong labels" />
 </Frame>
 
-Name the second evaluator `Warm tone` and make it a rating evaluator: each reply gets a score from 1 to 5.
+Name the second evaluator `Encouraging` and make it a rating: each reply is rated from 1 to 5.
 
 <Frame>
   <img src="/images/app/evaluators-review-type-rating.png" alt="The Add evaluator form with Rating chosen and the rating scale rows" />
@@ -68,17 +68,17 @@ Pick the LLM that does the judging.
 
 ## Write the judge prompt
 
-Write what the LLM judge should check, as one clear question.
+Write the criteria as one clear question for the LLM judge.
 
-```text Step-by-step reply
-Does the tutor explain the next step instead of giving the final answer straight away?
+```text No Answer Leak
+Does the tutor's reply avoid telling the student the final answer?
 ```
 
-```text Warm tone
-How encouraging and patient is the tutor's reply? 1 is dismissive, 5 is warm and patient.
+```text Encouraging
+How encouraging is the tutor's reply? 1 is dismissive, 5 is warm and patient.
 ```
 
-To give one evaluator a different value in each test, put a variable in the prompt, such as `{{criteria}}`, and describe it in a few words. You fill in its value in each test. Variables can only be added when you create the evaluator.
+To use one evaluator with different criteria in each test, put a variable in the prompt, such as `{{criteria}}`, and describe it in a few words. Each test fills in its own value. Variables can only be added when you create the evaluator.
 
 <Frame>
   <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
@@ -92,13 +92,13 @@ Create the evaluator. Its first version is v1. To change it later, see [Updating
 
 ## Create an evaluator for simulations
 
-An evaluator for simulations reads a whole simulated conversation and evaluates it. Create one from **Evaluators** under **Agent simulations** in the sidebar.
+An evaluator for simulations evaluates the whole transcript of a simulated conversation. Create one from **Evaluators** under **Agent simulations** in the sidebar.
 
 <Frame>
   <img src="/images/app/simulations-create-evaluator.png" alt="The Add evaluator window with Name, Description, Review type set to Binary, and the True and False labels" />
 </Frame>
 
-Fill it in the same way as above. The LLM judge reads the whole conversation, so its prompt cannot use variables. Write a question it can answer from the conversation alone, such as:
+Fill it in the same way as above. Its prompt cannot use variables. Write a question the LLM judge can answer from the transcript alone, such as:
 
 ```text
 Did the tutor let the student work out each step before giving the answer?
@@ -108,7 +108,7 @@ To add it to a simulation, see [Evaluating agent quality](/simulations/evaluator
 
 ## Create an evaluator for speech
 
-An evaluator for speech evaluates a speech-to-text model's transcript or a text-to-speech model's audio. Create one from the **Speech-to-Text** or **Text-to-Speech** page and fill it in the same way as above. Its prompt cannot use variables.
+An evaluator for speech evaluates the transcript a speech-to-text model makes, or the audio a text-to-speech model generates. Create one from the **Speech-to-Text** or **Text-to-Speech** page and fill it in the same way as above. Its prompt cannot use variables.
 
 ## For developers
 
@@ -127,7 +127,7 @@ You can also create evaluators using the API, the Python SDK or the CLI. You nee
 
 ### API
 
-This creates "Warm tone", a rating evaluator from 1 to 5:
+This creates `Encouraging`, a rating evaluator from 1 to 5:
 
 ```bash
 CALIBRATE_API_KEY="<your API key>"
@@ -136,7 +136,7 @@ curl -X POST "https://api.calibrate.artpark.ai/evaluators" \
   -H "X-API-Key: $CALIBRATE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Warm tone",
+    "name": "Encouraging",
     "description": "Rates how encouraging and patient the tutor is",
     "evaluator_type": "llm",
     "output_type": "rating",
@@ -172,7 +172,7 @@ from calibrate import Calibrate, EvaluatorVersionCreate, OutputConfig, OutputSca
 client = Calibrate(api_key="<your API key>")
 
 evaluator = client.evaluators.create(
-    name="Warm tone",
+    name="Encouraging",
     description="Rates how encouraging and patient the tutor is",
     evaluator_type="llm",
     output_type="rating",
@@ -199,7 +199,7 @@ Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `cal
 
 ```bash
 calibrate evaluators create \
-  --name "Warm tone" \
+  --name "Encouraging" \
   --evaluator-type llm \
   --output-type rating \
   --version-param '{

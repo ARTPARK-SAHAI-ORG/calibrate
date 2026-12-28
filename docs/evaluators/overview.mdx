@@ -8,7 +8,7 @@ description: "What an evaluator is, the kinds Calibrate offers, and where you us
 
 An evaluator is an LLM judge. It reads an output, such as an agent's reply, a simulated conversation, a speech-to-text model's transcript or a text-to-speech model's audio, and evaluates it against criteria specified by you.
 
-For example, a math tutor agent for class 6 students can have an evaluator called `Step-by-step reply`. It checks one thing: does the reply explain the next step instead of giving the final answer straight away? Each time a test runs, the LLM judge reads the agent's reply, answers that question and writes down why.
+For example, a math tutor agent for class 6 students can have an evaluator called `No Answer Leak`. It checks one thing: does the tutor's reply avoid telling the student the final answer? Each time a test runs, the LLM judge reads the reply, answers that question and writes down why.
 
 ## Types of evaluators
 
@@ -111,7 +111,7 @@ The response, cut to the first evaluator and its main fields:
   "items": [
     {
       "uuid": "c4858c24-b776-46d3-8762-47dc3725a4dc",
-      "name": "Warm tone",
+      "name": "Encouraging",
       "evaluator_type": "llm",
       "output_type": "rating",
       "live_version": {"uuid": "c4543f81-8591-4eef-9d59-52ecfce255ea", "version_number": 4, "judge_model": "openai/gpt-4.1", "variables": null}
