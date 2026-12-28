@@ -24,7 +24,7 @@ jobs:
           files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
           if ! grep -q '^calibrate_agent/' <<<"$files"; then echo "No change under calibrate_agent/."; exit 0; fi
           if grep -q '^docs/' <<<"$files"; then echo "The docs are changed in this pull request."; exit 0; fi
-          if tr -d '\r' <<<"$BODY" | grep -qE '^Docs: (https://github\.com/ARTPARK-SAHAI-ORG/calibrate/pull/[0-9]+|draft|none, .*[^ ].*)$'; then echo "Found the Docs line."; exit 0; fi
+          if tr -d '\r' <<<"$BODY" | grep -qE '^Docs: (https://github\.com/ARTPARK-SAHAI-ORG/calibrate/pull/[0-9]+|draft) *$|^Docs: none, *[^ ]+( +[^ ]+){2,}'; then echo "Found the Docs line."; exit 0; fi
           echo "This pull request changes calibrate_agent/ but no page under docs/."
           echo "Change the docs here, or add one of these lines to the description:"
           echo "  Docs: https://github.com/ARTPARK-SAHAI-ORG/calibrate/pull/<number>"
