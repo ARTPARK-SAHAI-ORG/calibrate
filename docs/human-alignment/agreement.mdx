@@ -5,14 +5,16 @@ description: "Run an evaluator on the labelled items and compare its answers wit
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-agreement.mp4"></video>
 
-Once annotators have labelled the items of a labelling task, run the evaluator on the same items. Calibrate then compares the evaluator's answers with the annotators' answers.
+Calibrate can check how often an evaluator gives the same answer as people. An evaluator is an LLM judge. An annotator is a person who labels items by hand. A labelling task holds the items annotators label. An item is one thing to label, such as a conversation, a reply or an audio clip. Once annotators have labelled the items, run the evaluator on the same items. Calibrate then compares its answers with theirs.
+
+For example, the evaluator `No Answer Leak` checks whether a reply from a math tutor agent for class 6 students avoids telling the student the final answer. Two annotators labelled the same four replies from the tutor.
 
 ## Run the evaluator
 
-Pick the items, then the evaluator and the version to run.
+Pick the items, then the evaluator and which of its versions to run.
 
 <Frame>
-  <img src="/images/app/human-alignment-run-evaluators.png" alt="The Run evaluators window with Explains step by step selected and version v2, marked Live, picked" />
+  <img src="/images/app/human-alignment-run-evaluators.png" alt="The Run evaluators window with No Answer Leak selected and version v2, marked Live, picked" />
 </Frame>
 
 The task keeps every evaluation run, so you can open any of them later.
@@ -21,32 +23,34 @@ The task keeps every evaluation run, so you can open any of them later.
 
 For each evaluator, you see how it evaluated the items, and how often it gave the same answer as the annotators. The kappa is that agreement after removing what chance alone would produce. Above 0 is better than chance, 0 is the same as chance, and below 0 is worse.
 
-In this run, the evaluator agreed with the annotators 88% of the time. Chance alone would give 56%, so the kappa is 0.71.
+In this run, the two annotators gave 8 answers in all, and the evaluator gave the same answer in 7 of them: 88%. Chance alone would give 56%, so the kappa is 0.71.
 
-<Frame><img src="/images/app/human-alignment-evaluation-run.png" alt="An evaluation run of Explains step by step v2, scoring 75% Correct with 88% agreement with humans, 56% chance and a kappa of 0.71" /></Frame>
+<Frame><img src="/images/app/human-alignment-evaluation-run.png" alt="An evaluation run of No Answer Leak v2, scoring 75% Correct with 88% agreement with humans, 56% chance and a kappa of 0.71" /></Frame>
 
 For how each number is worked out, see [Human alignment computation](/human-alignment/computation).
 
 ## Find the items where they disagree
 
-You can compare the evaluator's answer with each annotator's answer on every item, and narrow the items to the ones where they differ, or to a given answer, such as `Wrong`.
+You can compare the evaluator's answer with each annotator's answer on every item. You can also narrow the items to the ones where the evaluator and an annotator gave different answers, or to the ones where the evaluator gave a given answer, such as `Wrong`.
 
 ## See how the whole task was evaluated
 
-The task brings together how the evaluators and the annotators evaluated its items, and both agreements.
+For the whole task, you can see each evaluator's score and the annotators' score, how often the annotators agree with each other, and how often each evaluator agrees with them.
 
-<Frame><img src="/images/app/human-alignment-task-overview.png" alt="The Overview tab of Check tutor replies: evaluator score 75%, human score 63%, annotator agreement 75% and evaluator agreement with humans 88%" /></Frame>
+<Frame><img src="/images/app/human-alignment-task-overview.png" alt="The Overview tab of a labelling task: evaluator score 75%, human score 63%, annotator agreement 75% and evaluator agreement with humans 88%" /></Frame>
 
 <Tip>
-  When the annotators often disagree with each other, the evaluator's question is unclear. Make it clearer before you trust any evaluator on it.
+  When the annotators often disagree with each other, the evaluator's question is probably unclear. Make it clearer before you trust any evaluator on it.
 </Tip>
 
 ## See whether a new version agrees better
 
-Each time you create a new version of the evaluator, run it again on the same items. The evaluator's own page shows the agreement and kappa of each version. See [Updating an evaluator](/evaluators/versions).
+Each time you create a new version of the evaluator, run it again on the same items. See [Updating an evaluator](/evaluators/versions).
+
+You can compare the agreement and kappa of each version.
 
 <Frame>
-  <img src="/images/app/human-alignment-agreement-trend.png" alt="The Agreement tab of Explains step by step, showing the Agreement trend chart with agreement and kappa for versions v1 and v2" />
+  <img src="/images/app/human-alignment-agreement-trend.png" alt="The Agreement tab of No Answer Leak, showing the Agreement trend chart with agreement and kappa for versions v1 and v2" />
 </Frame>
 
 ## For developers
@@ -75,10 +79,10 @@ curl -X POST "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/evaluat
 The response holds the run's ID as `job_uuid`:
 
 ```json
-{"job_uuid": "ba2bbbae-a8d0-4c87-ae1d-2d93792cbb11", "status": "in_progress", "evaluator_count": 1, "item_count": 2}
+{"job_uuid": "ba2bbbae-a8d0-4c87-ae1d-2d93792cbb11", "status": "in_progress", "evaluator_count": 1, "item_count": 4}
 ```
 
-Read the run until its `status` is `completed`:
+Read the run until its `status` is `completed` or `failed`:
 
 ```bash
 TASK_ID="<your task id>"
@@ -104,26 +108,26 @@ The response, with some fields left out:
 ```json
 {
   "task_id": "97affa6a-974f-4c1d-a8cd-3e73c140022d",
-  "human_human": {"current": 1.0, "pair_count": 1},
-  "evaluators_with_humans": {"current": 0.3333, "pair_count": 3},
+  "human_human": {"current": 0.75, "pair_count": 4},
+  "evaluators_with_humans": {"current": 0.875, "pair_count": 8},
   "evaluators": [
     {
       "evaluator_id": "cc640b8c-23cb-427d-b54a-2169052bc584",
       "name": "No Answer Leak",
-      "current": 0.3333,
-      "kappa": 0.0,
-      "chance_agreement": 0.3333,
-      "pair_count": 3,
-      "result": {"count": 2, "true_count": 2, "mean": null},
-      "human_result": {"count": 3, "true_count": 1, "mean": null}
+      "current": 0.875,
+      "kappa": 0.7143,
+      "chance_agreement": 0.5625,
+      "pair_count": 8,
+      "result": {"count": 4, "true_count": 3, "mean": null},
+      "human_result": {"count": 8, "true_count": 5, "mean": null}
     }
   ]
 }
 ```
 
-Each field matches a number on the task's **Overview** tab:
+Each field matches a number in the task's **Overview**:
 
-| Field                                | On the **Overview** tab                                       |
+| Field                                | In the **Overview**                                           |
 | ------------------------------------ | ------------------------------------------------------------- |
 | `human_human.current`                | **Annotator agreement**                                       |
 | `evaluators_with_humans.current`     | **Evaluator agreement with humans**                           |
