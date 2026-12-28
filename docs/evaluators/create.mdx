@@ -41,8 +41,8 @@ Make `Encouraging` a [rating](/evaluators/overview#rating) evaluator from 1 to 5
 | --- | --- | --- |
 | **Name** | The name of the evaluator. It must differ from every other evaluator's name, and cannot be `name` or `conversation_history` | A name for the kind you picked |
 | **Description** | One line shown under the name in the list of evaluators | Empty |
-| **Labels** | For a binary evaluator: the words for a pass and a fail, and what a reply needs to get each one | "Correct" and "Wrong" |
-| **Rating scale** | For a rating evaluator: a number and a label for each score. The highest number is the best result. Every score needs a label, and a scale needs at least two scores | 1, 2 and 3, with no labels |
+| **Labels** | For a binary evaluator: the two labels it gives, such as Correct or Wrong, Pass or Fail, or Yes or No, and the criteria for each | "Correct" and "Wrong" |
+| **Rating scale** | For a rating evaluator: the scale it rates on, such as 1 to 3, 1 to 5 or 1 to 10, with a label and the criteria for each score. The highest number is the best result | 1, 2 and 3, with no labels |
 
 Set the order and colour annotators see the labels or scores in. This does not change how the LLM judge evaluates.
 
