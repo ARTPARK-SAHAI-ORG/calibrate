@@ -170,16 +170,7 @@ You give Calibrate the URL of the `POST /calibrate/test` route in the next steps
 
 ## Create the agent
 
-1. From the sidebar, click **Agents** → **New agent**.
-2. Under **Agent name**, type a name.
-3. Under **Setup**, select **Connect your existing agent**.
-
-<Frame>
-  <img src="/images/app/agents-new-agent-connect.png" alt="The New agent dialog with Connect your existing agent selected" />
-</Frame>
-
-4. Click **Next**.
-5. Select **Conversation**, then click **Create**.
+Create an agent with **Connect your existing agent**. Pick **Conversation**, or **Basic** if your agent takes one input and gives one output. See [Create an agent](/app/agents/overview#create-an-agent) for the steps.
 
 ## Fill in the connection details
 
@@ -239,7 +230,87 @@ Calibrate then adds a `model` field to each request:
 
 The format of `model` depends on the provider you pick. For OpenRouter it includes the company name, such as `openai/gpt-4.1`. For OpenAI it is only the model name, such as `gpt-4.1`.
 
-When you click **Start the comparison** in the **Compare models** dialog, Calibrate first checks the connection for each model you picked that it has not checked before. The comparison starts once those checks pass.
+When you click **Start the comparison** in the **Compare different models** window, Calibrate first checks the connection for each model you picked that it has not checked before. The comparison starts once those checks pass.
+
+## For developers
+
+You can connect your agent and check the connection from your own code. You need an API key: see [API keys](/reference/api-keys) to create one.
+
+### With the API
+
+Create the connected agent:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Maths homework tutor (connected)",
+    "type": "connection",
+    "interaction_type": "conversation",
+    "config": {"agent_url": "https://example.org/tutor/chat"}
+  }'
+```
+
+The answer holds the new agent's ID, as `uuid`. Use it to check the connection:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents/<agent id>/verify-connection \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+The answer says whether the check passed:
+
+| `success` | What the answer holds |
+| --- | --- |
+| `true` | `sample_response`: what your agent sent back |
+| `false` | `error`: what went wrong, such as `"Endpoint returned HTTP 405: ..."` |
+
+The `config` takes these fields:
+
+| `config` field | Where it is in the app |
+| --- | --- |
+| `agent_url` | **Agent URL** on the **Connection** tab |
+| `agent_headers` | **Headers** on the **Connection** tab, such as `{"Authorization": "Bearer <token>"}` |
+| `benchmark_provider` | **Model provider** on the **Connection** tab |
+
+See [Create agent](/api-reference/agents/create-agent) and [Verify agent connection](/api-reference/agents/verify-agent-connection) in the API reference.
+
+### With the Python library
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+agent = client.agents.create(
+    name="Maths homework tutor (connected)",
+    type="connection",
+    interaction_type="conversation",
+    config={"agent_url": "https://example.org/tutor/chat"},
+)
+
+check = client.agents.verify_connection(agent_uuid=agent.uuid_)
+print(check.success, check.error)
+```
+
+See [Create agent](/sdk/agents/create) and [Verify agent connection](/sdk/agents/verify_connection) in the Python library reference.
+
+### With the CLI
+
+```bash
+calibrate agents create --api-key-auth "<your API key>" \
+  --name "Maths homework tutor (connected)" \
+  --type connection \
+  --interaction-type conversation \
+  --config-param '{"agent_url": "https://example.org/tutor/chat"}'
+
+calibrate agents verify-connection --api-key-auth "<your API key>" --agent-uuid <agent id>
+```
+
+The first command prints the new agent's ID, as `uuid`. See [Agents](/cli/calibrate/agents) in the CLI reference.
 
 ## Next steps
 

@@ -1,7 +1,7 @@
 ---
 title: "Agents overview"
 sidebarTitle: "Overview"
-description: "What an agent is in Calibrate, the two ways to set one up, and the tabs on an agent page"
+description: "What an agent is in Calibrate, how to create one, and the tabs on an agent page"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-overview.mp4"></video>
@@ -20,9 +20,9 @@ From the sidebar, click **Agents**. The list shows every agent in your workspace
 
 The **Type** column shows how each agent was set up. **Agent** means it was built in Calibrate. **Connection** means Calibrate calls your own agent at its URL.
 
-## Two ways to set up an agent
+## Create an agent
 
-Click **New agent**. Give the agent a name, then pick one of the two options under **Setup**.
+There are two ways to set up an agent:
 
 <AccordionGroup>
   <Accordion title="Build your agent in Calibrate" icon="flask" defaultOpen>
@@ -32,8 +32,6 @@ Click **New agent**. Give the agent a name, then pick one of the two options und
       <img src="/images/app/agents-new-agent-build.png" alt="The New agent dialog with Build your agent in Calibrate selected" />
     </Frame>
 
-    See [Build an agent in Calibrate](/core-concepts/agents).
-
   </Accordion>
   <Accordion title="Connect your existing agent" icon="link">
     Your agent already runs somewhere else. You give Calibrate its URL, and Calibrate sends it messages to run tests, model comparisons and simulations.
@@ -42,17 +40,24 @@ Click **New agent**. Give the agent a name, then pick one of the two options und
       <img src="/images/app/agents-new-agent-connect.png" alt="The New agent dialog with Connect your existing agent selected" />
     </Frame>
 
-    See [Connect your own agent](/core-concepts/agent-connections).
-
   </Accordion>
 </AccordionGroup>
 
-Click **Next**. Then choose what your agent does:
+To create the agent:
 
-- **Conversation**: your agent has a conversation with a user. The maths tutor is this kind.
-- **Basic**: the agent takes an input and gives back an output.
+1. From the sidebar, click **Agents**, then click **New agent**.
+2. Under **Agent name**, type a name, such as `Maths homework tutor`.
+3. Under **Setup**, pick **Build your agent in Calibrate** or **Connect your existing agent**.
+4. Click **Next**.
+5. Under **What does your agent do?**, pick one:
+   - **Conversation**: your agent has a conversation with a user. The maths tutor is this kind.
+   - **Basic**: the agent takes an input and generates an output.
+6. Click **Create**.
 
-Click **Create** to open the agent page.
+The agent page opens. Then set the agent up:
+
+- A built agent: see [Build an agent in Calibrate](/core-concepts/agents).
+- A connected agent: see [Connect your own agent](/core-concepts/agent-connections).
 
 ## Tabs on an agent page
 
@@ -61,15 +66,118 @@ Each agent page has a row of tabs. Which tabs you see depends on how the agent w
 | Tab | Build in Calibrate | Connect your own | What it is for |
 | --- | --- | --- | --- |
 | **Agent** | Yes | No | The system prompt and the models. See [Build an agent in Calibrate](/core-concepts/agents). |
-| **Connection** | No | Yes | Your agent's URL, headers and the connection check. See [Connect your own agent](/core-concepts/agent-connections). |
 | **Tools** | Yes | Yes | The tools the agent can call. See [Add tools to an agent](/core-concepts/tools). |
-| **Tests** | Yes | Yes | The tests for this agent. See [Evaluate your agent with unit tests](/app/agents/tests). |
+| **Knowledge base** | Yes | No | Information the agent reads with its system prompt, such as programme details and FAQs. See [Add a knowledge base](/core-concepts/agents#add-a-knowledge-base). |
 | **Evaluations** | Yes | Yes | Past test runs and model comparisons. It appears after your first run. See [Run unit tests](/app/agents/tests#run-unit-tests). |
-| **Evaluators** | Yes | Yes | The evaluators that score this agent's replies. See [Evaluators overview](/app/evaluators/overview). |
+| **Tests** | Yes | Yes | The tests for this agent. See [Evaluate your agent with unit tests](/app/agents/tests). |
+| **Evaluators** | Yes | Yes | The evaluators that score this agent's replies. See [Choose the evaluators for an agent](/app/agents/evaluators). |
 | **Monitoring** | Yes | Yes | What your agent does in production. See [Monitor your agent in production](/app/agents/monitoring). |
-| **Settings** | Yes | Yes | Who speaks first, the turn limit, and monitoring. |
+| **Connection** | No | Yes | Your agent's URL, headers and the connection check. See [Connect your own agent](/core-concepts/agent-connections). |
+| **Settings** | Yes | Yes | Who speaks first, the turn limit, continuous monitoring, and how many messages a day the chat link answers. See [Set how the conversation runs](/core-concepts/agents#set-how-the-conversation-runs). |
+
+A built agent opens on the **Agent** tab. A connected agent opens on the **Evaluations** tab, or on **Tests** before its first run.
 
 Click **Save** at the top right of the agent page to keep your changes.
+
+The top of the agent page also has **Share chat link** and **Preview**. They let people chat with the agent from a link. See [Share a link to chat with your agent](/app/agents/chat-link).
+
+## Copy an agent
+
+A copy is a new agent with the same setup. Use it to try a change and keep the original as it is.
+
+1. Open the agent page.
+2. Click **Duplicate** at the top right. On a smaller screen, click the three dots (**More actions**), then **Duplicate agent**.
+3. Under **Agent Name**, change the name. It starts as "Copy of" and the agent's name.
+4. Under **What does the new agent do?**, keep the same choice or switch between **Conversation** and **Basic**.
+5. Click **Duplicate**.
+
+Calibrate saves your unsaved changes first, then makes the copy. The copy has the agent's tools and evaluators. It has none of the agent's tests. If you switch between **Conversation** and **Basic**, the copy gets only the evaluators that can score the new kind of agent.
+
+## For developers
+
+You can create agents and list them from your own code. You need an API key: see [API keys](/reference/api-keys) to create one.
+
+### With the API
+
+Create a built agent:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Maths homework tutor",
+    "type": "agent",
+    "interaction_type": "conversation",
+    "config": {
+      "system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.",
+      "llm": {"model": "openai/gpt-4.1-mini"}
+    }
+  }'
+```
+
+The answer holds the new agent's ID:
+
+```json
+{ "uuid": "0c406ea3-f114-48a3-a5c5-0e59a1f2bb9b", "message": "Agent created successfully" }
+```
+
+| `type` | What it makes |
+| --- | --- |
+| `agent` | An agent built in Calibrate |
+| `connection` | An agent Calibrate calls at your URL. See [Connect your own agent](/core-concepts/agent-connections#for-developers). |
+
+| `interaction_type` | What it makes |
+| --- | --- |
+| `conversation` | A **Conversation** agent |
+| `general` | A **Basic** agent |
+
+List the agents in your workspace:
+
+```bash
+curl https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: <your API key>"
+```
+
+See [Create agent](/api-reference/agents/create-agent) and [List agents](/api-reference/agents/list-agents) in the API reference.
+
+### With the Python library
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+agent = client.agents.create(
+    name="Maths homework tutor",
+    type="agent",
+    interaction_type="conversation",
+    config={
+        "system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.",
+        "llm": {"model": "openai/gpt-4.1-mini"},
+    },
+)
+print(agent.uuid_)
+
+for agent in client.agents.list().items:
+    print(agent.uuid_, agent.name)
+```
+
+See [Create agent](/sdk/agents/create) and [List agents](/sdk/agents/list) in the Python library reference.
+
+### With the CLI
+
+```bash
+calibrate agents create --api-key-auth "<your API key>" \
+  --name "Maths homework tutor" \
+  --type agent \
+  --interaction-type conversation \
+  --config-param '{"system_prompt": "You are a friendly maths tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}}'
+
+calibrate agents list --api-key-auth "<your API key>"
+```
+
+See [Agents](/cli/calibrate/agents) in the CLI reference.
 
 ## Next steps
 

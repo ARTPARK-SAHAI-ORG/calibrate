@@ -1,0 +1,98 @@
+---
+title: "Share a link to chat with your agent"
+sidebarTitle: "Chat with your agent"
+description: "Make a link anyone can use to chat with your agent, and see their replies and feedback on the Monitoring tab"
+---
+
+A chat link is a web page where anyone can chat with your agent. They do not need a Calibrate account or to sign in. Use it to let people in your programme try the agent and say which replies were good or bad.
+
+Each reply the agent gives on the chat link is saved as a trace on the agent's **Monitoring** tab. See [Monitor your agent in production](/app/agents/monitoring). When your workspace has no room for more traces, the agent replies, but the reply is not saved and has no thumbs.
+
+## Make the chat link
+
+1. In the sidebar, click **Agents**, then click "Maths homework tutor".
+2. At the top right of the agent page, click **Share chat link**.
+3. Click **Share link** to confirm.
+4. Click **Copy link**, and send the link to the people who should chat with the agent.
+
+Click **Preview** to open the chat page in a new tab.
+
+These buttons are shown on a laptop or desktop screen, not on a phone.
+
+If you connected your own agent, check its connection first. Until it passes, **Share chat link** is greyed out. See [Verify your connection](/core-concepts/agent-connections#verify-your-connection).
+
+## Make the chat link private
+
+1. At the top right of the agent page, click **Make it private**.
+2. Click **Make it private** to confirm.
+
+Nobody can chat with the agent from the link. Members of your workspace can open it with **Preview** while they are signed in.
+
+To turn the link back on, click **Share chat link**. The link is the same as before.
+
+## Chat with the agent
+
+The chat page shows the agent's name at the top. Before the first message, it shows a few example messages. Click one to put it in the message box.
+
+1. Type in the **Type a message** box.
+2. Click **Send**, or press Enter. Press Shift and Enter to start a new line.
+
+On a **Basic** agent, each message is answered on its own, with no memory of the earlier messages.
+
+Click **New chat** at the top to start again. Reloading the page also starts a new chat. The earlier chat is not shown again, but each of its replies is kept on the agent's **Monitoring** tab.
+
+## Say whether a reply was good
+
+Under each reply there is a thumbs up (**Good reply**) and a thumbs down (**Bad reply**).
+
+1. Click a thumb. It is saved straight away.
+2. A box opens to say what was good or wrong with the reply. Type a comment if you want to, then click **Save**.
+
+To change your choice, click the other thumb, then click **Confirm**. To remove it, click the thumb you picked, then click **Clear feedback**.
+
+On the agent's **Monitoring** tab, the reply shows a green thumbs up or a red thumbs down. Use the **User feedback** filter there to see only the replies people marked. See [Find traces](/app/agents/monitoring#find-traces).
+
+## Turn a reply into a test
+
+Members of the agent's workspace who are signed in see two more buttons beside the thumbs, once they pick a thumb:
+
+- **Add to tests**: makes a test from the reply. Pick at least one evaluator, then click **Add to tests**. See [Turn traces into tests](/app/agents/monitoring#turn-traces-into-tests).
+- **Submit for labelling**: sends the reply to people who label it by hand. See [Create a labelling task](/app/human-alignment/labelling-tasks).
+
+A comment you typed but did not save is saved first.
+
+## Set how many messages a day the link answers
+
+Each agent answers a set number of messages a day on its chat link.
+
+1. Open the agent page and click the **Settings** tab.
+2. Under **Talk to agent**, change **Messages per day**.
+3. Click **Save** at the top right.
+
+The number cannot be more than your workspace allows. Point at the information icon beside **Messages per day** to see that maximum. If the number is too high, a red line under the box says so.
+
+Every agent uses the workspace's number unless it has its own. To change the workspace's number, open workspace settings, click the **General** tab, and change the number under **Talk to agent**. See [Talk to agent](/app/workspace-settings/settings#talk-to-agent).
+
+When the agent reaches its number for the day, the chat page says "This agent has reached its limit of messages for today". The **Monitoring** tab shows an amber note too.
+
+## What people see when a message cannot be sent
+
+| Message on the chat page | What to do |
+| --- | --- |
+| The agent did not reply. Try again | Click **Retry**. |
+| The message could not be sent. Try again | Click **Retry**. |
+| This agent has reached its limit of messages for today | Wait until the next day, or raise **Messages per day**. |
+| This agent cannot reply right now. Tell the person who shared this link | Check the agent's setup or its connection. |
+| This chat is too long. Start a new one | Click **New chat**. |
+| This chat is not available | The link was made private, or the address is wrong. |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Monitor your agent in production" icon="chart-line" href="/app/agents/monitoring">
+    See the replies and feedback from the chat link
+  </Card>
+  <Card title="Evaluate your agent with unit tests" icon="list-check" href="/app/agents/tests">
+    Run the tests you made from chat replies
+  </Card>
+</CardGroup>
