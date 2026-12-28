@@ -1,0 +1,190 @@
+---
+title: "Check how well an evaluator agrees with people"
+description: "Run an evaluator on the labelled items and compare its answers with the annotators"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-agreement.mp4"></video>
+
+Calibrate can check how often an evaluator gives the same answer as people. An evaluator is an LLM judge. An annotator is a person who labels items by hand. A labelling task holds the items annotators label. An item is one thing to label, such as a conversation, a reply or an audio clip. Once annotators have labelled the items, run the evaluator on the same items. Calibrate then compares its answers with theirs.
+
+For example, the evaluator `No Answer Leak` checks whether a reply from a math tutor agent for class 6 students avoids telling the student the final answer. Two annotators labelled the same four replies from the tutor.
+
+## Run the evaluator
+
+Pick the items, then the evaluator and which of its versions to run.
+
+<Frame>
+  <img src="/images/app/human-alignment-run-evaluators.png" alt="The Run evaluators window with No Answer Leak selected and version v2, marked Live, picked" />
+</Frame>
+
+The task keeps every evaluation run, so you can open any of them later.
+
+## See how often the evaluator agrees with the annotators
+
+For each evaluator, you see how it evaluated the items, and how often it gave the same answer as the annotators. The kappa is that agreement after removing what chance alone would produce. Above 0 is better than chance, 0 is the same as chance, and below 0 is worse.
+
+In this run, the two annotators gave 8 answers in all, and the evaluator gave the same answer in 7 of them: 88%. Chance alone would give 56%, so the kappa is 0.71.
+
+<Frame><img src="/images/app/human-alignment-evaluation-run.png" alt="An evaluation run of No Answer Leak v2, scoring 75% Correct with 88% agreement with humans, 56% chance and a kappa of 0.71" /></Frame>
+
+For how each number is worked out, see [Human alignment computation](/human-alignment/computation).
+
+## Find the items where they disagree
+
+You can compare the evaluator's answer with each annotator's answer on every item. You can also narrow the items to the ones where the evaluator and an annotator gave different answers, or to the ones where the evaluator gave a given answer, such as `Wrong`.
+
+<Frame>
+  <img src="/images/app/human-alignment-disagreements.png" alt="The items of an evaluation run with the filter for disagreements marked" />
+</Frame>
+
+## See how the whole task was evaluated
+
+For the whole task, you can see each evaluator's score and the annotators' score, how often the annotators agree with each other, and how often each evaluator agrees with them.
+
+<Frame><img src="/images/app/human-alignment-task-overview.png" alt="The Overview tab of a labelling task: evaluator score 75%, human score 63%, annotator agreement 75% and evaluator agreement with humans 88%" /></Frame>
+
+<Tip>
+  When the annotators often disagree with each other, the evaluator's question is probably unclear. Make it clearer before you trust any evaluator on it.
+</Tip>
+
+## See whether a new version agrees better
+
+Each time you create a new version of the evaluator, run it again on the same items. See [Updating an evaluator](/evaluators/versions).
+
+You can compare the agreement and kappa of each version.
+
+<Frame>
+  <img src="/images/app/human-alignment-agreement-trend.png" alt="The Agreement tab of No Answer Leak, showing the Agreement trend chart with agreement and kappa for versions v1 and v2" />
+</Frame>
+
+## For developers
+
+You can also check agreement using the API, the Python SDK or the CLI. You need:
+
+- An API key. To create one, see [API keys](/workspaces/api-keys).
+- The task's ID: the part of the task page's address after `/tasks/`.
+- The evaluator's ID: the part of the evaluator page's address after `/evaluators/`. The evaluator must be one of the task's evaluators.
+
+### API
+
+Start the run. `"select_all": true` runs the evaluator on every item in the task. To run it on some items only, send their IDs as `"item_ids"` in place of `"select_all"`.
+
+```bash
+TASK_ID="<your task id>"
+EVALUATOR_ID="<your evaluator id>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl -X POST "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/evaluator-runs" \
+  -H "X-API-Key: $CALIBRATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"evaluators\": [{\"evaluator_id\": \"$EVALUATOR_ID\"}], \"select_all\": true}"
+```
+
+The response holds the run's ID as `job_uuid`:
+
+```json
+{"job_uuid": "ba2bbbae-a8d0-4c87-ae1d-2d93792cbb11", "status": "in_progress", "evaluator_count": 1, "item_count": 4}
+```
+
+Read the run until its `status` is `completed` or `failed`:
+
+```bash
+TASK_ID="<your task id>"
+RUN_ID="<the job_uuid from the response>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/evaluator-runs/$RUN_ID" \
+  -H "X-API-Key: $CALIBRATE_API_KEY"
+```
+
+Then read the agreement for the task:
+
+```bash
+TASK_ID="<your task id>"
+CALIBRATE_API_KEY="<your API key>"
+
+curl "https://api.calibrate.artpark.ai/annotation-tasks/$TASK_ID/agreement" \
+  -H "X-API-Key: $CALIBRATE_API_KEY"
+```
+
+The response, with some fields left out:
+
+```json
+{
+  "task_id": "97affa6a-974f-4c1d-a8cd-3e73c140022d",
+  "human_human": {"current": 0.75, "pair_count": 4},
+  "evaluators_with_humans": {"current": 0.875, "pair_count": 8},
+  "evaluators": [
+    {
+      "evaluator_id": "cc640b8c-23cb-427d-b54a-2169052bc584",
+      "name": "No Answer Leak",
+      "current": 0.875,
+      "kappa": 0.7143,
+      "chance_agreement": 0.5625,
+      "pair_count": 8,
+      "result": {"count": 4, "true_count": 3, "mean": null},
+      "human_result": {"count": 8, "true_count": 5, "mean": null}
+    }
+  ]
+}
+```
+
+Each field matches a number in the task's **Overview**:
+
+| Field                                | In the **Overview**                                           |
+| ------------------------------------ | ------------------------------------------------------------- |
+| `human_human.current`                | **Annotator agreement**                                       |
+| `evaluators_with_humans.current`     | **Evaluator agreement with humans**                           |
+| `evaluators[].current` and `kappa`   | That evaluator's agreement with humans, and its kappa         |
+| `evaluators[].result`                | **Evaluator scores**: answers counted, and how many passed    |
+| `evaluators[].human_result`          | **Human scores**: answers counted, and how many passed        |
+
+For a rating evaluator, `mean` holds the average score. See the [Annotation tasks](/api-reference/annotation-tasks/create-annotation-task) section of the API reference.
+
+### Python SDK
+
+Install the library with `pip install calibrate-sdk`. This runs the evaluator, waits for the run to finish, and prints the agreement:
+
+```python
+import time
+
+from calibrate import Calibrate, EvaluatorRunRequestEntry
+
+client = Calibrate(api_key="<your API key>")
+
+run = client.annotation_tasks.create_evaluator_run(
+    task_uuid="<your task id>",
+    evaluators=[EvaluatorRunRequestEntry(evaluator_id="<your evaluator id>")],
+    select_all=True,
+)
+
+while client.annotation_tasks.get_evaluator_run(
+    task_uuid="<your task id>", job_uuid=run.job_uuid
+).status in ("queued", "in_progress"):
+    time.sleep(5)
+
+agreement = client.annotation_tasks.get_agreement(task_uuid="<your task id>")
+for evaluator in agreement.evaluators:
+    print(evaluator.name, evaluator.current, evaluator.kappa)
+```
+
+See the [Annotation tasks](/sdk/annotation-tasks/list) section of the Python SDK reference.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate annotation-tasks create-evaluator-run \
+  --task-uuid "<your task id>" \
+  --evaluators '[{"evaluator_id": "<your evaluator id>"}]' \
+  --select-all
+
+calibrate annotation-tasks get-evaluator-run \
+  --task-uuid "<your task id>" \
+  --job-uuid "<the job_uuid from the response>"
+
+calibrate annotation-tasks get-agreement --task-uuid "<your task id>"
+```
+
+See [Annotation tasks](/cli/calibrate/annotation-tasks) in the CLI reference.

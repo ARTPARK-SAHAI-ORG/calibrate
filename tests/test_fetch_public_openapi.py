@@ -99,7 +99,7 @@ def test_render_method_page_skips_duplicate_summary_and_signature() -> None:
     )
     page = render_method_page(route, doc)
     body = page.split("---", 2)[2].split("## Usage")[0]
-    assert 'description: "Run tests for an agent as a background job."' in page
+    assert 'description: "Run tests for an agent as a background job"' in page
     assert "client.agent_tests.run(agent_uuid=" not in body
     assert "Run tests for an agent as a background job." not in body
     assert "Extra detail." in page
@@ -127,7 +127,7 @@ def test_render_method_page_escapes_quotes_in_frontmatter() -> None:
     )
     page = render_method_page(route, doc)
     assert 'title: "Update \\"legacy\\" agent"' in page
-    assert 'description: "Rename the agent to \\"production\\"."' in page
+    assert 'description: "Rename the agent to \\"production\\""' in page
 
 
 def test_normalize_preserves_x_code_samples(minimal_spec: dict) -> None:

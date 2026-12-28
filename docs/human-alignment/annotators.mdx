@@ -1,0 +1,125 @@
+---
+title: "Add annotators and see how they label"
+description: "Add the people who label items, and see how they label them"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators.mp4"></video>
+
+An annotator is a person who labels items by hand. An item is one thing to label, such as a conversation, a reply or an audio clip. Annotators do not need a Calibrate account: each one labels through a link you send them. A labelling job is one annotator's set of items, opened from that link. For example, for a math tutor agent for class 6 students, the annotators could be two teachers, Meena and Kabir.
+
+## Add annotators
+
+Add each annotator by name, such as `Meena` and `Kabir`. You can also add one while sending items to annotators.
+
+<Frame><img src="/images/app/human-alignment-annotators.png" alt="The Annotators tab listing Kabir and Meena, each with 1 job, 75% agreement with others and a binary kappa of 0.50" /></Frame>
+
+You can see how many labelling jobs each annotator has, and how often their answers match the other annotators' answers on the same items. See [Human alignment computation](/human-alignment/computation).
+
+## What annotators see in a labelling job
+
+The first time an annotator opens their link, Calibrate explains what the job asks for and offers a short walkthrough.
+
+<Frame><img src="/images/app/human-alignment-annotator-view.png" alt="A completed labelling job for Check tutor replies on item 1 of 4, with Correct picked for its one evaluator" /></Frame>
+
+You can change the welcome annotators see when they open a job. You can also show your workspace's logo and colour on every labelling job. See [Settings](/workspaces/settings).
+
+Annotators can find any item, by its text or by whether they have finished it.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-find-an-item.mp4"></video>
+
+Annotators can read an item's description and details, and view or play any file on it.
+
+## How annotators label an item
+
+Annotators give an answer for each evaluator: one of its two labels for a binary evaluator, such as `Correct` or `Wrong`, or a score on the scale for a rating evaluator.
+
+<Frame>
+  <img src="/images/app/human-alignment-label-item.png" alt="Meena's labelling page on item 1 of 4, with Correct and Wrong not yet picked" />
+</Frame>
+
+They also give the reasoning for each answer when the job asks for it, and any comment about the item. The job is complete once every item is labelled.
+
+## Items that cannot be rated
+
+When an annotator cannot judge an item, for example because the conversation is cut off, they mark it as one that cannot be rated and write why.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-cannot-rate.mp4"></video>
+
+The item counts as finished. That annotator's answers on it are left out of every number Calibrate works out. If they rate the item later, their answers count again.
+
+## How annotators change an answer
+
+Annotators can change an answer on an item they have already labelled.
+
+<Frame>
+  <img src="/images/app/human-alignment-update-answer.png" alt="A finished item on Meena's labelling page, with Correct picked for its one evaluator and the Update button" />
+</Frame>
+
+## Labelling on a phone
+
+Annotators can label on a phone as well as on a laptop.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-annotators-label-on-a-phone.mp4"></video>
+
+## For developers
+
+You can also manage annotators using the API, the Python SDK or the CLI. You need an API key. To create one, see [API keys](/workspaces/api-keys).
+
+### API
+
+```bash
+CALIBRATE_API_KEY="<your API key>"
+
+curl -X POST "https://api.calibrate.artpark.ai/annotators" \
+  -H "X-API-Key: $CALIBRATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Meena"}'
+```
+
+The response holds the new annotator's ID:
+
+```json
+{"uuid": "aae6c2fe-4578-40d5-a3c0-06b8e2f6a2b5", "message": "Annotator created successfully"}
+```
+
+To list your annotators with their jobs and agreement, send `GET /annotators`. See the [Annotators](/api-reference/annotators/create-annotator) section of the API reference.
+
+### Python SDK
+
+Install the library with `pip install calibrate-sdk`.
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+annotator = client.annotators.create(name="Meena")
+print(annotator.uuid_)
+
+for annotator in client.annotators.list():
+    print(annotator.name, annotator.uuid_)
+```
+
+See the [Annotators](/sdk/annotators/list) section of the Python SDK reference.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate annotators create --name "Meena"
+calibrate annotators list
+```
+
+See [Annotators](/cli/calibrate/annotators) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a labelling task" icon="list-check" href="/human-alignment/labelling-tasks">
+    Create the task, add items, and send them to annotators
+  </Card>
+  <Card title="Check how well an evaluator agrees with people" icon="scale-balanced" href="/human-alignment/agreement">
+    Run the evaluator on the labelled items and compare its answers with the annotators
+  </Card>
+</CardGroup>

@@ -1,0 +1,16 @@
+---
+title: "LLM evaluation"
+sidebarTitle: "Overview"
+description: "Check your agent's replies and tool calls, before it goes live and while people use it"
+---
+
+LLM evaluation tells you how well your agent replies and calls tools. An evaluator, which is an LLM judge, reads each reply or tool call and decides whether it meets the criteria you set.
+
+For example, a math tutor agent for class 6 students should help a student reach the answer without telling them the final answer. An evaluator can check that. Tests run the check before the tutor goes live. Once students use the tutor, the same evaluator reads their real conversations. A reply that fails can become a new test, so the mistake is caught if it comes back.
+
+## What LLM evaluation is made of
+
+- [**Choose evaluators**](/llm-evaluation/evaluators): pick the evaluators that judge your agent.
+- [**Evaluate your agent with unit tests**](/llm-evaluation/tests): check replies and tool calls before the agent goes live.
+- [**Benchmark models on latency, cost and accuracy**](/llm-evaluation/compare-models): run the same tests on several LLMs and pick the best one.
+- [**Continuously monitor your agent**](/llm-evaluation/monitoring): evaluate the conversations real users have with your agent.

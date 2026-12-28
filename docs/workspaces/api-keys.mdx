@@ -1,0 +1,72 @@
+---
+title: "API keys"
+description: "Create and manage API keys to authenticate with the Calibrate API"
+---
+
+{/* Generated from docs/templates/reference/api-keys.mdx — do not edit directly. */}
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/reference-api-keys.mp4"></video>
+
+An API key lets you use Calibrate through the API, the Python SDK, the CLI or the [GitHub Action](/reference/github-actions). A workspace can have more than one key.
+
+## Create an API key
+
+Open **API keys** from the workspace name at the top of the sidebar.
+
+<Frame>
+  <img src="/images/app/workspace-settings-menu.png" alt="The workspace menu open under the workspace name, with API keys between Your workspace and Create workspace" />
+</Frame>
+
+Create a key and give it a name, such as `GitHub Action CI`.
+
+<Frame>
+  <img src="/images/app/workspace-settings-api-keys.png" alt="The API keys tab of Your workspace with no keys yet and a Create key button" />
+</Frame>
+
+<Warning>
+  Copy the key straight away. Calibrate shows the whole key only once.
+</Warning>
+
+## Use your API key
+
+Include the key in the `X-API-Key` header with every request:
+
+```bash
+curl https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: your_api_key"
+```
+
+To use the key in the [GitHub Action](/reference/github-actions), store it as a GitHub secret named `CALIBRATE_API_KEY`.
+
+## Manage your keys
+
+Each key shows its name, its first few characters and when it was last used. Revoking a key stops every app or script that uses it straight away.
+
+## Best practices
+
+### Use descriptive names
+
+Name keys after their purpose, such as `GitHub Action CI` or `Staging automation`, so you can tell them apart later.
+
+### Rotate keys regularly
+
+Create a new key, put it in every app or script that uses the old one, then revoke the old one. This matters most for keys that run your tests automatically, such as in a GitHub Action.
+
+### Revoke unused keys
+
+Revoke a key as soon as nothing uses it.
+
+### Store keys as secrets
+
+Never paste an API key into code that you save or share, such as a file in a GitHub repository. Keep it somewhere private, such as a GitHub secret or the place your team keeps passwords.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="API reference" icon="book" href="/api-reference/introduction">
+    Explore the full API documentation
+  </Card>
+  <Card title="GitHub Action" icon="github" href="/reference/github-actions">
+    Run your tests automatically on GitHub with an API key
+  </Card>
+</CardGroup>

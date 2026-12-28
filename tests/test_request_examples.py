@@ -131,7 +131,7 @@ def test_command_key_normalizes() -> None:
 def test_learn_more_markdown() -> None:
     note = learn_more_markdown("agents create")
     assert note == (
-        "For more details, see [Agent connections](/core-concepts/agent-connections)."
+        "For more details, see [Agent connections](/add-agent/connect)."
     )
     # No pointer for operations without a configured link.
     assert learn_more_markdown("tests create") is None

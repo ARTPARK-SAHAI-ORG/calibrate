@@ -1,0 +1,59 @@
+---
+title: "Simulate conversations with your agent"
+sidebarTitle: "Overview"
+description: "Simulate conversations with your agent and evaluate each one"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-simulations-overview.mp4"></video>
+
+A simulation is a set of conversations between a simulated user and your agent. Calibrate evaluates each conversation.
+
+For example, your agent can be a math tutor agent for class 6 students. The simulated user can be Riya, a class 6 student stuck on fractions, who asks the tutor for help with her homework. You then see whether the tutor explained the next step or gave the answer.
+
+## What a simulation is made of
+
+A simulation is made of three parts:
+
+| Part | What it says | Example |
+| --- | --- | --- |
+| [Persona](/simulations/personas) | Who the simulated user is and how they talk | "A class 6 student who is stuck on fractions homework. Gets frustrated quickly and gives short answers" |
+| [Scenario](/simulations/scenarios) | What the simulated user wants from the conversation | "The student needs help adding 1/2 and 1/4 for homework" |
+| [Evaluators](/simulations/evaluators) | One or more LLM judges. Each judge evaluates the agent's performance based on the conversation transcript | "Does the tutor explain the next step instead of giving the final answer?" |
+
+When you run a simulation, Calibrate has one conversation for every persona and scenario pair. Two personas and two scenarios give four conversations.
+
+When every conversation is over, the run shows one overall score for each evaluator. A [binary evaluator](/evaluators/overview#binary) shows the share of conversations that passed, such as 75%. A [rating evaluator](/evaluators/overview#rating) shows the average rating, such as 4.2/5.
+
+## Text simulations
+
+The simulated user chats with your agent over text. See [Run text simulations](/simulations/run-text).
+
+## Voice simulations
+
+The simulated user and your agent speak to each other. See [Run voice simulations](/simulations/run-voice).
+
+## Settings
+
+| Setting | Where to find it | What it does | Default |
+| --- | --- | --- | --- |
+| [Max assistant turns](/add-agent/build#settings) | The agent's **Settings** tab | The conversation ends automatically after the agent has replied this many times | 10 |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="User personas" icon="user" href="/simulations/personas">
+    Describe who the simulated user is
+  </Card>
+  <Card title="Simulation scenarios" icon="file-lines" href="/simulations/scenarios">
+    Describe what the simulated user wants
+  </Card>
+  <Card title="Evaluating agent quality" icon="check" href="/simulations/evaluators">
+    Choose how each conversation is evaluated
+  </Card>
+  <Card title="Run text simulations" icon="comments" href="/simulations/run-text">
+    Have the simulated user chat with your agent over text
+  </Card>
+  <Card title="Run voice simulations" icon="phone" href="/simulations/run-voice">
+    Have the simulated user and your agent speak to each other
+  </Card>
+</CardGroup>

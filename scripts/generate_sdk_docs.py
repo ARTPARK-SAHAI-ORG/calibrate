@@ -48,6 +48,9 @@ def _split_description(description: str) -> tuple[str, str]:
         return "", ""
     lines = text.splitlines()
     summary = lines[0].strip()
+    # A one-sentence description line ends without a full stop.
+    if summary.endswith(".") and ". " not in summary:
+        summary = summary[:-1]
     body = "\n".join(lines[1:]).strip()
     return summary, body
 

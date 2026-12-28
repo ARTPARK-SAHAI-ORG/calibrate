@@ -1,0 +1,101 @@
+---
+title: "Choose evaluators"
+sidebarTitle: "Choose evaluators"
+description: "Pick the evaluators that judge your agent's tests and production traces"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-evaluators.mp4"></video>
+
+You choose the evaluators that judge each agent. An evaluator is an LLM judge: it reads what the agent did and evaluates it against criteria you set. See [Evaluators (LLM judges)](/evaluators/overview).
+
+Calibrate uses an agent's evaluators in two places:
+
+- [**Evaluate your agent with unit tests**](/llm-evaluation/tests): a new test that checks the reply starts with these evaluators.
+- [**Continuously monitor your agent**](/llm-evaluation/monitoring): Calibrate judges the traces your app sends with these evaluators. A trace is one turn of a real conversation with your agent.
+
+## Add evaluators to the agent
+
+You can add any evaluator in your workspace that suits your kind of agent, conversation or basic. Which types suit each kind is listed in [Evaluators (LLM judges)](/evaluators/overview#types-of-evaluators).
+
+<Frame>
+  <img src="/images/app/agents-evaluators-add.png" alt="The add evaluators window with one evaluator ticked and its prompt shown" />
+</Frame>
+
+You can also create a new evaluator for the agent, or copy one you have and change the copy. Either one is added to the agent. See [Create an evaluator](/evaluators/create).
+
+## Remove evaluators from the agent
+
+You can remove one or more evaluators from this agent. They stay in your workspace and on every other agent that uses them.
+
+<Frame>
+  <img src="/images/app/agents-evaluators-remove.png" alt="The agent's evaluators with one ticked and the remove selected button marked" />
+</Frame>
+
+You can also delete an evaluator from your workspace. This removes it from every agent and everywhere else it is used. A deleted evaluator cannot be brought back.
+
+## For developers
+
+You can also manage an agent's evaluators using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`. An evaluator's ID is the part of its page's address after `/evaluators/`.
+
+### API
+
+Add evaluators to the agent:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents/<agent id>/evaluators \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"evaluator_ids": ["<evaluator id>"]}'
+```
+
+List the agent's evaluators, with their IDs:
+
+```bash
+curl https://api.calibrate.artpark.ai/agents/<agent id>/evaluators \
+  -H "X-API-Key: <your API key>"
+```
+
+See the [Agents](/api-reference/agents/verify-agent-connection) section of the API reference.
+
+### Python SDK
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+client.agents.link_evaluators(
+    agent_uuid="<agent id>",
+    evaluator_ids=["<evaluator id>"],
+)
+
+for evaluator in client.agents.list_evaluators(agent_uuid="<agent id>").items:
+    print(evaluator.uuid_, evaluator.name)
+```
+
+See the [Agents](/sdk/agents/list) section of the Python SDK reference.
+
+### CLI
+
+Give `--evaluator-ids` once for each evaluator:
+
+```bash
+calibrate agents link-evaluators --api-key-auth "<your API key>" \
+  --agent-uuid <agent id> \
+  --evaluator-ids <evaluator id>
+
+calibrate agents list-evaluators --api-key-auth "<your API key>" --agent-uuid <agent id>
+```
+
+See [Link evaluators to agent](/cli/calibrate/agents#link-evaluators-to-agent) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create an evaluator" icon="scale-balanced" href="/evaluators/create">
+    Write your own evaluator
+  </Card>
+  <Card title="Continuously monitor your agent" icon="chart-line" href="/llm-evaluation/monitoring">
+    Judge production traces with these evaluators
+  </Card>
+</CardGroup>

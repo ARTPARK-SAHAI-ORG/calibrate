@@ -17,75 +17,76 @@
             "group": "Get started",
             "pages": [
               "getting-started/introduction",
-              "getting-started/create-account",
-              "getting-started/quickstart"
+              "getting-started/quickstart",
+              "getting-started/ai-coding-tool"
             ]
           },
           {
-            "group": "Agents",
+            "group": "Set up your agent in Calibrate",
             "pages": [
-              "app/agents/overview",
-              "core-concepts/agents",
-              "core-concepts/agent-connections",
-              "core-concepts/tools",
-              "app/agents/tests",
-              "app/agents/compare-models",
-              "app/agents/monitoring"
+              "add-agent/overview",
+              "add-agent/build",
+              "add-agent/connect",
+              "add-agent/tools",
+              "add-agent/chat-link"
             ]
           },
           {
-            "group": "Evaluators",
+            "group": "Evaluators (LLM judges)",
             "pages": [
-              "app/evaluators/overview",
-              "app/evaluators/create",
-              "app/evaluators/versions"
+              "evaluators/overview",
+              "evaluators/create",
+              "evaluators/versions"
             ]
           },
           {
-            "group": "Human alignment",
+            "group": "LLM evaluation",
             "pages": [
-              "app/human-alignment/overview",
-              "app/human-alignment/labelling-tasks",
-              "app/human-alignment/annotators",
-              "app/human-alignment/agreement",
-              "reference/human-alignment"
+              "llm-evaluation/overview",
+              "llm-evaluation/evaluators",
+              "llm-evaluation/tests",
+              "llm-evaluation/compare-models",
+              "llm-evaluation/monitoring"
             ]
           },
           {
-            "group": "Simulations",
+            "group": "Align LLM judges with humans",
             "pages": [
-              "app/simulations/overview",
-              "core-concepts/personas",
-              "core-concepts/scenarios",
-              "core-concepts/metrics",
-              "quickstart/simulations"
+              "human-alignment/overview",
+              "human-alignment/labelling-tasks",
+              "human-alignment/annotators",
+              "human-alignment/agreement",
+              "human-alignment/computation"
             ]
           },
           {
-            "group": "Speech-to-text",
+            "group": "Simulate conversations with your agent",
             "pages": [
-              "quickstart/speech-to-text",
-              "core-concepts/speech-to-text",
-              "app/speech-to-text/datasets"
+              "simulations/overview",
+              "simulations/personas",
+              "simulations/scenarios",
+              "simulations/evaluators",
+              "simulations/run-text",
+              "simulations/run-voice"
             ]
           },
           {
-            "group": "Text-to-speech",
+            "group": "Voice evaluations",
             "pages": [
-              "quickstart/text-to-speech",
-              "core-concepts/text-to-speech",
-              "app/text-to-speech/datasets"
+              "voice-evaluation/speech-to-text",
+              "voice-evaluation/text-to-speech",
+              "voice-evaluation/voice-simulations"
             ]
           },
           {
-            "group": "Workspaces for Teams",
+            "group": "Workspaces",
             "pages": [
-              "app/workspace-settings/overview",
-              "app/workspace-settings/members",
-              "app/workspace-settings/settings",
-              "reference/byok",
-              "reference/api-keys",
-              "reference/rate-limits"
+              "workspaces/overview",
+              "workspaces/members",
+              "workspaces/settings",
+              "workspaces/byok",
+              "workspaces/api-keys",
+              "workspaces/rate-limits"
             ]
           },
           {
@@ -430,9 +431,14 @@
           "icon": "github"
         },
         {
-          "anchor": "WhatsApp",
+          "anchor": "Community",
           "href": "https://chat.whatsapp.com/JygDNcZ943a3VmZDXYMg5Z",
           "icon": "whatsapp"
+        },
+        {
+          "anchor": "Learning resources",
+          "href": "https://calibrate.artpark.ai/learn",
+          "icon": "graduation-cap"
         },
         {
           "anchor": "Changelog",
@@ -449,7 +455,7 @@
   "navbar": {
     "links": [
       {
-        "label": "Join WhatsApp",
+        "label": "Join the Community",
         "href": "https://chat.whatsapp.com/JygDNcZ943a3VmZDXYMg5Z"
       },
       {
@@ -496,12 +502,192 @@
   },
   "redirects": [
     {
+      "source": "/llm-evaluation/chat-link",
+      "destination": "/add-agent/chat-link"
+    },
+    {
+      "source": "/workspaces/general",
+      "destination": "/workspaces/settings"
+    },
+    {
+      "source": "/app/agents/overview",
+      "destination": "/add-agent/overview"
+    },
+    {
+      "source": "/core-concepts/agents",
+      "destination": "/add-agent/build"
+    },
+    {
+      "source": "/core-concepts/agent-connections",
+      "destination": "/add-agent/connect"
+    },
+    {
+      "source": "/core-concepts/tools",
+      "destination": "/add-agent/tools"
+    },
+    {
+      "source": "/app/evaluators/overview",
+      "destination": "/evaluators/overview"
+    },
+    {
+      "source": "/app/evaluators/create",
+      "destination": "/evaluators/create"
+    },
+    {
+      "source": "/app/evaluators/versions",
+      "destination": "/evaluators/versions"
+    },
+    {
+      "source": "/app/agents/evaluators",
+      "destination": "/llm-evaluation/evaluators"
+    },
+    {
+      "source": "/app/agents/tests",
+      "destination": "/llm-evaluation/tests"
+    },
+    {
+      "source": "/app/agents/compare-models",
+      "destination": "/llm-evaluation/compare-models"
+    },
+    {
+      "source": "/app/agents/monitoring",
+      "destination": "/llm-evaluation/monitoring"
+    },
+    {
+      "source": "/app/agents/chat-link",
+      "destination": "/add-agent/chat-link"
+    },
+    {
+      "source": "/app/human-alignment/overview",
+      "destination": "/human-alignment/overview"
+    },
+    {
+      "source": "/app/human-alignment/labelling-tasks",
+      "destination": "/human-alignment/labelling-tasks"
+    },
+    {
+      "source": "/app/human-alignment/annotators",
+      "destination": "/human-alignment/annotators"
+    },
+    {
+      "source": "/app/human-alignment/agreement",
+      "destination": "/human-alignment/agreement"
+    },
+    {
+      "source": "/reference/human-alignment",
+      "destination": "/human-alignment/computation"
+    },
+    {
+      "source": "/app/simulations/overview",
+      "destination": "/simulations/overview"
+    },
+    {
+      "source": "/core-concepts/personas",
+      "destination": "/simulations/personas"
+    },
+    {
+      "source": "/core-concepts/scenarios",
+      "destination": "/simulations/scenarios"
+    },
+    {
+      "source": "/core-concepts/metrics",
+      "destination": "/simulations/evaluators"
+    },
+    {
+      "source": "/quickstart/simulations",
+      "destination": "/simulations/run-text"
+    },
+    {
+      "source": "/simulations/run",
+      "destination": "/simulations/run-text"
+    },
+    {
+      "source": "/quickstart/speech-to-text",
+      "destination": "/voice-evaluation/speech-to-text"
+    },
+    {
+      "source": "/core-concepts/speech-to-text",
+      "destination": "/voice-evaluation/speech-to-text#metrics"
+    },
+    {
+      "source": "/app/speech-to-text/datasets",
+      "destination": "/voice-evaluation/speech-to-text#dataset"
+    },
+    {
+      "source": "/quickstart/text-to-speech",
+      "destination": "/voice-evaluation/text-to-speech"
+    },
+    {
+      "source": "/core-concepts/text-to-speech",
+      "destination": "/voice-evaluation/text-to-speech#metrics"
+    },
+    {
+      "source": "/app/text-to-speech/datasets",
+      "destination": "/voice-evaluation/text-to-speech#dataset"
+    },
+    {
+      "source": "/speech-to-text/benchmark",
+      "destination": "/voice-evaluation/speech-to-text"
+    },
+    {
+      "source": "/speech-to-text/metrics",
+      "destination": "/voice-evaluation/speech-to-text#metrics"
+    },
+    {
+      "source": "/speech-to-text/datasets",
+      "destination": "/voice-evaluation/speech-to-text#dataset"
+    },
+    {
+      "source": "/text-to-speech/benchmark",
+      "destination": "/voice-evaluation/text-to-speech"
+    },
+    {
+      "source": "/text-to-speech/metrics",
+      "destination": "/voice-evaluation/text-to-speech#metrics"
+    },
+    {
+      "source": "/text-to-speech/datasets",
+      "destination": "/voice-evaluation/text-to-speech#dataset"
+    },
+    {
+      "source": "/app/workspace-settings/overview",
+      "destination": "/workspaces/overview"
+    },
+    {
+      "source": "/app/workspace-settings/members",
+      "destination": "/workspaces/members"
+    },
+    {
+      "source": "/app/workspace-settings/settings",
+      "destination": "/workspaces/settings"
+    },
+    {
+      "source": "/reference/byok",
+      "destination": "/workspaces/byok"
+    },
+    {
+      "source": "/reference/api-keys",
+      "destination": "/workspaces/api-keys"
+    },
+    {
+      "source": "/reference/rate-limits",
+      "destination": "/workspaces/rate-limits"
+    },
+    {
+      "source": "/reference/account",
+      "destination": "/getting-started/introduction"
+    },
+    {
+      "source": "/getting-started/create-account",
+      "destination": "/getting-started/introduction"
+    },
+    {
       "source": "/quickstart/text-to-text",
-      "destination": "/app/agents/tests"
+      "destination": "/llm-evaluation/tests"
     },
     {
       "source": "/app/agents/run-tests",
-      "destination": "/app/agents/tests#run-unit-tests"
+      "destination": "/llm-evaluation/tests#run-unit-tests"
     }
   ]
 }

@@ -1,0 +1,128 @@
+---
+title: "Set up your AI coding tool"
+sidebarTitle: "Set up your AI coding tool"
+description: "Let Claude Code, Codex, Cursor or Antigravity connect your agent, write and run its evals, and improve its evaluators with your experts"
+---
+
+An AI coding tool, such as Claude Code, Codex, Cursor or Antigravity, can do the work in Calibrate for you. You ask in plain words, and it does each step in your workspace.
+
+## Watch it evaluate an agent and improve an evaluator
+
+Claude Code connects an agent, writes its tests, runs them, explains what went wrong and suggests fixes:
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/Vx3oxYKbLVw"
+  title="Convert your AI tool into an AI eval agent"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
+Claude Code finds where an evaluator disagrees with people who know the subject, and changes the evaluator until they agree:
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/AtZMWjER0vQ"
+  title="Automatically aligning LLM judges with human experts"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+></iframe>
+
+## Create an API key
+
+Your AI coding tool reaches your workspace with an API key. See [API keys](/workspaces/api-keys) to create one.
+
+## Install the Calibrate command line tool and sign in
+
+On a Mac or on Linux with [Homebrew](https://brew.sh):
+
+```bash
+brew install dalmia/tap/calibrate
+```
+
+On Windows, download the file for your computer from the [latest release](https://github.com/dalmia/calibrate-cli/releases/latest), unzip it, and put `calibrate.exe` in a folder on your `PATH`.
+
+Then sign in. Paste your API key when it asks for it:
+
+```bash
+calibrate login
+```
+
+## Teach your AI coding tool how to use Calibrate
+
+Run the command for your tool. It installs the Calibrate skills. Each skill teaches your AI coding tool one job in Calibrate, such as running your agent's tests:
+
+<CodeGroup>
+```bash Claude Code
+npx skills add dalmia/calibrate-skills --agent claude-code -g
+```
+
+```bash Codex
+npx skills add dalmia/calibrate-skills --agent codex -g
+```
+
+```bash Cursor
+npx skills add dalmia/calibrate-skills --agent cursor -g
+```
+
+```bash Antigravity
+npx skills add dalmia/calibrate-skills --agent antigravity -g
+```
+</CodeGroup>
+
+`-g` installs the skills for every project on your computer. Close your AI coding tool and open it again so it finds them.
+
+To have it walk you through your first evaluation, from connecting your agent to running its tests, type `/onboard` in your AI coding tool. In Codex, type `$onboard`. See [Guided onboarding](/agents/onboarding).
+
+## What to ask it
+
+The requests below are for a math tutor agent for class 6 students. Write yours in your own words.
+
+### Connect your agent
+
+> Connect my math tutor agent at https://example.org/tutor/chat to Calibrate.
+
+It adds the agent to your workspace and checks that Calibrate can reach it. If your agent has no address Calibrate can call yet, open the AI coding tool in your agent's code and ask it to add one. See [Connect your own agent](/add-agent/connect).
+
+### Write the tests and the evaluators
+
+> Write 20 tests for my agent from these real conversations, and an evaluator that checks the reply does not give away the final answer.
+
+It creates the evaluator, writes each test with the evaluator on it, and adds the tests to the agent. A test is one short conversation and a check on what your agent does next. An evaluator is an LLM judge. It evaluates each reply against criteria you set. See [Evaluate your agent with unit tests](/llm-evaluation/tests) and [Create an evaluator](/evaluators/create).
+
+### Run the tests and find what went wrong
+
+> Run my agent's tests and tell me what to fix.
+
+It runs every test and reads the LLM judge's reasoning for each failed test. It tells you what the failures have in common and what to change in your agent's prompt. Ask it to make the change and run the tests again.
+
+### Send the failed replies to your experts to label
+
+Your experts are the people who know the subject, such as Asha and Ravi, two class 6 math teachers. In Calibrate, each expert is an annotator: a person who labels replies by hand.
+
+> Make a labelling task from the failed replies for Asha and Ravi to label.
+
+It creates a labelling task with the failed replies. A labelling task holds the replies annotators label, and the evaluator they label them against. Your AI coding tool then gives you a link for each annotator. The link opens their labelling job: their own set of replies to label. See [Create a labelling task](/human-alignment/labelling-tasks).
+
+### See where the evaluator and your experts disagree
+
+> Once Asha and Ravi are done, show me where they disagree with the evaluator.
+
+It runs the evaluator on the same replies, and lists each reply where the evaluator and the annotators gave different answers, with the reasoning of each. See [Check how well an evaluator agrees with people](/human-alignment/agreement).
+
+### Improve the evaluator until it agrees with your experts
+
+> Change the evaluator so it agrees with Asha and Ravi.
+
+Calibrate keeps track of the changes to an evaluator as versions. Your AI coding tool writes a new version with a changed prompt, makes it the one in use, and runs it on the same replies. It repeats this until the evaluator agrees with Asha and Ravi about as often as they agree with each other. See [Updating an evaluator](/evaluators/versions).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Agent skills" icon="graduation-cap" href="/agents/skills">
+    Every skill and what it does
+  </Card>
+  <Card title="MCP server" icon="plug" href="/mcp/installation">
+    Let your AI coding tool use Calibrate through MCP
+  </Card>
+</CardGroup>

@@ -1,0 +1,217 @@
+---
+title: "Evaluate text-to-speech models"
+sidebarTitle: "Text-to-Speech"
+description: "Benchmark different text-to-speech models"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/quickstart-text-to-speech.mp4"></video>
+
+Compare different text-to-speech models on your dataset of text to find the best model.
+
+## Dataset
+
+A dataset is a set of texts for each model to speak.
+
+| Text |
+| --- |
+| बहुत बढ़िया! तुमने सही जवाब दिया। |
+| चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं? |
+| कोई बात नहीं, एक बार फिर कोशिश करो। |
+
+Create a dataset on the **Datasets** tab of **Text-to-Speech**.
+
+<Frame>
+  <img src="/images/app/tts-datasets.png" alt="The Datasets tab of the Text-to-Speech page, listing Tutor replies in Hindi with 3 items" />
+</Frame>
+
+Add each text, and save the dataset.
+
+<Frame>
+  <img src="/images/app/tts-dataset-edit.png" alt="The dataset page for Tutor replies in Hindi, with three saved rows and an empty fourth row" />
+</Frame>
+
+<Accordion title="Upload many texts at once" icon="file-csv">
+  Upload a CSV file with one column named `text`:
+
+  ```csv
+  text
+  बहुत बढ़िया! तुमने सही जवाब दिया।
+  चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं?
+  कोई बात नहीं, एक बार फिर कोशिश करो।
+  ```
+
+  You can download a sample CSV file in the right shape when you upload.
+</Accordion>
+
+## Metrics
+
+| Metric | What it measures | Better |
+| --- | --- | --- |
+| Pronunciation | An evaluator listens to each audio clip and checks that the words match the text and are clear | Higher pass rate |
+| Latency | The time until the first part of the audio arrives (TTFB), in seconds, as the median across all texts | Lower |
+
+Every evaluation starts with the Pronunciation evaluator. Add custom evaluators to check other things, such as how natural the voice sounds. See [Create an evaluator](/evaluators/create).
+
+## Run an evaluation
+
+Start a new evaluation on the **Text-to-Speech** page.
+
+<Frame>
+  <img src="/images/app/tts-start.png" alt="The Evaluations tab of the Text-to-Speech page, with the New evaluation button at the top right" />
+</Frame>
+
+Pick a dataset.
+
+<Frame>
+  <img src="/images/app/tts-new-evaluation.png" alt="The Dataset tab of a new text-to-speech evaluation" />
+</Frame>
+
+Choose the language and the models to compare.
+
+<Frame>
+  <img src="/images/app/tts-models.png" alt="The Models tab with Hindi chosen as the language and a list of models" />
+</Frame>
+
+Add any custom evaluators.
+
+<Frame>
+  <img src="/images/app/tts-evaluators-tab.png" alt="The Evaluators tab of a new text-to-speech evaluation, with the Pronunciation evaluator added" />
+</Frame>
+
+Start the evaluation.
+
+<Frame>
+  <img src="/images/app/tts-running.png" alt="The results page for Tutor replies in Hindi while it is running" />
+</Frame>
+
+## Find the best model
+
+The leaderboard ranks the models on each metric. In this example, Sarvam passes every text and has the lowest latency.
+
+<Frame>
+  <img src="/images/app/tts-results.png" alt="The Leaderboard tab for Tutor replies in Hindi, comparing Pronunciation and latency for Sarvam, ElevenLabs and Google" />
+</Frame>
+
+You can also listen to each audio clip, export the results, share a link to them, or send them for labelling. See [Create a labelling task](/human-alignment/labelling-tasks).
+
+## For developers
+
+You can also manage text-to-speech datasets using the API, the Python SDK or the CLI. Every request needs an API key from your workspace. See [API keys](/workspaces/api-keys).
+
+### API
+
+Create the dataset:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/datasets \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Tutor replies in Hindi", "dataset_type": "tts"}'
+```
+
+```json
+{
+  "uuid": "683e7ebe-24a5-4c60-84e8-a1c76583d8ed",
+  "name": "Tutor replies in Hindi",
+  "dataset_type": "tts",
+  "item_count": 0,
+  "eval_count": 0,
+  "created_at": "2026-12-28 08:19:08",
+  "updated_at": "2026-12-28 08:19:08"
+}
+```
+
+Use the `uuid` from this answer as `<dataset ID>` in the next two requests. Add one text:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/datasets/<dataset ID>/items/upload \
+  -H "X-API-Key: <your API key>" \
+  -F "text=बहुत बढ़िया! तुमने सही जवाब दिया।"
+```
+
+Read the dataset and its texts:
+
+```bash
+curl https://api.calibrate.artpark.ai/datasets/<dataset ID> \
+  -H "X-API-Key: <your API key>"
+```
+
+```json
+{
+  "uuid": "683e7ebe-24a5-4c60-84e8-a1c76583d8ed",
+  "name": "Tutor replies in Hindi",
+  "dataset_type": "tts",
+  "item_count": 1,
+  "eval_count": 0,
+  "created_at": "2026-12-28 08:19:08",
+  "updated_at": "2026-12-28 08:19:08",
+  "items": [
+    {
+      "uuid": "18e87e64-9b68-4436-bd92-49779075cc8a",
+      "audio_path": null,
+      "text": "बहुत बढ़िया! तुमने सही जवाब दिया।",
+      "order_index": 0,
+      "created_at": "2026-12-28 08:19:08",
+      "updated_at": "2026-12-28 08:19:08"
+    }
+  ]
+}
+```
+
+See the [Datasets](/api-reference/datasets/create-dataset) section of the API reference.
+
+### Python SDK
+
+To install the Python SDK, see the [Python SDK overview](/sdk/overview).
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+dataset = client.datasets.create(
+    name="Tutor replies in Hindi",
+    dataset_type="tts",
+)
+
+client.datasets.upload_item(
+    dataset_id=dataset.uuid_,
+    text="बहुत बढ़िया! तुमने सही जवाब दिया।",
+)
+
+for item in client.datasets.get(dataset_id=dataset.uuid_).items:
+    print(item.text)
+```
+
+See the [Datasets](/sdk/datasets/create) section of the Python SDK reference.
+
+### CLI
+
+To install the CLI, see the [CLI overview](/cli/calibrate/overview).
+
+```bash
+export CALIBRATE_API_KEY_AUTH="<your API key>"
+
+calibrate datasets create --name "Tutor replies in Hindi" --dataset-type tts
+```
+
+Use the `uuid` it prints as `<dataset ID>`:
+
+```bash
+calibrate datasets upload-item --dataset-id <dataset ID> --text "बहुत बढ़िया! तुमने सही जवाब दिया।"
+
+calibrate datasets get --dataset-id <dataset ID>
+```
+
+See [Datasets](/cli/calibrate/datasets) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Speech-to-Text" icon="microphone" href="/voice-evaluation/speech-to-text">
+    Compare speech-to-text models on your own recordings
+  </Card>
+  <Card title="Voice simulations" icon="phone" href="/voice-evaluation/voice-simulations">
+    Have an LLM acting as a user talk to your agent by voice
+  </Card>
+</CardGroup>

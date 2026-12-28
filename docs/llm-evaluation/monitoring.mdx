@@ -1,0 +1,210 @@
+---
+title: "Continuously monitor your agent"
+sidebarTitle: "Continuously monitor your agent"
+description: "See what your agent does with real users and judge it with your evaluators"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-monitoring.mp4"></video>
+
+Tests check your agent before it goes live. Monitoring shows what it does with real users. Your app sends each turn of a real conversation to Calibrate, and Calibrate judges it with the evaluators chosen for the agent.
+
+Each turn your app sends is a trace. A trace holds what the agent was given and what it did: its reply, the tools it called, or both.
+
+This page uses a math tutor agent for class 6 students as the example.
+
+## Send your first trace
+
+Create an API key, or use one you have, then copy the code into your app. The code already holds the agent's ID, and your key if you created or checked one here.
+
+<Frame>
+  <img src="/images/app/agents-monitoring-setup.png" alt="The Getting started steps on the Monitoring tab, with Send your first trace open showing the cURL code and what each value means" />
+</Frame>
+
+Run your app so it sends one trace, then check that it arrived. You can see the code again later in the **Integration guide**.
+
+To send traces using the API, the Python SDK or the CLI, see [For developers](#for-developers).
+
+## Review traces and conversations
+
+You can look at each trace, or at whole conversations made from the traces your app sends with the same conversation ID.
+
+<Frame>
+  <img src="/images/app/agents-monitoring.png" alt="The Conversations view of the Monitoring tab for the math tutor agent, listing four conversations" />
+</Frame>
+
+For each trace, you see what the user said, what the agent did, and each evaluator's verdict. A reply given on the agent's chat link also shows the feedback the user gave on it. See [Chat with your agent](/add-agent/chat-link).
+
+Deleting traces frees room in your workspace, which stores a set number of traces. It cannot be undone. See [Rate limits](/workspaces/rate-limits).
+
+### Find traces
+
+You can search traces by their text, filter them, and sort them by an evaluator's verdict.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-monitoring-find-traces.mp4"></video>
+
+## Judge traces with evaluators
+
+Calibrate judges every trace that arrives with the evaluators chosen for the agent. See [Choose evaluators](/llm-evaluation/evaluators).
+
+You also see each evaluator's average result across your traces, which updates as more traces arrive.
+
+Continuous monitoring is on for a new agent, and you can turn it off at any time.
+
+<Frame>
+  <img src="/images/app/agents-monitoring-scoring.png" alt="The Turn off continuous monitoring window, saying new traces will not be scored" />
+</Frame>
+
+When you turn it off, verdicts already given are kept. Traces that arrive while it is off are not judged, even after you turn it back on.
+
+Replies and tool calls are judged by different evaluators. If the agent calls tools, add an evaluator that checks tool calls, or its tool calls are not checked.
+
+## Choose the values an evaluator uses on traces
+
+Some evaluators have variables, such as the criteria a reply must meet. A test gives each variable its own value. On traces, you pick a part of the trace for each variable, such as the agent's reply, or type a fixed value that is the same for every trace.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-evaluators-configure-for-traces.mp4"></video>
+
+An evaluator judges a trace only when the trace has a value for each of its variables. Your choice applies to traces that arrive after you save it. A trace that arrived before the evaluator had all its values can be judged again, one trace at a time.
+
+## Turn traces into tests
+
+When a real conversation goes wrong, you can keep it as a test and run it each time you change the agent.
+
+Pick the traces, then the evaluators that judge the new tests.
+
+<Frame>
+  <img src="/images/app/agents-traces-to-tests.png" alt="The Traces view with two traces picked, each evaluator's average result, and continuous monitoring on" />
+</Frame>
+
+A trace with only tool calls needs no evaluator. Its test checks that the agent makes the same tool calls.
+
+Pick only traces with a reply, or only traces with tool calls. Calibrate cannot turn a mix of the two into tests at once.
+
+The tests are linked to the agent. See [Evaluate your agent with unit tests](/llm-evaluation/tests).
+
+You can also send traces to people to label by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
+
+## For developers
+
+You can also manage traces using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`. An evaluator's ID is the part of its page's address after `/evaluators/`.
+
+### API
+
+Send one trace:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/traces \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_id": "<agent id>",
+    "conversation_id": "student-42-monday",
+    "input": [{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}],
+    "output": {"response": "Let us do it together. How many quarters make one half?"}
+  }'
+```
+
+| Kind of agent | `input` |
+| --- | --- |
+| **Conversation** | The whole conversation so far: `[{"role": "user", "content": "<the user's message>"}]` |
+| **Basic** | The input as text: `"<the input>"` |
+
+| What the agent did | `output` |
+| --- | --- |
+| Replied | `{"response": "<the reply>"}` |
+| Called tools | `{"tool_calls": [{"tool": "save_progress", "arguments": {"topic": "fractions"}}]}` |
+
+Each trace holds these fields:
+
+| Field | What it holds |
+| --- | --- |
+| `agent_id` | Which agent the trace belongs to |
+| `input` | What the agent was given |
+| `output` | The agent's reply, the tools it called, or both |
+| `conversation_id` (optional) | The same ID for every turn of one conversation. Calibrate uses it to group turns into conversations |
+| `feedback` (optional) | A verdict on the agent's output that you already have: `{"is_correct": false, "comment": "<what was wrong>"}` |
+| `message_id` and `labels` (optional) | Your own ID, and tags you can filter by |
+| `metadata` (optional) | Any other details: `[{"key": "expert_answer", "value": "3/4"}]` |
+
+List the agent's traces:
+
+```bash
+curl "https://api.calibrate.artpark.ai/traces?agent_id=<agent id>" \
+  -H "X-API-Key: <your API key>"
+```
+
+Choose where an evaluator's variables come from on traces. This gives an evaluator's `criteria` variable a fixed value:
+
+```bash
+curl -X PUT https://api.calibrate.artpark.ai/agents/<agent id>/evaluators/<evaluator id>/trace-variables \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"trace_variables": {"criteria": "fixed:The tutor asks the student to try the next step before giving the answer."}}'
+```
+
+| Choice in the app | Value in `trace_variables` |
+| --- | --- |
+| **Fixed value** | `fixed:` and then the value |
+| **Conversation** or **Input** | `input` |
+| **Agent reply** or **Output** | `output.response` |
+| **Tool calls** | `output.tool_calls` |
+| **User feedback comment** | `feedback.comment` |
+| **Labels** | `labels` |
+| **Conversation ID** | `conversation_id` |
+| **Message ID** | `message_id` |
+| **Metadata** | `metadata.` and then the key, such as `metadata.expert_answer` |
+
+See the [Traces](/api-reference/traces/create-trace) and [Agents](/api-reference/agents/verify-agent-connection) sections of the API reference.
+
+### Python SDK
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+client.traces.create(
+    agent_id="<agent id>",
+    conversation_id="student-42-monday",
+    input=[{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}],
+    output={"response": "Let us do it together. How many quarters make one half?"},
+)
+
+traces = client.traces.list(agent_id="<agent id>")
+print(traces.total)
+
+client.agents.update_evaluator_trace_variables(
+    agent_uuid="<agent id>",
+    evaluator_uuid="<evaluator id>",
+    trace_variables={"criteria": "fixed:The tutor asks the student to try the next step before giving the answer."},
+)
+```
+
+See the [Traces](/sdk/traces/list) section of the Python SDK reference.
+
+### CLI
+
+```bash
+calibrate traces create --api-key-auth "<your API key>" \
+  --agent-id <agent id> \
+  --input '[{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}]' \
+  --output-param '{"response": "Let us do it together. How many quarters make one half?"}'
+
+calibrate agents update-evaluator-trace-variables --api-key-auth "<your API key>" \
+  --agent-uuid <agent id> \
+  --evaluator-uuid <evaluator id> \
+  --trace-variables '{"criteria": "fixed:The tutor asks the student to try the next step before giving the answer."}'
+```
+
+See [Traces](/cli/calibrate/traces) and [Agents](/cli/calibrate/agents) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Evaluators (LLM judges)" icon="scale-balanced" href="/evaluators/overview">
+    Learn what an evaluator is and how it judges
+  </Card>
+  <Card title="API keys" icon="key" href="/workspaces/api-keys">
+    Create and manage the keys your app uses
+  </Card>
+</CardGroup>

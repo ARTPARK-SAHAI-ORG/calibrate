@@ -1,0 +1,180 @@
+---
+title: "Build an agent in Calibrate"
+sidebarTitle: "Build an agent in Calibrate"
+description: "Write the system prompt, pick the models, add a knowledge base and set how the conversation runs"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-agents.mp4"></video>
+
+Build your agent in Calibrate when you want to try a prompt and a model without running your own server. This page builds a math tutor agent for class 6 students.
+
+<Tip>
+  Your agent already runs somewhere else? See [Connect your own
+  agent](/add-agent/connect).
+</Tip>
+
+## Create the agent
+
+Create an agent named `Math homework tutor`, with **Build your agent in Calibrate**, then **Conversation**, since the tutor has a conversation with the student.
+
+<Frame>
+  <img src="/images/app/agents-new-agent-kind.png" alt="The New agent window with Conversation picked" />
+</Frame>
+
+## Write the system prompt and pick the models
+
+**System prompt** is where you tell the agent who it is and how to behave. The tutor's prompt is:
+
+```text
+You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words. Reply in the language the student uses (English or Hindi). Never give the final answer straight away: ask the student to try the next step first. If the student is upset, encourage them before continuing.
+```
+
+<Frame>
+  <img src="/images/app/agents-agent-tab.png" alt="The Agent tab of the Math homework tutor, with its system prompt on the left and the three model choices on the right" />
+</Frame>
+
+<Tip>
+  Write down the tone, what the agent should do, and what it must never do. Each
+  rule you write here is something you can test later.
+</Tip>
+
+Pick three models:
+
+- **Speech To Text**: the provider that turns the user's voice into text. The tutor uses Sarvam.
+- **Text To Speech**: the provider that turns the tutor's reply into voice. The tutor uses Sarvam.
+- **LLM**: the model that writes the replies. The tutor uses `openai/gpt-4.1-mini`.
+
+Calibrate uses the speech models only in voice simulations. Tests and text simulations use the LLM alone.
+
+## Add a knowledge base
+
+The knowledge base is information the agent reads together with its system prompt, such as programme details and FAQs. The agent uses it to answer users' questions. For the tutor, this could be the topics each class 6 chapter covers.
+
+<Frame>
+  <img src="/images/app/agents-knowledge-base.png" alt="The Knowledge base tab of the Math homework tutor, with the topics of each class 6 chapter in the box and the character count under it" />
+</Frame>
+
+You can see how many characters you have used. Text over the limit in [Rate limits](/workspaces/rate-limits) cannot be saved.
+
+The agent uses the saved text from its next reply on.
+
+## Settings
+
+<Frame>
+  <img src="/images/app/agents-settings.png" alt="The Settings tab of the Math homework tutor, with the Simulations, Monitoring and Agent chats sections" />
+</Frame>
+
+### Simulations
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Agent speaks first** | Whether the agent starts the conversation. If turned off, the agent waits for the user to send a message first | Off |
+| **Max assistant turns** | The conversation ends automatically after the agent has replied this many times | 10 |
+
+### Monitoring
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Enable continuous monitoring** | Whether Calibrate evaluates every new turn of the agent's real conversations. See [Continuously monitor your agent](/llm-evaluation/monitoring) | On |
+
+### Agent chats
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Messages per day** | How many messages a day the agent's chat link answers. See [Chat with your agent](/add-agent/chat-link) | The workspace's number, 200 unless changed |
+
+## For developers
+
+You can also change your agent using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`.
+
+<Warning>
+  The `config` you send replaces the agent's whole setup. Send every part you
+  want to keep. When you leave out `knowledge_base`, `talk_to_agent` or
+  `traces.scoring`, Calibrate keeps the saved one. To see the current setup,
+  read the agent first with [Get agent](/api-reference/agents/get-agent).
+</Warning>
+
+Each part of `config` matches a place in the app:
+
+| `config` field | Where it is in the app |
+| --- | --- |
+| `system_prompt` | **System prompt** on the **Agent** tab |
+| `llm.model` | **LLM** on the **Agent** tab |
+| `stt.provider` | **Speech To Text** on the **Agent** tab |
+| `tts.provider` | **Text To Speech** on the **Agent** tab |
+| `knowledge_base.text` | The **Knowledge base** tab |
+| `settings.agent_speaks_first` | **Agent speaks first** on the **Settings** tab |
+| `settings.max_assistant_turns` | **Max assistant turns** on the **Settings** tab |
+| `traces.scoring.enabled` | **Enable continuous monitoring** on the **Settings** tab |
+| `talk_to_agent.messages_per_day` | **Messages per day** on the **Settings** tab |
+
+### API
+
+```bash
+curl -X PUT https://api.calibrate.artpark.ai/agents/<agent id> \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "config": {
+      "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
+      "llm": {"model": "openai/gpt-4.1-mini"},
+      "stt": {"provider": "sarvam"},
+      "tts": {"provider": "sarvam"},
+      "knowledge_base": {"text": "Class 6 covers fractions, decimals, ratios and basic geometry."},
+      "settings": {"agent_speaks_first": true, "max_assistant_turns": 50},
+      "talk_to_agent": {"messages_per_day": 100}
+    }
+  }'
+```
+
+See the [Agents](/api-reference/agents/verify-agent-connection) section of the API reference.
+
+### Python SDK
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+client.agents.update(
+    agent_uuid="<agent id>",
+    config={
+        "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
+        "llm": {"model": "openai/gpt-4.1-mini"},
+        "stt": {"provider": "sarvam"},
+        "tts": {"provider": "sarvam"},
+        "knowledge_base": {"text": "Class 6 covers fractions, decimals, ratios and basic geometry."},
+        "settings": {"agent_speaks_first": True, "max_assistant_turns": 50},
+        "talk_to_agent": {"messages_per_day": 100},
+    },
+)
+```
+
+See the [Agents](/sdk/agents/list) section of the Python SDK reference.
+
+### CLI
+
+```bash
+calibrate agents update --api-key-auth "<your API key>" \
+  --agent-uuid <agent id> \
+  --config-param '{"system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}, "stt": {"provider": "sarvam"}, "tts": {"provider": "sarvam"}, "knowledge_base": {"text": "Class 6 covers fractions, decimals, ratios and basic geometry."}, "settings": {"agent_speaks_first": true, "max_assistant_turns": 50}, "talk_to_agent": {"messages_per_day": 100}}'
+```
+
+See [Update agent](/cli/calibrate/agents#update-agent) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Add tools to an agent" icon="wrench" href="/add-agent/tools">
+    Let the tutor save progress and fetch practice questions
+  </Card>
+  <Card title="Evaluate your agent with unit tests" icon="flask" href="/llm-evaluation/tests">
+    Check the tutor's replies and tool calls
+  </Card>
+  <Card title="Benchmark models on latency, cost and accuracy" icon="chart-bar" href="/llm-evaluation/compare-models">
+    Find the best LLM for the tutor
+  </Card>
+  <Card title="Run text simulations" icon="play" href="/simulations/run-text">
+    Have simulated users talk to the tutor
+  </Card>
+</CardGroup>

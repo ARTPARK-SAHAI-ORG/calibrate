@@ -1,0 +1,108 @@
+---
+title: "Add tools to an agent"
+sidebarTitle: "Add tools to an agent"
+description: "Let your agent save details from the conversation or call an outside service"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-tools.mp4"></video>
+
+A tool is something your agent can call during a conversation. You can add tools to every agent:
+
+- [**Build an agent in Calibrate**](/add-agent/build): the agent calls the tools you add.
+- [**Connect your own agent**](/add-agent/connect): your agent's own code decides which tools it calls. Calibrate uses the tools you add to write tests that check which tool your agent called and with what details.
+
+Calibrate has two kinds of tool:
+
+| Kind | What the agent does with it |
+| --- | --- |
+| **Structured output tool** | Pulls set details out of the conversation, in a format you define |
+| **Webhook tool** | Calls a web address on your side to do something or look something up |
+
+This page adds two tools to a math tutor agent for class 6 students:
+
+- `save_progress`, a structured output tool that saves which topic the student practised and whether they solved the question.
+- `get_practice_question`, a webhook tool that fetches one practice question for a topic.
+
+## See your agent's tools
+
+You can add a tool that already exists in your workspace to your agent, or create a new one.
+
+<Frame>
+  <img src="/images/app/agents-tools-tab.png" alt="The Tools tab of the Math homework tutor, listing get_practice_question and save_progress" />
+</Frame>
+
+## Create a structured output tool
+
+Create a structured output tool named `save_progress`, and add one parameter for each detail the agent fills in.
+
+<Frame>
+  <img src="/images/app/agents-add-tool-structured-output.png" alt="The Add structured output tool form" />
+</Frame>
+
+### Configuration
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | What the tool is called | None |
+| **Description** | Tells the LLM when to call the tool and what to pass, such as `Save which topic the student practised and whether they solved the question.` | None |
+
+### Parameters
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Data type** | The kind of value: **String**, **Number**, **Integer**, **Boolean**, **Object** or **Array** | **String** |
+| **Name** | What the detail is called | None |
+| **Required** | Whether the agent must always fill in the detail | On |
+| **Description** | Tells the LLM what the detail means and how to fill it in | None |
+
+The math tutor's two parameters:
+
+| Data type | Name | Description |
+| --- | --- | --- |
+| String | `topic` | The math topic, for example fractions |
+| Boolean | `solved` | True if the student reached the right answer |
+
+## Create a webhook tool
+
+Create a webhook tool named `get_practice_question` that sends a `GET` request to `https://example.org/tutor/practice-question`, with one query parameter, `topic`, a **String** described as `The math topic`.
+
+<Frame>
+  <img src="/images/app/agents-add-tool-webhook.png" alt="The Add webhook tool form with the query parameter topic filled in" />
+</Frame>
+
+### Configuration
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | What the tool is called | None |
+| **Description** | Tells the LLM when to call the tool and what to pass, such as `Fetch one practice question for a topic.` | None |
+| **Method** | How the request is sent: **GET**, **POST**, **PUT**, **PATCH** or **DELETE** | **POST** |
+| **URL** | The web address the tool calls. It must be a public address, not `localhost` or an address inside a private network, because Calibrate calls it from its own server | None |
+| **Response timeout (seconds)** | How long the tool waits for an answer, from 1 to 120 seconds | 20 |
+
+You can also send details with each request. Each parameter has the same settings as a parameter of a [structured output tool](#parameters).
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Headers** | Values sent with every request, such as a key your service checks | None |
+| **Query parameters** | Details the LLM fills in and adds to the URL | None |
+| **Body parameters** | Details the LLM fills in and sends in the body of the request, with a **Description** of the whole body. Only for **POST**, **PUT** and **PATCH** | None |
+
+<Tip>
+  You can also paste a tool written as JSON.
+</Tip>
+
+## Tools every agent you build has
+
+Every agent you build in Calibrate can end the conversation when it decides the conversation is over. This tool is called **End conversation**.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Build an agent in Calibrate" icon="robot" href="/add-agent/build">
+    Write the prompt and pick the models
+  </Card>
+  <Card title="Evaluate your agent with unit tests" icon="flask" href="/llm-evaluation/tests">
+    Check that the agent calls the right tool with the right details
+  </Card>
+</CardGroup>

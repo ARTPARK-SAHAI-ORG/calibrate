@@ -3,13 +3,13 @@ title: "Tools"
 description: "Define the tools for LLM evaluations and simulations via CLI"
 ---
 
-You need to configure the `tools` that your agent uses in production in the config file for running [evaluating your LLM](/cli/text-to-text) and [running simulations](/cli/simulations) via CLI. For a primer on tools, refer to [Tools](/core-concepts/tools).
+You need to configure the `tools` that your agent uses in production in the config file for running [evaluating your LLM](/cli/text-to-text) and [running simulations](/cli/simulations) via CLI. For a primer on tools, refer to [Add tools to an agent](/add-agent/tools).
 
 Each tool has:
 
 | Key           | Type                                 | Description                                                                                                                             |
 | ------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`        | `"structured_output"` or `"webhook"` | Either a [structured output tool](/core-concepts/tools#structured-output-tools) or a [webhook tool](/core-concepts/tools#webhook-tools) |
+| `type`        | `"structured_output"` or `"webhook"` | Either a [structured output tool](/add-agent/tools#create-a-structured-output-tool) or a [webhook tool](/add-agent/tools#create-a-webhook-tool) |
 | `name`        | string                               | Unique identifier for the tool (ideally, an intuitive name that matches its purpose)                                                    |
 | `description` | string                               | Description shown to the LLM (explains the purpose of the tool and when it should be called)                                            |
 | `parameters`  | array                                | Schema of the expected output (required when `type` is `"structured_output"`)                                                           |

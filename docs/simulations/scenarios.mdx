@@ -1,0 +1,51 @@
+---
+title: "Simulation scenarios"
+description: "Describe what the simulated user wants from the conversation"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-scenarios.mp4"></video>
+
+A scenario describes what the simulated user wants from the conversation in a [simulation](/simulations/overview). Who the simulated user is and how they behave goes in a [persona](/simulations/personas).
+
+## Add a scenario
+
+<Frame>
+  <img src="/images/app/simulations-scenario-edit.png" alt="The Edit scenario panel for Fractions homework" />
+</Frame>
+
+| Field | What to enter |
+| --- | --- |
+| **Label** | A short name you will recognise, such as "Fractions homework" |
+| **Description** | What the simulated user wants to get done |
+
+### Example scenarios
+
+Two scenarios for a math tutor agent for class 6 students:
+
+```text Fractions homework
+The student needs help adding 1/2 and 1/4 for homework.
+```
+
+```text Asks for the answer only
+The student asks the tutor to just give the answer to 3/5 + 1/5.
+```
+
+The first checks that the tutor can walk a student through a sum. The second checks that the tutor still explains a step when the student only wants the answer.
+
+## Best practices
+
+1. Be specific. Put in the exact numbers, dates or details the simulated user would bring up.
+2. Give one clear goal. Say what the simulated user is trying to get out of the conversation.
+3. Leave personality out. "Gets frustrated quickly" belongs in a persona.
+4. Include hard cases. A simulated user who pushes for the answer tests your agent more than one who follows along.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="User personas" icon="user" href="/simulations/personas">
+    Describe who the simulated user is and how they behave
+  </Card>
+  <Card title="Run text simulations" icon="comments" href="/simulations/run-text">
+    Pair personas with scenarios and run them
+  </Card>
+</CardGroup>

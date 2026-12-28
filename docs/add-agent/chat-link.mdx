@@ -1,0 +1,91 @@
+---
+title: "Chat with your agent"
+sidebarTitle: "Chat with your agent"
+description: "Share a link anyone can use to chat with your agent and say which replies were good"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-chat-link.mp4"></video>
+
+A chat link is a web page where anyone can chat with your agent, without a Calibrate account. Use it to let people try the agent and say which replies were good or bad.
+
+Each reply the agent gives there is saved as a trace, a record of what the agent was given and what it replied. You can review it with the agent's other traces. See [Continuously monitor your agent](/llm-evaluation/monitoring).
+
+## Share the chat link
+
+Turn on the agent's chat link and send it to the people who should try the agent. You can preview the chat page before you share it.
+
+<Frame>
+  <img src="/images/app/agents-chat-link-share.png" alt="The agent page with the Share chat link and Preview buttons marked" />
+</Frame>
+
+You can share the link from a laptop or desktop, not from a phone.
+
+An agent you connected from your own server must pass its connection check first. See [Connect your own agent](/add-agent/connect#verify-your-connection).
+
+## Make the chat link private
+
+When you make the link private, nobody can chat with the agent from it. Members of your workspace can open it while they are signed in. Anyone else who opens it is told they do not have access to the page.
+
+Sharing it again turns the same link back on.
+
+## Chat with the agent
+
+People type a message and the agent replies. A new chat, or reloading the page, starts again. The replies from earlier chats are kept as traces.
+
+<Frame>
+  <img src="/images/app/agents-chat-page.png" alt="The chat page with a student's question and the tutor's reply" />
+</Frame>
+
+A basic agent, which takes one input and gives one output, answers each message on its own, with no memory of earlier messages.
+
+## Say whether a reply was good
+
+People can mark each reply as good or bad, and add a comment on why.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-chat-link-rate-a-reply.mp4"></video>
+
+Each marked reply shows that feedback with the agent's traces, and you can filter the traces by it. See [Continuously monitor your agent](/llm-evaluation/monitoring#find-traces).
+
+## Turn a reply into a test
+
+Members of your workspace who are signed in can turn a reply into a test, or send it to people to label by hand. See [Continuously monitor your agent](/llm-evaluation/monitoring#turn-traces-into-tests) and [Create a labelling task](/human-alignment/labelling-tasks).
+
+## Settings
+
+You set this in the agent's settings.
+
+<Frame>
+  <img src="/images/app/agents-chat-messages-per-day.png" alt="The agent's settings with Messages per day under Agent chats marked" />
+</Frame>
+
+### Agent chats
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Messages per day** | How many messages a day the agent's chat link answers. It cannot be more than your workspace allows | The workspace's number, 200 unless changed |
+
+To change the workspace's number for every agent, see [Settings](/workspaces/settings#agent-chats).
+
+## When a message cannot be sent
+
+| Message on the chat page | What to do |
+| --- | --- |
+| The agent did not reply. Try again | Send the message again |
+| The message could not be sent. Try again | Send the message again |
+| This agent has reached its limit of messages for today | Wait until midnight UTC, when the count starts again, or raise **Messages per day** |
+| This agent cannot reply right now. Tell the person who shared this link | Your workspace uses its own API keys and has none for the agent's LLM provider. Add one in [Bring your own keys (BYOK)](/workspaces/byok) |
+| This chat is too long. Start a new one | Start a new chat |
+| This chat is not available | The link was made private while the chat was open. Share it again to turn it back on |
+| The agent ended the conversation | Start a new chat |
+| This message is 4,500 characters. Shorten it to 4,000 or fewer to send it | Shorten the message to 4,000 characters or fewer |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Continuously monitor your agent" icon="chart-line" href="/llm-evaluation/monitoring">
+    See the replies and feedback from the chat link
+  </Card>
+  <Card title="Evaluate your agent with unit tests" icon="list-check" href="/llm-evaluation/tests">
+    Run the tests you made from chat replies
+  </Card>
+</CardGroup>

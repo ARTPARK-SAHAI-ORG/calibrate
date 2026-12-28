@@ -1,0 +1,126 @@
+---
+title: "Set up your agent in Calibrate"
+sidebarTitle: "Overview"
+description: "Manage the agents you want to evaluate in Calibrate"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-overview.mp4"></video>
+
+There are two ways to evaluate your agent in Calibrate:
+
+- [**Build it in Calibrate**](/add-agent/build): write its prompt, pick its models and evaluate it, all within Calibrate.
+- [**Connect your existing agent**](/add-agent/connect): connect your agent's API to Calibrate and start evaluating it.
+
+## Conversation or Basic
+
+When you add an agent, you also say what it does:
+
+| Kind | What the agent does |
+| --- | --- |
+| **Conversation** | Has a conversation with a user, over many turns |
+| **Basic** | Takes one input and gives one output |
+
+You cannot change this later. To switch, copy the agent as the other kind.
+
+## For developers
+
+You can also manage agents using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one.
+
+### API
+
+Create an agent built in Calibrate:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Math homework tutor",
+    "type": "agent",
+    "interaction_type": "conversation",
+    "config": {
+      "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
+      "llm": {"model": "openai/gpt-4.1-mini"}
+    }
+  }'
+```
+
+The answer holds the new agent's ID:
+
+```json
+{ "uuid": "0c406ea3-f114-48a3-a5c5-0e59a1f2bb9b", "message": "Agent created successfully" }
+```
+
+| `type` | What it makes |
+| --- | --- |
+| `agent` | An agent built in Calibrate |
+| `connection` | An agent Calibrate calls at your URL. See [Connect your own agent](/add-agent/connect#for-developers). |
+
+| `interaction_type` | What it makes |
+| --- | --- |
+| `conversation` | A **Conversation** agent |
+| `general` | A **Basic** agent |
+
+List the agents in your workspace:
+
+```bash
+curl https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: <your API key>"
+```
+
+See the [Agents](/api-reference/agents/verify-agent-connection) section of the API reference.
+
+### Python SDK
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+agent = client.agents.create(
+    name="Math homework tutor",
+    type="agent",
+    interaction_type="conversation",
+    config={
+        "system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.",
+        "llm": {"model": "openai/gpt-4.1-mini"},
+    },
+)
+print(agent.uuid_)
+
+for agent in client.agents.list().items:
+    print(agent.uuid_, agent.name)
+```
+
+See the [Agents](/sdk/agents/list) section of the Python SDK reference.
+
+### CLI
+
+```bash
+calibrate agents create --api-key-auth "<your API key>" \
+  --name "Math homework tutor" \
+  --type agent \
+  --interaction-type conversation \
+  --config-param '{"system_prompt": "You are a friendly math tutor for class 6 students in India. Explain one step at a time in simple words.", "llm": {"model": "openai/gpt-4.1-mini"}}'
+
+calibrate agents list --api-key-auth "<your API key>"
+```
+
+See [Agents](/cli/calibrate/agents) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Build an agent in Calibrate" icon="flask" href="/add-agent/build">
+    Write the prompt and pick the models
+  </Card>
+  <Card title="Connect your own agent" icon="link" href="/add-agent/connect">
+    Connect the agent you already run so Calibrate can evaluate it
+  </Card>
+  <Card title="Add tools to an agent" icon="wrench" href="/add-agent/tools">
+    Let your agent save details from the conversation or call an outside service
+  </Card>
+  <Card title="Chat with your agent" icon="comments" href="/add-agent/chat-link">
+    Share a link anyone can use to chat with your agent and say which replies were good
+  </Card>
+</CardGroup>

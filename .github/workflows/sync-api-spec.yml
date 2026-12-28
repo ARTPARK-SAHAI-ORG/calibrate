@@ -92,7 +92,7 @@ jobs:
           git add \
             docs/api-reference/openapi.json \
             docs/api-reference/introduction.mdx \
-            docs/reference/api-keys.mdx \
+            docs/workspaces/api-keys.mdx \
             docs/reference/github-actions.mdx \
             docs/sdk \
             docs/cli/calibrate \

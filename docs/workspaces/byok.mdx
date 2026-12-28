@@ -1,0 +1,31 @@
+---
+title: "Bring your own keys (BYOK)"
+description: "Add your own provider API keys to remove the limits on evaluation runs and have them billed to your account"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/reference-byok.mp4"></video>
+
+Which key is used where:
+
+- Calibrate uses your **OpenRouter** key to run every LLM judge for benchmarking LLMs, speech-to-text models and text-to-speech models, and running [simulations](/simulations/overview) on your agent!
+- Calibrate uses your speech provider keys, such as Deepgram or ElevenLabs, for [speech-to-text](/voice-evaluation/speech-to-text) and [text-to-speech](/voice-evaluation/text-to-speech) evaluations and voice simulations.
+
+## Why use your own keys?
+
+### Billing
+
+Each provider bills you directly for what your evaluations use.
+
+### No limits on evaluation runs
+
+With your own keys, most [rate limits](/workspaces/rate-limits) are removed.
+
+## Add a key
+
+Add each provider's API key on the **Bring your own keys (BYOK)** tab of [Your workspace](/workspaces/settings#open-your-workspace). See [Setup](/integrations/setup) for how to get a key from each provider.
+
+## How keys are used
+
+- Once you add any key, every run in your workspace uses only your keys.
+- A run that needs a provider you have not added a key for starts and then fails.
+- If you remove all your keys, runs go back to Calibrate's default keys and their limits.

@@ -1,0 +1,62 @@
+---
+title: "Run text simulations"
+description: "Run simulated end-to-end text conversations with your agent"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/quickstart-simulations.mp4"></video>
+
+In a text simulation, an LLM acts as a user and chats with your agent over text. Every simulated conversation is evaluated using LLM judges reviewing the conversation transcript. This page runs one simulation for a math tutor agent for class 6 students, with two personas and two scenarios.
+
+## Set up the simulation
+
+Create a simulation named `Tutor practice sessions`.
+
+<Frame>
+  <img src="/images/app/simulations-add-simulation.png" alt="The Create your simulation window with the name Tutor practice sessions entered" />
+</Frame>
+
+Choose its agent, personas, scenarios and evaluators, and save it. You can change the setup later.
+
+<Frame>
+  <img src="/images/app/simulations-config.png" alt="The Config tab of Tutor practice sessions with the agent, two personas, two scenarios and two evaluators chosen" />
+</Frame>
+
+<Note>
+  An agent you connect from your own server must pass a connection check
+  before it can run. See [Verify your connection](/add-agent/connect#verify-your-connection).
+</Note>
+
+## Start a simulation run
+
+When you launch a text simulation, Calibrate has one simulated conversation for each persona and scenario pair. Two personas and two scenarios give four conversations.
+
+<Frame>
+  <img src="/images/app/simulations-launch-menu.png" alt="The Launch menu open with Text Simulation and Voice Simulation" />
+</Frame>
+
+## View agent performance
+
+Each evaluator gives an overall score for the agent across all the conversations, and a score for each conversation with the reasoning for the judge's verdict.
+
+<Frame>
+  <img src="/images/app/simulations-text-run.png" alt="A finished text simulation with each evaluator's overall score, and the judge's reasoning open next to the conversation that failed" />
+</Frame>
+
+## Review conversations
+
+Each conversation's transcript shows every turn between the simulated user and your agent.
+
+<Frame>
+  <img src="/images/app/simulations-transcript.png" alt="The transcript of Arjun asking the tutor for 1/2 plus 1/4 and reaching 3/4 himself" />
+</Frame>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Run voice simulations" icon="phone" href="/simulations/run-voice">
+    Have the simulated user and your agent speak to each other
+  </Card>
+  <Card title="User personas" icon="user" href="/simulations/personas#best-practices">
+    Write personas that test your agent well
+  </Card>
+</CardGroup>

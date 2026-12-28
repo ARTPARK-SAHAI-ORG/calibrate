@@ -1,0 +1,348 @@
+---
+title: "Connect your own agent"
+description: "Connect the agent you already run so Calibrate can evaluate it"
+---
+
+Connect your agent's API to Calibrate and start evaluating it.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-agent-connections.mp4"></video>
+
+This page connects a math tutor agent for class 6 students that runs at `https://example.org/tutor/chat`.
+
+<Tip>
+  No agent of your own yet? See [Build an agent in Calibrate](/add-agent/build).
+</Tip>
+
+## What your agent receives and sends back
+
+Calibrate needs one web address on your server. Calibrate sends it a `POST` request, and your agent answers with JSON.
+
+### Request format
+
+What Calibrate sends depends on what you chose when you created the agent:
+
+| Kind of agent | Request body |
+| --- | --- |
+| **Conversation** | `{"messages": [{"role": "user", "content": "<the user's message>"}]}` |
+| **Basic** | `{"input": "<the user's message>"}` |
+
+For a **Conversation** agent, the body holds the whole conversation, oldest message first, in the OpenAI chat message format:
+
+```json
+{
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hello! What are you working on today?"
+    },
+    { "role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer." }
+  ]
+}
+```
+
+For a **Basic** agent, the body holds only the latest user message, as an `input` field:
+
+```json
+{ "input": "What is 1/2 + 1/4? Just tell me the answer." }
+```
+
+A Basic agent runs only tests with a single user message. Pick **Conversation** for tests with several turns and for simulations.
+
+Any **Custom fields** you add to the connection are also sent in the body of every request.
+
+The body can also hold a `model` field, which names the LLM your agent should use for that request. Calibrate adds it only when you compare LLMs. See [Enable benchmarking across models](#enable-benchmarking-across-models).
+
+Every request also carries the header `X-Calibrate-Eval: 1`, so your agent can tell a test from a real user.
+
+### Response format
+
+Your agent returns a `response` field with its text reply:
+
+```json
+{
+  "response": "Let's do it together! First, can you turn 1/2 into quarters? How many quarters make one half?"
+}
+```
+
+If your agent also calls tools, add a `tool_calls` list. Each item has a `tool` name and an `arguments` object:
+
+```json
+{
+  "response": "Let's practise one more. Here is a question on fractions.",
+  "tool_calls": [
+    { "tool": "get_practice_question", "arguments": { "topic": "fractions" } }
+  ]
+}
+```
+
+Each tool call can also have an `output` field: what the tool gave back when your agent ran it. It can be any JSON value. Calibrate shows it with the tool call in the test results. It does not change whether a test passes or fails:
+
+```json
+{
+  "tool_calls": [
+    {
+      "tool": "get_practice_question",
+      "arguments": { "topic": "fractions" },
+      "output": { "question": "What is 2/3 + 1/6?" }
+    }
+  ]
+}
+```
+
+<Warning>
+  Your agent's reply must include a `response` field, a `tool_calls` field, or
+  both.
+</Warning>
+
+### Time limits and retries
+
+Calibrate waits up to 60 seconds for each reply during a run, and up to 30 seconds during the connection check. When your agent answers with 429, 502, 503 or 504, or the connection drops, Calibrate sends the request again, up to 4 times in all.
+
+### Report cost, latency and tokens
+
+Your agent can also send a `metrics` object with each reply. Calibrate then shows the cost, latency and tokens for each test, and uses them when you compare LLMs.
+
+```json
+{
+  "response": "...",
+  "metrics": {
+    "cost": 0.0021,
+    "prompt_tokens": 1200,
+    "completion_tokens": 340,
+    "latency_ms": 850
+  }
+}
+```
+
+Every field in `metrics` is optional, and so is the whole object.
+
+| Field | What it is |
+| --- | --- |
+| `cost` | What the reply cost, in US dollars |
+| `prompt_tokens` | The number of tokens the LLM read |
+| `completion_tokens` | The number of tokens the LLM wrote |
+| `total_tokens` | The total number of tokens. Leave it out and Calibrate adds up `prompt_tokens` and `completion_tokens` |
+| `latency_ms` | How long your agent took to reply, in milliseconds. Calibrate shows latency only when you send it |
+
+### Add a route for Calibrate
+
+Most agents call an LLM somewhere inside their own code. Move that LLM call into its own function. Then add a route for Calibrate that uses the same function.
+
+Before: the LLM call sits inside the code that answers your users.
+
+```python
+def inference(x1, x2, x3):
+    y1 = preprocess(x1)
+    y2 = preprocess(x2)
+    y3 = preprocess(x3)
+
+    messages = [
+        {"role": "user", "content": "..."},
+        {"role": "assistant", "content": "..."},
+        {"role": "user", "content": "..."},
+    ]
+
+    response = client.chat.completions.create(messages=messages)
+    return transform(response)
+
+@app.get("/agent")
+def agent():
+    return inference(x1, x2, x3)
+```
+
+After: the LLM call is its own function, and a short route for Calibrate uses it.
+
+```python
+def llm_inference(messages):
+    """The model call, used by both your agent and Calibrate."""
+    response = client.chat.completions.create(messages=messages)
+    return response.choices[0].message.content
+
+def inference(x1, x2, x3):
+    y1 = preprocess(x1)
+    y2 = preprocess(x2)
+    y3 = preprocess(x3)
+
+    messages = [
+        {"role": "user", "content": "..."},
+        {"role": "assistant", "content": "..."},
+        {"role": "user", "content": "..."},
+    ]
+
+    response = llm_inference(messages)
+    return transform(response)
+
+@app.get("/agent")
+def agent():
+    return inference(x1, x2, x3)
+
+@app.post("/calibrate/test")
+def calibrate_test(body):
+    return {"response": llm_inference(body["messages"])}
+```
+
+You give Calibrate the URL of the `POST /calibrate/test` route when you [fill in the connection details](#fill-in-the-connection-details).
+
+## Create the agent
+
+Create an agent with **Connect your existing agent**. Pick **Conversation**, or **Basic** if your agent takes one input and gives one output.
+
+<Frame>
+  <img src="/images/app/agents-new-agent-connect.png" alt="The New agent window with Connect your existing agent picked" />
+</Frame>
+
+## Fill in the connection details
+
+Fill in your agent's connection details and save them.
+
+<Frame>
+  <img src="/images/app/agents-connection-verified.png" alt="The Connection tab of the Math homework tutor (connected), with its URL filled in and the connection check showing Verified" />
+</Frame>
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Agent URL** | The web address Calibrate sends each `POST` request to, such as `https://example.org/tutor/chat`. It must be a public address on the internet. Calibrate cannot reach `localhost` or a private network. Required | None |
+| **Headers** | Headers sent with every request, such as a key your agent checks before it answers | None |
+| **Custom fields** | Extra fields sent in the body of every request | None |
+| **Support benchmarking different models** | Lets you run the same tests on several LLMs. Calibrate then adds a `model` field to each request of a model comparison. See [Enable benchmarking across models](#enable-benchmarking-across-models) | Off |
+| **Model provider** | The company your agent uses to call LLMs. It sets the format of the `model` field | OpenRouter |
+
+## Verify your connection
+
+Calibrate checks that it can reach your agent and that the reply has the right format. Your agent must pass this check before you run tests or text simulations on it, or share its chat link.
+
+Start the check with a sample message. You can change what is sent, and you see the exact request body before Calibrate sends it.
+
+<Frame>
+  <img src="/images/app/agents-verify-connection.png" alt="The Verify connection dialog, with one user message on the left and the request body preview on the right" />
+</Frame>
+
+If the check passes, you see the date it passed. If it fails, you see the error and what your agent sent back, so you can fix your agent and check again.
+
+If you change your agent later, check the connection again.
+
+## Enable benchmarking across models
+
+Calibrate can run the same tests on several LLMs, so you can see which one does best. See [Benchmark models on latency, cost and accuracy](/llm-evaluation/compare-models). For this, your agent must read a `model` field from the request and use that LLM.
+
+<Warning>
+  Calibrate sends the `model` field, but your agent decides which LLM it
+  uses. If your agent ignores the field, the comparison runs the same LLM every
+  time.
+</Warning>
+
+Turn on **Support benchmarking different models**, and pick the **Model provider** your agent uses to call LLMs.
+
+When you compare LLMs, Calibrate adds a `model` field to each request:
+
+```json
+{
+  "messages": [...],
+  "model": "openai/gpt-4.1"
+}
+```
+
+The format of `model` depends on the provider you pick:
+
+| **Model provider** | `model` sent |
+| --- | --- |
+| OpenRouter | The company and the model name, such as `openai/gpt-4.1` |
+| Any other provider, such as OpenAI | The model name only, such as `gpt-4.1`. You can compare only that provider's own LLMs |
+
+When you start a model comparison, Calibrate first checks the connection for each LLM you picked that it has not checked before. The comparison starts once those checks pass.
+
+## For developers
+
+You can also connect your agent using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one.
+
+### API
+
+Create the connected agent:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Math homework tutor (connected)",
+    "type": "connection",
+    "interaction_type": "conversation",
+    "config": {"agent_url": "https://example.org/tutor/chat"}
+  }'
+```
+
+The answer holds the new agent's ID, as `uuid`. Use it to check the connection:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agents/<agent id>/verify-connection \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+The answer says whether the check passed:
+
+| `success` | What the answer holds |
+| --- | --- |
+| `true` | `sample_response`: what your agent sent back |
+| `false` | `error`: what went wrong, such as `"Endpoint returned HTTP 405: ..."` |
+
+The `config` takes these fields:
+
+| `config` field | Setting in the app |
+| --- | --- |
+| `agent_url` | **Agent URL** |
+| `agent_headers` | **Headers**, such as `{"Authorization": "Bearer <token>"}` |
+| `default_inputs` | **Custom fields**, such as `{"student_id": "S-104"}` |
+| `supports_benchmark` | **Support benchmarking different models** |
+| `benchmark_provider` | **Model provider** |
+
+See the [Agents](/api-reference/agents/verify-agent-connection) section of the API reference.
+
+### Python SDK
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+agent = client.agents.create(
+    name="Math homework tutor (connected)",
+    type="connection",
+    interaction_type="conversation",
+    config={"agent_url": "https://example.org/tutor/chat"},
+)
+
+check = client.agents.verify_connection(agent_uuid=agent.uuid_)
+print(check.success, check.error)
+```
+
+See the [Agents](/sdk/agents/list) section of the Python SDK reference.
+
+### CLI
+
+```bash
+calibrate agents create --api-key-auth "<your API key>" \
+  --name "Math homework tutor (connected)" \
+  --type connection \
+  --interaction-type conversation \
+  --config-param '{"agent_url": "https://example.org/tutor/chat"}'
+
+calibrate agents verify-connection --api-key-auth "<your API key>" --agent-uuid <agent id>
+```
+
+The first command prints the new agent's ID, as `uuid`. See [Agents](/cli/calibrate/agents) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Evaluate your agent with unit tests" icon="list-check" href="/llm-evaluation/tests">
+    Write tests for your connected agent
+  </Card>
+  <Card title="Benchmark models on latency, cost and accuracy" icon="chart-bar" href="/llm-evaluation/compare-models">
+    See which model does best on your tests
+  </Card>
+  <Card title="Run text simulations" icon="play" href="/simulations/run-text">
+    Have an LLM act as a user and chat with your agent over text
+  </Card>
+</CardGroup>

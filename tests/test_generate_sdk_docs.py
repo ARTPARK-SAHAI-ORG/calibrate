@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from generate_sdk_docs import _examples_for_route, render_method_page  # noqa: E402
+from generate_sdk_docs import _examples_for_route, _split_description, render_method_page  # noqa: E402
 from request_examples import NamedExample  # noqa: E402
 from sdk_reference import SdkMethodDoc, SdkRoute  # noqa: E402
 
@@ -84,7 +84,7 @@ def test_examples_section_includes_learn_more_link() -> None:
         NamedExample(key="connect", summary="Connect", description="", value={"name": "b"}),
     ]
     page = render_method_page(_ROUTE, _DOC, examples)
-    assert "[Agent connections](/core-concepts/agent-connections)" in page
+    assert "[Agent connections](/add-agent/connect)" in page
 
 
 def test_hand_written_text_is_added_to_the_end_of_its_page(tmp_path, monkeypatch) -> None:
@@ -101,3 +101,9 @@ def test_hand_written_text_is_added_to_the_end_of_its_page(tmp_path, monkeypatch
     page = (tmp_path / "sdk" / "agents" / "create.mdx").read_text()
     assert page.endswith("tab.\n\n## Extra\n\nHand-written.\n")
     assert "Hand-written" not in (tmp_path / "sdk" / "agents" / "list.mdx").read_text()
+
+
+def test_one_sentence_description_has_no_full_stop():
+    assert _split_description("List the tests linked to an agent.\nMore.")[0] == "List the tests linked to an agent"
+    two = "Link tests to an agent. Tests already linked are skipped."
+    assert _split_description(two)[0] == two

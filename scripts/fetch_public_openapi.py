@@ -28,7 +28,7 @@ TEMPLATED_PAGES = [
     ),
     (
         REPO_ROOT / "docs/templates/reference/api-keys.mdx",
-        REPO_ROOT / "docs/reference/api-keys.mdx",
+        REPO_ROOT / "docs/workspaces/api-keys.mdx",
     ),
     (
         REPO_ROOT / "docs/templates/reference/github-actions.mdx",

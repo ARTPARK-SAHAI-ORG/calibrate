@@ -1,0 +1,24 @@
+---
+title: "Align LLM judges with humans"
+sidebarTitle: "Overview"
+description: "Check whether an LLM judge agrees with people"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-human-alignment-overview.mp4"></video>
+
+An evaluator is an LLM judge. Before you trust how it evaluates your agent, check that it agrees with people who know the subject.
+
+For example, an evaluator named `No Answer Leak` checks whether the replies of a math tutor agent for class 6 students avoid telling the student the final answer. Two teachers label the same replies by hand. Calibrate shows how often the evaluator gives the same answer as the teachers.
+
+## How it works
+
+- [**Create a labelling task**](/human-alignment/labelling-tasks): put together the items to label, such as conversations, replies or audio clips, and the evaluators to label them against.
+- [**Add annotators and see how they label**](/human-alignment/annotators): send the items to annotators, the people who label them by hand.
+- [**Check how well an evaluator agrees with people**](/human-alignment/agreement): run the evaluator on the same items and compare its answers with the annotators'.
+- [**Human alignment computation**](/human-alignment/computation): see how each number is worked out.
+
+## See how well your evaluators agree with people
+
+Calibrate shows how often the annotators agree with each other, and how often each evaluator agrees with them. You can see this across all your labelling tasks or for one task.
+
+<Frame><img src="/images/app/human-alignment-overview.png" alt="The Overview tab of the Human alignment page, showing 75% annotator agreement and 88% evaluator agreement with humans for No Answer Leak" /></Frame>

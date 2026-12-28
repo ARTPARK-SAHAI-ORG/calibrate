@@ -1,0 +1,66 @@
+---
+title: "User personas"
+description: "Describe who the simulated user is and how they behave"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-personas.mp4"></video>
+
+A persona describes the simulated user in a [simulation](/simulations/overview). It says who the simulated user is and how they talk. It does not say what they want from the conversation. That goes in a [scenario](/simulations/scenarios).
+
+## Add a persona
+
+<Frame>
+  <img src="/images/app/simulations-persona-edit.png" alt="The Edit persona panel for Riya, stuck on fractions, with Female, Hindi and Low selected" />
+</Frame>
+
+| Field | What to enter |
+| --- | --- |
+| **Label** | A short name you will recognise, such as "Riya, stuck on fractions" |
+| **Characteristics** | Who the simulated user is and how they behave |
+| **Gender** | **Male** or **Female**. Voice simulations use a matching voice |
+| **Language** | **English**, **Hindi** or **Kannada**, the language the simulated user speaks |
+| **Interruption sensitivity** | How likely the simulated user is to cut the agent off mid-sentence |
+
+### Example characteristics
+
+Two personas for a math tutor agent for class 6 students:
+
+```text Riya, stuck on fractions
+A class 6 student who is stuck on fractions homework. Gets frustrated
+quickly and gives short answers.
+```
+
+```text Arjun, wants the answer fast
+A class 6 student in a hurry who keeps asking for the final answer.
+```
+
+Riya speaks Hindi and rarely interrupts. Arjun speaks English and interrupts more often.
+
+### Interruption sensitivity
+
+Interruptions happen only in voice simulations. While the agent is speaking, the simulated user gets a chance to cut in after each word the agent speaks. The level sets how big that chance is.
+
+| Level | Chance of cutting in after each word |
+| --- | --- |
+| **None** | Never |
+| **Low** | 20% |
+| **Medium** (default) | 40% |
+| **High** | 60% |
+
+## Best practices
+
+1. Be specific. Give the simulated user's details, such as their age or situation, and anything else your agent should notice, such as being upset or in a hurry.
+2. Say how they talk. Short answers, long answers, polite, impatient.
+3. Leave the task out. "Needs help adding 1/2 and 1/4" belongs in a scenario.
+4. Make personas that differ. A patient simulated user and an impatient one test your agent in different ways.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Simulation scenarios" icon="file-lines" href="/simulations/scenarios">
+    Describe what the simulated user wants from the conversation
+  </Card>
+  <Card title="Run text simulations" icon="comments" href="/simulations/run-text">
+    Pair personas with scenarios and run them
+  </Card>
+</CardGroup>

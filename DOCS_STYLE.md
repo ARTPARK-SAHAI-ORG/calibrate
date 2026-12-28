@@ -111,3 +111,119 @@ repeated here, or a link placed before it.
 Cut every sentence about something the reader does not have to do or know.
 "There is nothing to configure", "this does not affect you", "no setup needed".
 If nothing is needed from them, the sentence is not needed either.
+
+## 11. Say what the reader can do, not what the screen looks like
+
+Never walk the reader through the screen. No button, tab or menu names in steps,
+no "click", and no words for parts of the screen: card, table, panel, window,
+row, column, circle. The screenshot shows where things are; the sentence says
+what the reader gets. Name a part of the app only when the reader has to find a
+setting by its name, and then in bold.
+
+Wrong:
+
+> The play button at the start of a row opens its transcript. Each turn can be
+> played, or the whole call with **Hear the full conversation**.
+
+Right:
+
+> You can listen to any turn of the conversation or to the whole audio call.
+
+## 12. One line, then its screenshot
+
+Each step is one short line, followed straight away by the screenshot of that
+step. Never a block of steps followed by a block of pictures. When the thing to
+use is small on the screen, take a picture of just that part and mark it with a
+pink box and arrow, as on the Learning resources page.
+
+## 13. One page, one job
+
+A page covers its main job. A side feature (sharing, deleting, filtering,
+stopping) gets one line at most, or none. An overview stays high level: what the
+thing is and how its parts fit, with each part linked. Caveats such as limits
+belong on the page about them, such as Rate limits, not repeated everywhere.
+
+## 14. Do not repeat another page
+
+When another page already says something, link to it. A "Before you start" list
+that restates the overview, or the same score explanation on three pages, is a
+violation.
+
+## 15. Examples explain themselves
+
+A worked example's own names, such as the math tutor's "Explains step by step",
+appear only on a page that introduces them and says what they check. Everywhere
+else use names that explain themselves, such as "Accuracy", "Empathy" or
+"Concise", or the in-built "Goal Completion" and "Empathy & Tone". A sentence
+that only makes sense after reading another page is a violation.
+
+## 16. Links say where they go
+
+A link to a page uses that page's sidebar name. When a bullet's bold lead names
+the page, the lead is the link: never the lead and then a separate "See ...".
+
+Wrong:
+
+> - **Build it in Calibrate.** Write its prompt and evaluate it. See
+>   [Build an agent in Calibrate](/add-agent/build).
+
+Right:
+
+> - [**Build it in Calibrate**](/add-agent/build): write its prompt and evaluate
+>   it.
+
+A developer section links once to the reference section it needs, such as the
+Datasets section of the API reference, not to each method page.
+
+## 17. Settings go in tables
+
+List settings in a table with **Setting**, **What it does** and **Default**,
+grouped under the same headings the app's own page uses. Never a run of bullets.
+
+## 18. Use the standard term
+
+Use the term the field already uses: LLM (never "AI model"), LLM judge,
+evaluator, binary evaluator, rating evaluator, reference transcript, WER. A
+simulated user is "an LLM acting as a user", never "an AI plays". When a page
+names a metric, say exactly what it measures in a few words: "LLM: time until
+the first word of the reply", not "time to first output".
+
+## 19. Headings and titles
+
+A heading says what the reader gets: "View agent performance", "Review
+conversations", "Start a simulation run". A page's title matches its sidebar
+name. A one-line description has no full stop. A name the reader types goes in
+code style: a simulation named `Tutor practice sessions`.
+
+## 20. Every page stands alone
+
+A reader lands on one page from a search. Nothing on it may lean on another
+page: no example agent, evaluator or name that this page does not introduce, no
+"the tutor", no label that only exists in the app ("Kind in the app"), no
+in-built evaluator named as if the reader knows it. When an example is needed,
+describe it on the spot, such as "a math tutor agent for class 6 students".
+
+## 21. Say the broad thing
+
+State what the reader can do, not the narrow list of calls or fields that do
+it today: "You can also manage evaluators using the API, the Python SDK or the
+CLI", not "You can create evaluators and list them". A line about one parameter
+of one call belongs beside that call, never above a section that covers all of
+them.
+
+## 22. The exact word, once
+
+Use the plain, exact word and do not repeat one verb line after line: an
+evaluator evaluates; a simulated user chats with your agent over text; a metric
+is "time until the first word of the reply", not "time to first output". No
+vague nouns such as output, thing, item of work, when a precise one exists.
+
+## 23. Introduce before use
+
+Say a thing exists before the page relies on it: the types of evaluator come
+before where each type lives; what an evaluator is comes before its scales.
+
+## 24. Apply a correction everywhere
+
+When one line is corrected, find every other line on the page, and on every
+other page, that breaks the same rule, and fix them in the same change.

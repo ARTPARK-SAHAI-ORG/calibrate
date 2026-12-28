@@ -23,7 +23,7 @@ class TestIsChecked:
             "docs/sdk/agents/create.mdx",
             "docs/mcp/tools.mdx",
             "docs/cli/calibrate/agents.mdx",
-            "docs/reference/api-keys.mdx",
+            "docs/workspaces/api-keys.mdx",
         ):
             assert not is_checked(path), path
 

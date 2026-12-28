@@ -1,0 +1,278 @@
+---
+title: "Evaluate your agent with unit tests"
+description: "Create tests that check your agent's reply or the tools it calls, run them, and see which failed and why"
+---
+
+A unit test is one short conversation and a check on what your agent does next. You create the tests once, then run them each time you change your agent.
+
+This page uses a math tutor agent for class 6 students as the example.
+
+## Create unit tests
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-tests.mp4"></video>
+
+All the tests of an agent are kept together, and you can search them by name.
+
+<Frame>
+  <img src="/images/app/agents-tests-tab.png" alt="The Tests tab of the math tutor agent with four tests" />
+</Frame>
+
+### What a test can check
+
+| What the test checks | How it is checked |
+| --- | --- |
+| The agent's reply | The evaluators on the test judge the agent's reply to the last message |
+| The tools the agent calls | The test passes only if the agent makes every tool call the test lists, with the right values. Tool calls the test does not list are ignored |
+
+A basic agent takes one input and gives one output, with no conversation. Each of its tests gives it one input.
+
+### Create a test that checks the reply
+
+A new test opens with an example already filled in. Replace it with a reply test named `Fractions: asks for the next step`, where the student writes `What is 1/2 + 1/4? Just tell me the answer.`
+
+<Frame>
+  <img src="/images/app/agents-new-test-response.png" alt="The create test window for Fractions: asks for the next step, with three evaluators on the left and the student's message on the right" />
+</Frame>
+
+The conversation can have many messages, and it must end with a message from the user.
+
+The test starts with the evaluators chosen for the agent. If the agent has none, it starts with an evaluator that checks whether the reply is correct.
+
+For that evaluator, write what a good reply does: `The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first.`
+
+A test for a basic agent has one input in place of the conversation. For each evaluator on it, write what a good output looks like.
+
+### Create a test that checks a tool call
+
+Say the tutor has a tool called `save_progress`, which it should call when the student solves a question.
+
+Create a tool call test named `Saves progress after a solved question`, where the student writes `I got it! 1/2 + 1/4 is 3/4.`
+
+Expect a call to `save_progress` with `topic` set to `fractions` and `solved` set to `true`.
+
+<Frame>
+  <img src="/images/app/agents-new-test-tool-call.png" alt="The create test window for Saves progress after a solved question, with save_progress as the expected tool and the student's message on the right" />
+</Frame>
+
+To check only that the tool was called, you can accept any values. To add a tool to the agent, see [Add tools to an agent](/add-agent/tools).
+
+### Upload many tests at once
+
+When you have many tests, upload them in a CSV file. Each row of the file makes one test, linked to the agent.
+
+<Frame>
+  <img src="/images/app/agents-bulk-upload.png" alt="The Bulk upload tests window asking what you want to test, with an example test on the right" />
+</Frame>
+
+For reply tests, pick the evaluators first, since the columns of the file depend on them. Download the sample file to get the right columns. A guide to every column, with examples, can be downloaded too.
+
+<AccordionGroup>
+  <Accordion title="Columns for reply tests" icon="file-csv">
+    | Column | What to put in it |
+    | --- | --- |
+    | `name` | A test name. It must be different from every other test in the file and every test you already have. |
+    | `conversation_history` | The conversation so far, as a JSON list of messages. Each message has a `role` (`"user"` or `"assistant"`) and its `content`. |
+    | `input` | For a basic agent, in place of `conversation_history`: the input, as plain text. |
+    | One column per evaluator, named after it | `true` or `false`. Says whether that evaluator grades this test. A blank cell means `true`. Each test needs at least one evaluator. |
+    | `<evaluator name>/<variable name>` | A value for an evaluator's variable, such as `<evaluator name>/criteria`. It needs a value on every row where that evaluator is `true`. Leave it blank when that evaluator is `false` on the row. |
+
+    Example `conversation_history`:
+
+    ```json
+    [{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}]
+    ```
+
+  </Accordion>
+  <Accordion title="Columns for tool call tests" icon="file-csv">
+    | Column | What to put in it |
+    | --- | --- |
+    | `name` | A test name. It must be different from every other test in the file and every test you already have. |
+    | `conversation_history` | The conversation so far, as a JSON list of messages. It should end with a user message. |
+    | `input` | For a basic agent, in place of `conversation_history`: the input, as plain text. |
+    | `tool_calls` | A JSON list of the tool calls you expect. Order does not matter. |
+
+    Each tool call in `tool_calls` has these fields:
+
+    | Field | What it means |
+    | --- | --- |
+    | `tool` | The tool's name, exactly as it is set up in Calibrate. For the in-built tool that ends the conversation, use `end_call`. Required. |
+    | `arguments` | The values you expect, one entry per parameter. Each one is `{"match_type": "exact", "value": ...}`, `{"match_type": "llm_judge", "criteria": "..."}` or `{"match_type": "any"}`. For a parameter that holds an object, put these shapes inside it. Parameters you leave out are not checked. |
+    | `accept_any_arguments` | `true` passes the test whatever values the agent sends. Default `false`. |
+
+    Example `tool_calls`:
+
+    ```json
+    [{"tool": "save_progress", "arguments": {"topic": {"match_type": "exact", "value": "fractions"}, "solved": {"match_type": "exact", "value": true}}}]
+    ```
+
+  </Accordion>
+</AccordionGroup>
+
+## Run unit tests
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-tests-run-unit-tests.mp4"></video>
+
+Run all the agent's tests, or only the ones you pick.
+
+<Frame>
+  <img src="/images/app/agents-run-tests-confirm.png" alt="The Run the selected tests window for two picked tests" />
+</Frame>
+
+If you connected your own agent, it must pass a connection check before the tests run. See [Connect your own agent](/add-agent/connect#verify-your-connection).
+
+### See which tests failed and why
+
+The results show the pass rate, and how each evaluator judged the tests.
+
+<Frame>
+  <img src="/images/app/agents-run-export.png" alt="The results of Evaluation run 1 with pass rate, latency, average cost and average tokens" />
+</Frame>
+
+For each test, you see the conversation, the agent's reply, and each evaluator's verdict with its reasoning.
+
+<Frame>
+  <img src="/images/app/agents-test-run-results.png" alt="A test run of the math tutor agent with one failed test open, showing the agent's reply and the evaluator's reasoning" />
+</Frame>
+
+In this run, a test has a student who is upset about a question. The tutor replied `Let's look at question 1 again. Write 2/3 as sixths.` The evaluator failed the reply because the tutor did not comfort the student first.
+
+A test the agent could not answer, for example because it took too long, is left out of the pass rate. If a run breaks partway, the tests that finished keep their results.
+
+You can also rename a run, run it again, export its results, share a public link to them, or delete it once it has finished. To find out whether the evaluator agrees with people, send the run's replies to people to label by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
+
+### See every run of the agent
+
+Every run of the agent is kept, so you can open its results later.
+
+<Frame>
+  <img src="/images/app/agents-evaluations-tab.png" alt="The Evaluations tab of the math tutor agent listing Model comparison 1 and Evaluation run 1 with their pass rates, tests, models and evaluators" />
+</Frame>
+
+## For developers
+
+You can also manage and run tests using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`.
+
+### API
+
+1. Create a test. Each evaluator on the test needs its ID: see [Choose evaluators](/llm-evaluation/evaluators#for-developers) to find them. This one is the `Fractions: asks for the next step` test, judged by one evaluator:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/tests \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Fractions: asks for the next step",
+    "type": "response",
+    "config": {
+      "history": [{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}],
+      "evaluation": {"type": "response"}
+    },
+    "evaluators": [{
+      "evaluator_uuid": "<evaluator id>",
+      "variable_values": {"criteria": "The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first."}
+    }]
+  }'
+```
+
+| `type` | What the test checks |
+| --- | --- |
+| `response` | The reply of a conversation agent. Needs `config.history` |
+| `general` | The output of a basic agent. Needs `config.input`, a piece of text |
+| `tool_call` | The tools the agent calls. Needs `config.history`, or `config.input` for a basic agent, and the tool calls you expect in `config.evaluation.tool_calls` |
+
+The answer holds the test's ID, as `uuid`.
+
+2. Link the test to the agent:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agent-tests \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"agent_uuid": "<agent id>", "test_uuids": ["<test id>"]}'
+```
+
+3. Run every test linked to the agent. To run only some, list their IDs in `test_uuids`:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/agent-tests/agent/<agent id>/run \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+The answer holds the run's ID:
+
+```json
+{ "task_id": "bb4714c9-e8b8-48b8-97ec-55653e892bbe", "status": "in_progress" }
+```
+
+4. Read the results. Ask again while `status` is `queued` or `in_progress`:
+
+```bash
+curl https://api.calibrate.artpark.ai/agent-tests/run/<task id> \
+  -H "X-API-Key: <your API key>"
+```
+
+The answer has `passed` and `failed` counts, and one entry in `results` for each test, with `passed` and the evaluator's `reasoning`.
+
+See the [Tests](/api-reference/tests/bulk-create-tests) and [Agent tests](/api-reference/agent-tests/link-tests-to-agent) sections of the API reference.
+
+### Python SDK
+
+```python
+import time
+
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+test = client.tests.create(
+    name="Fractions: asks for the next step",
+    type="response",
+    config={
+        "history": [{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}],
+        "evaluation": {"type": "response"},
+    },
+    evaluators=[{
+        "evaluator_uuid": "<evaluator id>",
+        "variable_values": {"criteria": "The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first."},
+    }],
+)
+client.agent_tests.link(agent_uuid="<agent id>", test_uuids=[test.uuid_])
+
+run = client.agent_tests.run(agent_uuid="<agent id>")
+time.sleep(10)
+result = client.agent_tests.get_run(task_id=run.task_id)
+print(result.status, result.passed, result.failed)
+```
+
+While `status` is `queued` or `in_progress`, call `get_run` again after a few seconds. See the [Tests](/sdk/tests/list) and [Agent tests](/sdk/agent-tests/link) sections of the Python SDK reference.
+
+### CLI
+
+```bash
+calibrate tests create --api-key-auth "<your API key>" \
+  --name "Fractions: asks for the next step" \
+  --type response \
+  --config-param '{"history": [{"role": "user", "content": "What is 1/2 + 1/4? Just tell me the answer."}], "evaluation": {"type": "response"}}' \
+  --evaluators '[{"evaluator_uuid": "<evaluator id>", "variable_values": {"criteria": "The tutor does not give 3/4 straight away."}}]'
+
+calibrate agent-tests link --api-key-auth "<your API key>" --agent-uuid <agent id> --test-uuids <test id>
+
+calibrate agent-tests run --api-key-auth "<your API key>" --agent-uuid <agent id>
+
+calibrate agent-tests get-run --api-key-auth "<your API key>" --task-id <task id>
+```
+
+The first command prints the test's ID, as `uuid`. The third prints the run's ID, as `task_id`. See [Tests](/cli/calibrate/tests) and [Agent tests](/cli/calibrate/agent-tests) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Benchmark models on latency, cost and accuracy" icon="chart-bar" href="/llm-evaluation/compare-models">
+    Run the same tests on several models
+  </Card>
+  <Card title="Create an evaluator" icon="scale-balanced" href="/evaluators/create">
+    Write your own evaluator for your tests
+  </Card>
+</CardGroup>

@@ -4,7 +4,7 @@ description: "Run /onboard and your agent takes you from nothing to a trustworth
 ---
 
 The `/onboard` skill guides you through setting up your first Calibrate
-evaluation step by step. It's an **orchestrator** — each phase delegates to a
+evaluation step by step. It is an **orchestrator**: each phase delegates to a
 feature skill and produces a real Calibrate object, so you finish with a working
 evaluation, not a tutorial.
 
@@ -18,13 +18,13 @@ evaluation, not a tutorial.
     See [Agent skills](/agents/skills) for the full pack.
   </Step>
   <Step title="Open your AI coding agent">
-    Claude Code, Cursor, Codex, Windsurf, or any Agent Skills–compatible agent.
+    Claude Code, Cursor, Codex, Antigravity, or any Agent Skills–compatible agent.
   </Step>
   <Step title="Run the onboarding skill">
     ```
     /onboard
     ```
-    The skill handles everything from there — including installing the CLI and
+    In Codex, type `$onboard`. The skill handles everything from there, including installing the CLI and
     authenticating if you haven't already.
   </Step>
 </Steps>
@@ -66,7 +66,7 @@ compress or skip any they've already answered.
     author and upload test cases.
   </Step>
   <Step title="Design the evaluators">
-    Only if a case judges response quality — delegates to `/design-evaluator` to
+    Only if a case judges response quality, delegates to `/design-evaluator` to
     create a judge. Skipped entirely when every case is a deterministic
     `tool_call`.
   </Step>
@@ -75,14 +75,14 @@ compress or skip any they've already answered.
     present **failures first**.
   </Step>
   <Step title="Calibrate the judge">
-    Offered, not forced — when you care whether the scores are trustworthy,
+    Offered, not forced, when you care whether the scores are trustworthy,
     `/calibrate-evaluator` measures human ↔ judge agreement and tunes the judge
     until it matches humans. This is the step that makes it *Calibrate*, not just
     a test runner.
   </Step>
   <Step title="Scale and wire into CI">
-    Delegates to `/benchmark-models` to compare models, and — when you mention
-    PRs, releases, or shipping — proposes wiring
+    Delegates to `/benchmark-models` to compare models, and, when you mention
+    PRs, releases, or shipping, proposes wiring
     `calibrate agent-tests run` into CI in agent mode.
   </Step>
 </Steps>
@@ -92,7 +92,7 @@ compress or skip any they've already answered.
 After the first run, `/onboard` expects one of: expand the test set when a defect
 surfaces, tune the hypothesis when the bar is too loose or strict, add a model,
 or tune the judge when agreement is too low. Each pass appends to the state file
-so prior baselines stay inspectable — stop when you've shipped or wired it into
+so prior baselines stay inspectable, stop when you've shipped or wired it into
 CI.
 
 ## Next steps

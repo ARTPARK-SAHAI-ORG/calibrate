@@ -1,0 +1,225 @@
+---
+title: "Evaluate speech-to-text models"
+sidebarTitle: "Speech-to-Text"
+description: "Benchmark different speech-to-text models"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/quickstart-speech-to-text.mp4"></video>
+
+Compare different speech-to-text models on your dataset of audio recordings and transcripts to find the best model.
+
+## Dataset
+
+A dataset is a set of audio recordings with their reference transcripts. Each recording is a `.wav` file of at most 10 minutes and 25 MB.
+
+| Recording | Reference transcript |
+| --- | --- |
+| `question_1.wav` | मुझे भिन्न समझ नहीं आते |
+| `question_2.wav` | आधा और एक चौथाई जोड़ो |
+| `question_3.wav` | तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा |
+
+Create a dataset on the **Datasets** tab of **Speech-to-Text**.
+
+<Frame>
+  <img src="/images/app/stt-datasets.png" alt="The Datasets tab of the Speech-to-Text page, listing Tutor questions in Hindi with 3 items" />
+</Frame>
+
+Add each recording with its reference transcript, and save the dataset.
+
+<Frame>
+  <img src="/images/app/stt-dataset-edit.png" alt="The dataset page for Tutor questions in Hindi, with three saved rows and an empty fourth row" />
+</Frame>
+
+<Accordion title="Upload many recordings at once" icon="file-zipper">
+  Upload a ZIP file with an `audios` folder of `.wav` files and a `data.csv` file:
+
+  ```csv
+  audio_file,text
+  question_1.wav,मुझे भिन्न समझ नहीं आते
+  question_2.wav,आधा और एक चौथाई जोड़ो
+  question_3.wav,तीन बटा पाँच में एक बटा पाँच जोड़ने पर क्या आएगा
+  ```
+
+  You can download a sample ZIP file in the right shape when you upload.
+</Accordion>
+
+## Metrics
+
+Each metric compares the predicted transcript with the reference transcript.
+
+| Metric | What it measures | Better |
+| --- | --- | --- |
+| WER (word error rate) | The share of words that are wrong, missing or added | Lower |
+| CER (character error rate) | The same, counted in characters, which suits Hindi and other Indian languages | Lower |
+| LLM-WER and LLM-CER | WER and CER as judged by an LLM, which treats words that mean the same, such as "1" and "एक", as correct | Lower |
+| Intent Score | Whether the predicted transcript keeps what the user meant | Pass |
+| Entity Score | The share of names, places, dates and numbers the model got right | Higher |
+
+The LLM-based metrics are on by default. Add custom evaluators to check each transcript in other ways. See [Create an evaluator](/evaluators/create).
+
+## Run an evaluation
+
+Start a new evaluation on the **Speech-to-Text** page.
+
+<Frame>
+  <img src="/images/app/stt-start.png" alt="The Evaluations tab of the Speech-to-Text page, with the New evaluation button at the top right" />
+</Frame>
+
+Pick a dataset.
+
+<Frame>
+  <img src="/images/app/stt-new-evaluation.png" alt="The Dataset tab of a new speech-to-text evaluation" />
+</Frame>
+
+Choose the language and the models to compare.
+
+<Frame>
+  <img src="/images/app/stt-models.png" alt="The Models tab with Hindi chosen as the language and a list of models" />
+</Frame>
+
+Add any custom evaluators.
+
+<Frame>
+  <img src="/images/app/stt-evaluators-tab.png" alt="The Evaluators tab of a new speech-to-text evaluation, with the LLM-based metrics switched on" />
+</Frame>
+
+Start the evaluation.
+
+<Frame>
+  <img src="/images/app/stt-running.png" alt="The results page for Tutor questions in Hindi while it is running" />
+</Frame>
+
+## Find the best model
+
+The leaderboard ranks the models on each metric. In this example, Sarvam has the lowest WER.
+
+<Frame>
+  <img src="/images/app/stt-results.png" alt="The Leaderboard tab for Tutor questions in Hindi, comparing WER, CER, LLM-WER and LLM-CER for Sarvam, Deepgram and Google" />
+</Frame>
+
+You can also export the results, share a link to them, or send them for labelling. See [Create a labelling task](/human-alignment/labelling-tasks).
+
+## For developers
+
+You can also manage speech-to-text datasets using the API, the Python SDK or the CLI. Every request needs an API key from your workspace. See [API keys](/workspaces/api-keys).
+
+### API
+
+Create the dataset:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/datasets \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Tutor questions in Hindi", "dataset_type": "stt"}'
+```
+
+```json
+{
+  "uuid": "b6881dd5-ac5a-4e82-8770-8916a62d7f9c",
+  "name": "Tutor questions in Hindi",
+  "dataset_type": "stt",
+  "item_count": 0,
+  "eval_count": 0,
+  "created_at": "2026-12-28 08:19:00",
+  "updated_at": "2026-12-28 08:19:00"
+}
+```
+
+Use the `uuid` from this answer as `<dataset ID>` in the next two requests. Add one recording with its reference transcript:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/datasets/<dataset ID>/items/upload \
+  -H "X-API-Key: <your API key>" \
+  -F "audio=@question_1.wav" \
+  -F "text=मुझे भिन्न समझ नहीं आते"
+```
+
+Read the dataset and its recordings:
+
+```bash
+curl https://api.calibrate.artpark.ai/datasets/<dataset ID> \
+  -H "X-API-Key: <your API key>"
+```
+
+```json
+{
+  "uuid": "b6881dd5-ac5a-4e82-8770-8916a62d7f9c",
+  "name": "Tutor questions in Hindi",
+  "dataset_type": "stt",
+  "item_count": 1,
+  "eval_count": 0,
+  "created_at": "2026-12-28 08:19:00",
+  "updated_at": "2026-12-28 08:19:01",
+  "items": [
+    {
+      "uuid": "7fc1396b-6fb3-4d46-905e-6e5526706a99",
+      "audio_path": "<address of the recording>",
+      "text": "मुझे भिन्न समझ नहीं आते",
+      "order_index": 0,
+      "created_at": "2026-12-28 08:19:01",
+      "updated_at": "2026-12-28 08:19:01"
+    }
+  ]
+}
+```
+
+See the [Datasets](/api-reference/datasets/create-dataset) section of the API reference.
+
+### Python SDK
+
+To install the Python SDK, see the [Python SDK overview](/sdk/overview).
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+dataset = client.datasets.create(
+    name="Tutor questions in Hindi",
+    dataset_type="stt",
+)
+
+with open("question_1.wav", "rb") as audio:
+    client.datasets.upload_item(
+        dataset_id=dataset.uuid_,
+        audio=audio,
+        text="मुझे भिन्न समझ नहीं आते",
+    )
+
+for item in client.datasets.get(dataset_id=dataset.uuid_).items:
+    print(item.text)
+```
+
+See the [Datasets](/sdk/datasets/create) section of the Python SDK reference.
+
+### CLI
+
+To install the CLI, see the [CLI overview](/cli/calibrate/overview).
+
+```bash
+export CALIBRATE_API_KEY_AUTH="<your API key>"
+
+calibrate datasets create --name "Tutor questions in Hindi" --dataset-type stt
+```
+
+Use the `uuid` it prints as `<dataset ID>`:
+
+```bash
+calibrate datasets upload-item --dataset-id <dataset ID> --audio question_1.wav --text "मुझे भिन्न समझ नहीं आते"
+
+calibrate datasets get --dataset-id <dataset ID>
+```
+
+See [Datasets](/cli/calibrate/datasets) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Text-to-Speech" icon="volume-high" href="/voice-evaluation/text-to-speech">
+    Compare text-to-speech models on your own texts
+  </Card>
+  <Card title="Voice simulations" icon="phone" href="/voice-evaluation/voice-simulations">
+    Have an LLM acting as a user talk to your agent by voice
+  </Card>
+</CardGroup>

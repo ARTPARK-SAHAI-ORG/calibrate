@@ -175,7 +175,7 @@ def _flag_for(field: str, options: list[Any]) -> str:
 # Kept per-operation so a link only shows where it's relevant — the Examples
 # section itself is generic across any multi-example endpoint.
 LEARN_MORE_LINKS: dict[str, tuple[str, str]] = {
-    "agents create": ("Agent connections", "/core-concepts/agent-connections"),
+    "agents create": ("Agent connections", "/add-agent/connect"),
 }
 
 

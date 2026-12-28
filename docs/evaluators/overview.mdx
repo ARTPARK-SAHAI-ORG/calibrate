@@ -1,0 +1,169 @@
+---
+title: "Evaluators (LLM judges)"
+sidebarTitle: "Overview"
+description: "What an evaluator is, the kinds Calibrate offers, and where you use them"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-overview.mp4"></video>
+
+An evaluator is an LLM judge. It reads an output, such as an agent's reply, a simulated conversation, a speech-to-text model's transcript or a text-to-speech model's audio, and evaluates it against criteria specified by you.
+
+For example, a math tutor agent for class 6 students can have an evaluator called `No Answer Leak`. It checks one thing: does the tutor's reply avoid telling the student the final answer? Each time a test runs, the LLM judge reads the reply, answers that question and writes down why.
+
+## Types of evaluators
+
+There are six types of evaluator, one for each kind of output an LLM judge can evaluate:
+
+| Type | What the LLM judge reads | Where it is used |
+| --- | --- | --- |
+| **Conversation reply** | The conversation so far and the agent's next reply | Tests and monitoring of a [Conversation agent](/add-agent/overview#conversation-or-basic) |
+| **Agent Response** | The input and the agent's output | Tests and monitoring of a [Basic agent](/add-agent/overview#conversation-or-basic) |
+| **Tool call** | The conversation so far or the input, the agent's reply if it gave one, the tool calls it made, and the tool calls expected, if any | Tests and monitoring of both kinds of agent |
+| **Full conversation** | The whole transcript of a simulated conversation | Simulations |
+| **Speech to Text** | The reference transcript and the transcript a speech-to-text model made | Speech-to-Text evaluations |
+| **Text to Speech** | The text and the audio a text-to-speech model made from it | Text-to-Speech evaluations |
+
+## Find your evaluators
+
+Evaluators for agents are under **Evaluators** in the sidebar.
+
+<Frame>
+  <img src="/images/app/evaluators-find-agents.png" alt="The sidebar with Evaluators under Agents marked" />
+</Frame>
+
+The evaluators one agent uses are on the **Evaluators** tab of that agent's page.
+
+<Frame>
+  <img src="/images/app/evaluators-find-agent-tab.png" alt="An agent's page with its Evaluators tab marked" />
+</Frame>
+
+Evaluators for simulations are under **Evaluators** in **Agent simulations**.
+
+<Frame>
+  <img src="/images/app/evaluators-find-simulations.png" alt="The sidebar with Evaluators under Agent simulations marked" />
+</Frame>
+
+Evaluators for speech-to-text are on the **Evaluators** tab of **Speech-to-Text**.
+
+<Frame>
+  <img src="/images/app/evaluators-find-stt.png" alt="The Speech-to-Text page with its Evaluators tab marked" />
+</Frame>
+
+Evaluators for text-to-speech are on the **Evaluators** tab of **Text-to-Speech**.
+
+<Frame>
+  <img src="/images/app/evaluators-find-tts.png" alt="The Text-to-Speech page with its Evaluators tab marked" />
+</Frame>
+
+## Binary and rating evaluators
+
+Each evaluator is a binary evaluator or a rating evaluator.
+
+### Binary
+
+A binary evaluator says whether the output passed or failed the specified criteria, with two labels you set.
+
+| Example criteria | Labels |
+| --- | --- |
+| Does the reply answer the user's question without making anything up? | `Correct` or `Wrong` |
+| Does the agent confirm the date and time before booking an appointment? | `Pass` or `Fail` |
+| Does the transcript keep every number that was said in the recording? | `Yes` or `No` |
+
+### Rating
+
+A rating evaluator rates how well the output meets the specified criteria, on a scale you set, such as 1 to 3, 1 to 5 or 1 to 10.
+
+| Example criteria | Scale |
+| --- | --- |
+| How empathetic is the reply? | 1 is dismissive, 2 is polite, 3 is warm and patient |
+| How easy is the reply to follow for someone new to the topic? | 1 is confusing to 5 is very clear |
+| How natural does the generated speech sound? | 1 is robotic to 10 sounds like a person |
+
+## Where you use evaluators
+
+- [**LLM evaluation**](/llm-evaluation/overview): evaluate your agent's replies in its tests and in production.
+- [**Simulate conversations with your agent**](/simulations/overview): evaluate the agent's performance in each simulated conversation.
+- [**Speech-to-Text**](/voice-evaluation/speech-to-text): evaluate the transcription quality of a speech-to-text model against the reference transcript for an audio recording.
+- [**Text-to-Speech**](/voice-evaluation/text-to-speech): evaluate the quality of the audio a text-to-speech model generates from a text.
+
+## For developers
+
+You can also manage evaluators using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one.
+
+In the API, `evaluator_type` sets the type of an evaluator:
+
+| `evaluator_type` | Type of evaluator |
+| --- | --- |
+| `llm` | **Conversation reply** |
+| `llm-general` | **Agent Response** |
+| `tool-call` | **Tool call** |
+| `conversation` | **Full conversation** |
+| `stt` | **Speech to Text** |
+| `tts` | **Text to Speech** |
+
+### API
+
+```bash
+CALIBRATE_API_KEY="<your API key>"
+
+curl "https://api.calibrate.artpark.ai/evaluators?evaluator_type=llm" \
+  -H "X-API-Key: $CALIBRATE_API_KEY"
+```
+
+The response, cut to the first evaluator and its main fields:
+
+```json
+{
+  "items": [
+    {
+      "uuid": "c4858c24-b776-46d3-8762-47dc3725a4dc",
+      "name": "Encouraging",
+      "evaluator_type": "llm",
+      "output_type": "rating",
+      "live_version": {"uuid": "c4543f81-8591-4eef-9d59-52ecfce255ea", "version_number": 4, "judge_model": "openai/gpt-4.1", "variables": null}
+    }
+  ],
+  "total": 7,
+  "limit": null,
+  "offset": 0
+}
+```
+
+See the [Evaluators](/api-reference/evaluators/create-evaluator) section of the API reference.
+
+### Python SDK
+
+Install the library with `pip install calibrate-sdk`.
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+evaluators = client.evaluators.list(evaluator_type="llm")
+for evaluator in evaluators.items:
+    print(evaluator.name, evaluator.uuid_)
+```
+
+See [List evaluators](/sdk/evaluators/list) in the Python SDK pages.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate evaluators list
+```
+
+See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create an evaluator" icon="plus" href="/evaluators/create">
+    Write a judge prompt and choose binary or rating.
+  </Card>
+  <Card title="Updating an evaluator" icon="code-branch" href="/evaluators/versions">
+    Change the prompt and choose which version is used.
+  </Card>
+</CardGroup>

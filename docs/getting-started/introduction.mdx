@@ -1,9 +1,9 @@
 ---
 title: "Introduction"
-description: "Learn about Calibrate and how to get started."
+description: "Learn about Calibrate and how to get started"
 ---
 
-[Calibrate](https://calibrate.artpark.ai) is an open-source evaluation platform for AI agents, text or voice.
+[Calibrate](https://calibrate.artpark.ai) is an open-source platform that helps non-profits evaluate their AI agents.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -13,82 +13,48 @@ description: "Learn about Calibrate and how to get started."
   allowFullScreen
 ></iframe>
 
-Testing AI agents manually is slow, inconsistent, and doesn't scale. Every agent has to get several things right, turn after turn:
+Checking an AI agent by hand is slow, and two people checking the same agent often judge it differently. An agent has to understand what the user wants, call the right tools and give the right reply, turn after turn, often in more than one language.
 
-- Reasoning about the user's intent against the context and purpose of the conversation
-- Calling the right tools with the right arguments
-- Generating the right response
-- Handling multiple languages and code-switching
+A voice agent also has to hear the user correctly, speak naturally, reply without a long pause, and cope with a user who interrupts it or has a strong accent.
 
-It can be hard to even define what "the right response" means.
+Calibrate lets you evaluate your whole agent, before you deploy it and while people use it.
 
-If you're building a voice agent, there are further challenges on top:
-
-- Transcribing the user's speech accurately and efficiently
-- Producing natural-sounding speech back to the user
-- Detecting when the user has finished speaking or has only paused
-- Handling interruptions while the agent is speaking
-- Keeping the turnaround time low
-- Handling varying accents and dialects
-
-and a lot more.
-
-There is no simple way to evaluate each of these across every provider on your own dataset. Even when individual pieces work well, it is hard to tell whether the agent as a whole will behave in production. This leads to many teams deploying with a lot of uncertainty and risk, and their users having to deal with poor experiences.
-
-Calibrate solves this by letting you evaluate the whole agent, whichever pieces it uses:
-
-- `Text agents (LLMs)`: Evaluate the response quality and tool calling of your LLMs for multi-turn conversations, define custom evaluators, and find the best LLM for your agent
-- `Voice agents (STT & TTS)`: Benchmark speech-to-text and text-to-speech providers (Google, Sarvam, ElevenLabs and more) on your dataset across 10+ indic languages, using metrics optimised for agentic use cases
-- `Simulations`: Simulate realistic conversations using user personas and scenarios to find where your agent fails, including when it is interrupted, before you deploy
-- `Human alignment`: Collect human labels and iteratively align your LLM judges to them, so you can automate monitoring reliably
-
-Calibrate helps you continuously improve your agent, ensure a bug never repeats itself, and deploy with confidence.
+- [**Evaluators (LLM judges)**](/evaluators/overview): an evaluator is an LLM judge. It evaluates your agent's replies and conversations, or a speech provider's transcripts and audio, against criteria you set.
+- [**LLM evaluation**](/llm-evaluation/overview): test your agent's replies and tool calls, find the best LLM for your agent, and evaluate its replies in production.
+- [**Simulate conversations with your agent**](/simulations/overview): an LLM acts as a user and chats with your agent, over text or by voice, so you find where your agent fails before you deploy it.
+- **Voice evaluations**: compare [Speech-to-Text](/voice-evaluation/speech-to-text) and [Text-to-Speech](/voice-evaluation/text-to-speech) providers, such as Google, Sarvam and ElevenLabs, on your own data in more than 10 Indian languages.
+- [**Align LLM judges with humans**](/human-alignment/overview): collect labels from people who know the subject, and change your LLM judges until they agree with those people.
 
 ## Get started
 
 <CardGroup cols={2}>
-  <Card title="Create your account" icon="user-plus" href="/getting-started/create-account">
-    Sign up, confirm your email and join your team's workspace
-  </Card>
   <Card title="Product tour" icon="compass" href="/reference/product-tour">
     Let the app walk you through your first test
   </Card>
   <Card title="Quickstart" icon="play" href="/getting-started/quickstart">
-    Create a maths tutor agent, add one test, run it and read the result
+    Create a math tutor agent, find what it gets wrong, turn that into tests, fix the prompt and see the tests pass
   </Card>
-  <Card title="Agents" icon="robot" href="/app/agents/overview">
-    Build or connect an agent, write tests for it and compare models
+  <Card title="Set up your AI coding tool" icon="wand-magic-sparkles" href="/getting-started/ai-coding-tool">
+    Let Claude Code, Codex, Cursor or Antigravity set up and run your evaluations
   </Card>
-  <Card title="Simulations" icon="comments" href="/app/simulations/overview">
-    Run full conversations between your agent and simulated users
-  </Card>
-  <Card title="Human alignment" icon="users" href="/app/human-alignment/overview">
-    Check that your evaluators agree with the people who know the subject
-  </Card>
-  <Card title="Speech-to-text" icon="microphone" href="/quickstart/speech-to-text">
-    Compare how accurately providers turn your audio into text
-  </Card>
-  <Card title="Text-to-speech" icon="volume-high" href="/quickstart/text-to-speech">
-    Compare how well providers turn your text into speech
+  <Card title="Set up your agent in Calibrate" icon="robot" href="/add-agent/overview">
+    Build your agent in Calibrate or connect the one you already run
   </Card>
 </CardGroup>
 
 ## Learn more
 
 <CardGroup cols={2}>
-  <Card title="AI coding agents" icon="robot" href="/agents/overview">
-    Give your AI coding agent the skills to evaluate on Calibrate
-  </Card>
   <Card title="CLI" icon="terminal" href="/cli/calibrate/overview">
-    Drive the full evaluation loop from your terminal
+    Use Calibrate from your terminal
   </Card>
   <Card title="Python SDK" icon="python" href="/sdk/overview">
-    Script agents, tests, runs, and benchmarks from Python
+    Use Calibrate from your Python code
   </Card>
   <Card title="MCP" icon="server" href="/mcp/overview">
-    Give your coding agent Calibrate tools over MCP
+    Let your AI coding tool use Calibrate through MCP
   </Card>
   <Card title="Integrations" icon="plug" href="/integrations/stt">
-    See all supported providers for different components
+    See every speech-to-text, LLM and text-to-speech provider Calibrate supports
   </Card>
 </CardGroup>

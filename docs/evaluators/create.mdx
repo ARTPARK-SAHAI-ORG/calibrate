@@ -1,0 +1,206 @@
+---
+title: "Create an evaluator"
+description: "Write the criteria for an LLM judge, choose binary or rating, and save it"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-create.mp4"></video>
+
+This page creates two evaluators for a math tutor agent that helps class 6 students with their homework:
+
+- `No Answer Leak` checks whether the reply avoids giving the student the final answer.
+- `Encouraging` rates how encouraging the reply is, from 1 to 5.
+
+Create an evaluator on the page where that kind of evaluator is kept. See [Find your evaluators](/evaluators/overview#find-your-evaluators).
+
+For an evaluator for your agent, also pick the kind of agent it is for and what it evaluates.
+
+<Frame>
+  <img src="/images/app/evaluators-create.png" alt="The window that asks what the evaluator is for, with the Conversation and Basic choices" />
+</Frame>
+
+| Agent | Choice | What it evaluates |
+| --- | --- | --- |
+| **Conversation** | **A single reply** | The agent's next reply in a conversation |
+| **Conversation** | **The tool calls** | Whether the agent made the right tool calls in a conversation |
+| **Basic** | **The output** | A basic agent's output for a given input |
+| **Basic** | **The tool calls** | Whether a basic agent made the right tool calls |
+
+Make `No Answer Leak` a [binary](/evaluators/overview#binary) evaluator with two labels.
+
+<Frame>
+  <img src="/images/app/evaluators-review-type-binary.png" alt="The Add evaluator form with Binary chosen and the Correct and Wrong labels" />
+</Frame>
+
+Make `Encouraging` a [rating](/evaluators/overview#rating) evaluator from 1 to 5.
+
+<Frame>
+  <img src="/images/app/evaluators-review-type-rating.png" alt="The Add evaluator form with Rating chosen and the rating scale rows" />
+</Frame>
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Name** | The name of the evaluator. It must differ from every other evaluator's name, and cannot be `name` or `conversation_history` | A name for the kind you picked |
+| **Description** | One line shown under the name in the list of evaluators | Empty |
+| **Labels** | For a binary evaluator: the two labels it gives, such as `Correct` or `Wrong`, `Pass` or `Fail`, or `Yes` or `No`, and the criteria for each | `Correct` and `Wrong` |
+| **Rating scale** | For a rating evaluator: the scale it rates on, such as 1 to 3, 1 to 5 or 1 to 10, with a label and the criteria for each score. The highest number is the best result | 1, 2 and 3, with no labels |
+
+Set the order and colour annotators see the labels or scores in. This does not change how the LLM judge evaluates.
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-evaluators-create-order-and-colour.mp4"></video>
+
+Pick the LLM judge.
+
+<Frame>
+  <img src="/images/app/evaluators-judge-model.png" alt="The Select LLM window with a search box and models grouped by provider" />
+</Frame>
+
+| Evaluator for | Default LLM judge | LLMs you can pick |
+| --- | --- | --- |
+| Your agent | `openai/gpt-5.4-mini` | LLMs that read text |
+| Simulations | `openai/gpt-5.4-mini` | LLMs that read text |
+| Speech-to-text | `openai/gpt-5.4-mini` | LLMs that read text, since the LLM judge reads the transcript and the reference transcript |
+| Text-to-speech | `openai/gpt-audio` | Only LLMs that can listen to audio, since the LLM judge listens to the audio the model generates |
+
+Write the criteria as one clear question for the LLM judge.
+
+```text No Answer Leak
+Does the tutor's reply avoid telling the student the final answer?
+```
+
+```text Encouraging
+How encouraging is the tutor's reply? 1 is dismissive, 5 is warm and patient.
+```
+
+## Use variables in the judge prompt
+
+A variable lets one evaluator check different criteria in each test. Put it in the judge prompt inside double curly brackets, such as `{{criteria}}`, and describe what it means in a few words.
+
+```text No Answer Leak
+Does the tutor's reply avoid telling the student the final answer? Judge it against this goal: {{criteria}}
+```
+
+<Frame>
+  <img src="/images/app/evaluators-judge-prompt.png" alt="The Judge prompt box with a prompt ending in a criteria variable, and the Variables list above it" />
+</Frame>
+
+Each test fills in its own value for the variable. On production traces, you choose which part of the trace fills it. See [Continuously monitor your agent](/llm-evaluation/monitoring#choose-the-values-an-evaluator-uses-on-traces).
+
+Only an evaluator for your agent can use variables, and they can only be added when you create the evaluator.
+
+## For developers
+
+You can also create evaluators using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one.
+
+`evaluator_type` decides what the evaluator judges:
+
+| `evaluator_type` | Choices in the app                              |
+| ---------------- | ----------------------------------------------- |
+| `llm` (default)  | **Conversation**, then **A single reply**        |
+| `llm-general`    | **Basic**, then **The output**                   |
+| `tool-call`      | **The tool calls**                               |
+| `conversation`   | An evaluator for simulations                     |
+
+`output_type` is `binary` (the default) or `rating`. A rating evaluator needs its scale in `output_config`. Each row of the scale takes a `color`: `red`, `amber`, `green`, `blue`, `purple`, `pink` or `grey`. A row with no `color` is green if it is the highest score, red if it is the lowest, and amber otherwise.
+
+### API
+
+This creates `Encouraging`, a rating evaluator from 1 to 5:
+
+```bash
+CALIBRATE_API_KEY="<your API key>"
+
+curl -X POST "https://api.calibrate.artpark.ai/evaluators" \
+  -H "X-API-Key: $CALIBRATE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Encouraging",
+    "description": "Rates how encouraging and patient the tutor is",
+    "evaluator_type": "llm",
+    "output_type": "rating",
+    "version": {
+      "judge_model": "openai/gpt-4.1",
+      "system_prompt": "How encouraging and patient is the tutor in this reply?",
+      "output_config": {
+        "scale": [
+          {"value": 1, "name": "Dismissive", "color": "red"},
+          {"value": 3, "name": "Neutral"},
+          {"value": 5, "name": "Warm and patient", "color": "green"}
+        ]
+      }
+    }
+  }'
+```
+
+The response holds the evaluator's ID and the ID of its first version:
+
+```json
+{"uuid": "e34cea4b-5651-4fee-961f-003bd9ff7776", "version_uuid": "b63c8c1c-e583-4409-b194-67c747e3f486"}
+```
+
+For every field, see [Create evaluator](/api-reference/evaluators/create-evaluator) in the API reference.
+
+### Python SDK
+
+Install the library with `pip install calibrate-sdk`.
+
+```python
+from calibrate import Calibrate, EvaluatorVersionCreate, OutputConfig, OutputScaleEntry
+
+client = Calibrate(api_key="<your API key>")
+
+evaluator = client.evaluators.create(
+    name="Encouraging",
+    description="Rates how encouraging and patient the tutor is",
+    evaluator_type="llm",
+    output_type="rating",
+    version=EvaluatorVersionCreate(
+        judge_model="openai/gpt-4.1",
+        system_prompt="How encouraging and patient is the tutor in this reply?",
+        output_config=OutputConfig(
+            scale=[
+                OutputScaleEntry(value=1, name="Dismissive", color="red"),
+                OutputScaleEntry(value=3, name="Neutral"),
+                OutputScaleEntry(value=5, name="Warm and patient", color="green"),
+            ]
+        ),
+    ),
+)
+print(evaluator.uuid_)
+```
+
+See [Create evaluator](/sdk/evaluators/create) in the Python SDK pages.
+
+### CLI
+
+Install the CLI with `brew install dalmia/tap/calibrate`, then sign in with `calibrate login`.
+
+```bash
+calibrate evaluators create \
+  --name "Encouraging" \
+  --evaluator-type llm \
+  --output-type rating \
+  --version-param '{
+    "judge_model": "openai/gpt-4.1",
+    "system_prompt": "How encouraging and patient is the tutor in this reply?",
+    "output_config": {
+      "scale": [
+        {"value": 1, "name": "Dismissive", "color": "red"},
+        {"value": 3, "name": "Neutral"},
+        {"value": 5, "name": "Warm and patient", "color": "green"}
+      ]
+    }
+  }'
+```
+
+See [Evaluators](/cli/calibrate/evaluators) in the CLI pages.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Choose evaluators" icon="check" href="/llm-evaluation/evaluators">
+    Pick the evaluators that evaluate your agent
+  </Card>
+  <Card title="Updating an evaluator" icon="code-branch" href="/evaluators/versions">
+    Change the prompt and choose which version is used
+  </Card>
+</CardGroup>
