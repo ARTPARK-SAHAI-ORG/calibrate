@@ -1,16 +1,16 @@
 ---
 title: "Agent skills"
-description: "Install evaluation expertise into your AI coding agent — one command teaches it the full Calibrate loop"
+description: "Install evaluation expertise into your AI coding agent, one command teaches it the full Calibrate loop"
 ---
 
 Agent skills are modular knowledge packages that teach your AI coding agent how
 to evaluate AI agents on Calibrate. They follow the open
 [Agent Skills](https://agentskills.io) standard, so they work with Claude Code,
-Cursor, Codex, Windsurf, and other compatible agents.
+Cursor, Codex, Antigravity, and other compatible agents.
 
 Each skill drives the cloud `calibrate` CLI against Calibrate's public API and
-covers the full loop: connect an agent, build tests, run them, and — Calibrate's
-signature move — **calibrate the LLM judges against human labels** so the
+covers the full loop: connect an agent, build tests, run them, and
+**calibrate the LLM judges against human labels** so the
 automated scores are trustworthy.
 
 ## See the skills in use
@@ -42,7 +42,7 @@ Use Claude Code to find where your LLM judges disagree with your experts and imp
 ## Install
 
 Install every Calibrate skill with one command. Pass `--agent` to target your
-specific coding agent — without it, the command defaults to whichever agent it
+specific coding agent, without it, the command defaults to whichever agent it
 detects, which may not be the one you want:
 
 <CodeGroup>
@@ -54,8 +54,8 @@ npx skills add dalmia/calibrate-skills --agent claude-code -g
 npx skills add dalmia/calibrate-skills --agent cursor -g
 ```
 
-```bash Windsurf
-npx skills add dalmia/calibrate-skills --agent windsurf -g
+```bash Antigravity
+npx skills add dalmia/calibrate-skills --agent antigravity -g
 ```
 
 ```bash Codex
@@ -77,7 +77,7 @@ calibrate login
 ```
 
 <Note>
-  Skills are the knowledge layer — they teach your agent *how* to evaluate. The
+  Skills are the knowledge layer: they teach your agent *how* to evaluate. The
   CLI they drive is the execution layer. See the
   [overview](/agents/overview#how-agents-use-calibrate) for how skills, MCP, and
   the CLI fit together.
@@ -87,7 +87,7 @@ calibrate login
 
 | Layer | What it is | Reach for it when |
 | --- | --- | --- |
-| Skills | Knowledge — how to design and run evaluations | Your agent should decide *what* to test and *how* to judge it |
+| Skills | Knowledge: how to design and run evaluations | Your agent should decide *what* to test and *how* to judge it |
 | MCP server | Native tools inside your editor | You want the agent to call Calibrate operations as tools |
 | CLI | Terminal execution with JSON output | You're scripting evals or wiring them into CI/CD |
 
@@ -115,7 +115,7 @@ orchestrates the whole set.
 
 ## The primitives
 
-Every skill maps to one of Calibrate's five public API resources — deliberately,
+Every skill maps to one of Calibrate's five public API resources, deliberately,
 there is no persona, simulation, trace, dashboard, or report resource.
 
 | Primitive | CLI group | Skills |
@@ -130,11 +130,11 @@ there is no persona, simulation, trace, dashboard, or report resource.
 
 Skills load progressively, so they stay cheap in context:
 
-- **At startup** — only each skill's name and description load (~100 tokens
+- **At startup**: only each skill's name and description load (~100 tokens
   total), enough for your agent to know one exists.
-- **On activation** — the full `SKILL.md` instructions load when a skill is
+- **On activation**: the full `SKILL.md` instructions load when a skill is
   triggered.
-- **On demand** — reference files, assets, and scripts load only when a skill
+- **On demand**: reference files, assets, and scripts load only when a skill
   needs them.
 
 Each skill lives in `skills/<category>/<skill-name>/` with a `SKILL.md`
