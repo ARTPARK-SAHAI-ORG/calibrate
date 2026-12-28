@@ -70,19 +70,11 @@
             ]
           },
           {
-            "group": "Evaluate Speech-to-Text models",
+            "group": "Voice evaluations",
             "pages": [
-              "speech-to-text/benchmark",
-              "speech-to-text/metrics",
-              "speech-to-text/datasets"
-            ]
-          },
-          {
-            "group": "Evaluate Text-to-speech models",
-            "pages": [
-              "text-to-speech/benchmark",
-              "text-to-speech/metrics",
-              "text-to-speech/datasets"
+              "voice-evaluation/speech-to-text",
+              "voice-evaluation/text-to-speech",
+              "voice-evaluation/voice-simulations"
             ]
           },
           {
@@ -597,27 +589,51 @@
     },
     {
       "source": "/quickstart/speech-to-text",
-      "destination": "/speech-to-text/benchmark"
+      "destination": "/voice-evaluation/speech-to-text"
     },
     {
       "source": "/core-concepts/speech-to-text",
-      "destination": "/speech-to-text/metrics"
+      "destination": "/voice-evaluation/speech-to-text#metrics"
     },
     {
       "source": "/app/speech-to-text/datasets",
-      "destination": "/speech-to-text/datasets"
+      "destination": "/voice-evaluation/speech-to-text#dataset"
     },
     {
       "source": "/quickstart/text-to-speech",
-      "destination": "/text-to-speech/benchmark"
+      "destination": "/voice-evaluation/text-to-speech"
     },
     {
       "source": "/core-concepts/text-to-speech",
-      "destination": "/text-to-speech/metrics"
+      "destination": "/voice-evaluation/text-to-speech#metrics"
     },
     {
       "source": "/app/text-to-speech/datasets",
-      "destination": "/text-to-speech/datasets"
+      "destination": "/voice-evaluation/text-to-speech#dataset"
+    },
+    {
+      "source": "/speech-to-text/benchmark",
+      "destination": "/voice-evaluation/speech-to-text"
+    },
+    {
+      "source": "/speech-to-text/metrics",
+      "destination": "/voice-evaluation/speech-to-text#metrics"
+    },
+    {
+      "source": "/speech-to-text/datasets",
+      "destination": "/voice-evaluation/speech-to-text#dataset"
+    },
+    {
+      "source": "/text-to-speech/benchmark",
+      "destination": "/voice-evaluation/text-to-speech"
+    },
+    {
+      "source": "/text-to-speech/metrics",
+      "destination": "/voice-evaluation/text-to-speech#metrics"
+    },
+    {
+      "source": "/text-to-speech/datasets",
+      "destination": "/voice-evaluation/text-to-speech#dataset"
     },
     {
       "source": "/app/workspace-settings/overview",

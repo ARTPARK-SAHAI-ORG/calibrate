@@ -1,0 +1,263 @@
+---
+title: "Evaluate text-to-speech models"
+sidebarTitle: "Text-to-Speech"
+description: "Benchmark different text-to-speech models"
+---
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/quickstart-text-to-speech.mp4"></video>
+
+A text-to-speech model reads your agent's replies aloud. This page compares three models on replies the Math homework tutor gives a class 6 student in Hindi.
+
+## Dataset
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/app-text-to-speech-datasets.mp4"></video>
+
+A dataset is a set of lines of text for the models to read aloud. Each line has a length limit, shown on [Rate limits](/workspaces/rate-limits). A workspace that uses its own provider keys has no length limit. You can run many evaluations on the same dataset.
+
+This example has three replies:
+
+| Reply |
+| --- |
+| बहुत बढ़िया! तुमने सही जवाब दिया। |
+| चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं? |
+| कोई बात नहीं, एक बार फिर कोशिश करो। |
+
+The second reply has fractions written as numbers. It checks whether each model reads "1/4" the way a Hindi speaker would.
+
+To create a dataset:
+
+1. In the sidebar, under **Voice evaluation**, click **Text-to-Speech**, then click the **Datasets** tab.
+2. Click **New dataset**, type a name such as `Tutor replies in Hindi`, and click **Create**.
+3. Type a line of text in the first row.
+4. Click **Add another row** for each other line, then click **Save**.
+
+<Frame>
+  <img src="/images/app/tts-dataset-create.png" alt="The Dataset tab of a new evaluation, with Tutor replies in Hindi typed as the dataset name and the first row filled in" />
+</Frame>
+
+A dataset is also saved when you enter text while starting an evaluation.
+
+<Accordion title="Upload many lines at once" icon="file-csv">
+  In the **Upload CSV** box, click **Choose CSV**. The CSV file has one column named `text`, with one line per row:
+
+  ```csv
+  text
+  बहुत बढ़िया! तुमने सही जवाब दिया।
+  चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं?
+  कोई बात नहीं, एक बार फिर कोशिश करो।
+  ```
+
+  Click **Download sample** to get a CSV file in the right shape.
+</Accordion>
+
+The **Datasets** tab lists your datasets, with how many lines each has and how many evaluations used it.
+
+<Frame>
+  <img src="/images/app/tts-datasets.png" alt="The Datasets tab of the Text-to-Speech page, listing Tutor replies in Hindi with 3 items" />
+</Frame>
+
+Click a dataset to open it. There you can add, change or remove lines and rename the dataset, then click **Save**.
+
+<Frame>
+  <img src="/images/app/tts-dataset-edit.png" alt="The dataset page for Tutor replies in Hindi, with three saved rows, an empty fourth row, a pencil button next to the name and a New evaluation button" />
+</Frame>
+
+To delete a dataset, click the bin button on its row on the **Datasets** tab, then click **Remove**. This cannot be undone.
+
+<Frame>
+  <img src="/images/app/tts-dataset-delete.png" alt="The Delete dataset window, with Cancel and Remove buttons" />
+</Frame>
+
+## Metrics
+
+<video controls className="w-full aspect-video rounded-xl" src="/videos/core-concepts-text-to-speech.mp4"></video>
+
+### Evaluators
+
+An evaluator listens to the recording a model made and judges it against the text it was given. It does not turn the speech back into text first. A run needs at least one evaluator.
+
+Every new evaluation starts with the Pronunciation evaluator. It checks that the spoken words match the text and are clear enough to understand. Each recording gets a pass or a fail, with a short reason.
+
+| Text | What the evaluator heard | Result |
+| --- | --- | --- |
+| बहुत बढ़िया! तुमने सही जवाब दिया। | Every word spoken clearly and correctly | Pass |
+| चलो साथ में करते हैं। 1/2 में कितने 1/4 होते हैं? | "1/4" read out as "one by four", not "एक बटा चार" | Fail |
+
+The leaderboard shows, for each model, the share of recordings that passed. Higher is better.
+
+To score something else, such as how natural the voice sounds, add your own evaluator. See [Create an evaluator](/evaluators/create). The **Evaluators** tab of the **Text-to-Speech** page lists your text-to-speech evaluators, where you can create, copy and delete them. Deleting an evaluator removes it from everywhere it is used and cannot be undone.
+
+### Latency
+
+Latency is the time, in seconds, from asking a model for speech until the first part of the audio arrives. The leaderboard shows it as **Latency (s)**. Each model's number is the middle value across all lines of text. Lower is better. Every run measures it.
+
+Latency matters for a voice agent, because a simulated user waits this long before hearing the tutor start to speak.
+
+## Run an evaluation
+
+1. In the sidebar, under **Voice evaluation**, click **Text-to-Speech**, then click **New evaluation**.
+2. On the **Dataset** tab, enter text as in [Dataset](#dataset), or click **Use existing dataset** and pick one.
+3. On the **Models** tab, pick the **Language**. The list shows only models that support it. Tick the models to compare, such as Sarvam, ElevenLabs and Google for Hindi.
+4. On the **Evaluators** tab, keep the Pronunciation evaluator. To add more, click **Add evaluators**.
+5. Click **Evaluate** at the top of the page.
+
+<Frame>
+  <img src="/images/app/tts-start.png" alt="The Evaluations tab of the Text-to-Speech page, with the New evaluation button at the top right" />
+</Frame>
+
+<Frame>
+  <img src="/images/app/tts-new-evaluation.png" alt="The Dataset tab of a new text-to-speech evaluation, with a row for text and an Upload CSV box" />
+</Frame>
+
+<Frame>
+  <img src="/images/app/tts-models.png" alt="The Models tab with Hindi chosen as the language and a list of models, most marked API key needed" />
+</Frame>
+
+<Frame>
+  <img src="/images/app/tts-evaluators-tab.png" alt="The Evaluators tab of a new text-to-speech evaluation, with the pre-built Pronunciation evaluator added" />
+</Frame>
+
+To start from a dataset, open it and click **New evaluation**. The dataset is already chosen. Save any changes to the dataset first.
+
+If your workspace uses its own provider keys, a model without a key shows **API key needed**. Tick it, paste the key in the field that opens under it, and click **Save**. The key is saved for the whole workspace. See [Bring your own keys (BYOK)](/workspaces/byok).
+
+The results page opens and fills in as each model finishes.
+
+<Frame>
+  <img src="/images/app/tts-running.png" alt="The results page for Tutor replies in Hindi while it is running, with a tick next to each model that has finished" />
+</Frame>
+
+## Read the results
+
+The **Leaderboard** tab puts the models side by side, with a column and a chart for each evaluator and for **Latency (s)**. In this example Sarvam passes every line and starts sending audio first, after 0.32 seconds.
+
+<Frame>
+  <img src="/images/app/tts-results.png" alt="The Leaderboard tab for Tutor replies in Hindi, comparing Pronunciation and latency for Sarvam, ElevenLabs and Google" />
+</Frame>
+
+The **Results** tab shows every line for the model you pick on the left: the **Text**, the **Audio** to play, and a pass or fail from each evaluator. Hover over the info button next to a result to read the reason. The **About** tab explains each score on the page.
+
+### Export, share and delete
+
+- **Export results** downloads a ZIP file with a CSV file of every model's scores, and an `audios` folder with the recording each model made. **Download CSV** on the **Leaderboard** tab downloads the leaderboard table.
+- **Share** makes the results page public, so anyone with the link can see it without a Calibrate account. Click **Copy link** to copy the link, and click **Public** to make the page private again.
+- **Submit for labelling** sends the rows you ticked on the **Results** tab to a labelling task, so people can listen and check them. See [Create a labelling task](/human-alignment/labelling-tasks).
+
+<Frame>
+  <img src="/images/app/tts-share.png" alt="The results page for Tutor replies in Hindi after sharing, with the Public and Copy link buttons at the top" />
+</Frame>
+
+The **Evaluations** tab of the **Text-to-Speech** page lists your evaluations. To delete one, click the bin button on its row. To delete several finished ones, tick them and click **Delete selected**. Deleting an evaluation cannot be undone. The dataset it used is kept.
+
+## For developers
+
+You can create a text-to-speech dataset and read the lines of a dataset from your own code. Lines are added on the dataset page in the app. Every request needs an API key from your workspace. See [API keys](/workspaces/api-keys).
+
+### API
+
+Create the dataset:
+
+```bash
+curl -X POST https://api.calibrate.artpark.ai/datasets \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Tutor replies in Hindi", "dataset_type": "tts"}'
+```
+
+```json
+{
+  "uuid": "683e7ebe-24a5-4c60-84e8-a1c76583d8ed",
+  "name": "Tutor replies in Hindi",
+  "dataset_type": "tts",
+  "item_count": 0,
+  "eval_count": 0,
+  "created_at": "2026-12-28 08:19:08",
+  "updated_at": "2026-12-28 08:19:08"
+}
+```
+
+Read a dataset and its lines. Use the dataset's `uuid` as `<dataset ID>`:
+
+```bash
+curl https://api.calibrate.artpark.ai/datasets/<dataset ID> \
+  -H "X-API-Key: <your API key>"
+```
+
+```json
+{
+  "uuid": "683e7ebe-24a5-4c60-84e8-a1c76583d8ed",
+  "name": "Tutor replies in Hindi",
+  "dataset_type": "tts",
+  "item_count": 1,
+  "eval_count": 0,
+  "created_at": "2026-12-28 08:19:08",
+  "updated_at": "2026-12-28 08:19:08",
+  "items": [
+    {
+      "uuid": "18e87e64-9b68-4436-bd92-49779075cc8a",
+      "audio_path": null,
+      "text": "बहुत बढ़िया! तुमने सही जवाब दिया।",
+      "order_index": 0,
+      "created_at": "2026-12-28 08:19:08",
+      "updated_at": "2026-12-28 08:19:08"
+    }
+  ]
+}
+```
+
+See [Create dataset](/api-reference/datasets/create-dataset) and [Get dataset](/api-reference/datasets/get-dataset) in the API reference.
+
+### Python SDK
+
+To install the library, see the [Python library overview](/sdk/overview).
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+dataset = client.datasets.create(
+    name="Tutor replies in Hindi",
+    dataset_type="tts",
+)
+print(dataset.uuid_)
+```
+
+To print the lines of a dataset:
+
+```python
+from calibrate import Calibrate
+
+client = Calibrate(api_key="<your API key>")
+
+dataset = client.datasets.get(dataset_id="<dataset ID>")
+for item in dataset.items:
+    print(item.text)
+```
+
+See [create](/sdk/datasets/create) and [get](/sdk/datasets/get) in the Python library reference.
+
+### CLI
+
+To install the CLI, see the [CLI overview](/cli/calibrate/overview).
+
+```bash
+export CALIBRATE_API_KEY_AUTH="<your API key>"
+
+calibrate datasets create --name "Tutor replies in Hindi" --dataset-type tts
+
+calibrate datasets get --dataset-id <dataset ID>
+```
+
+See [Datasets](/cli/calibrate/datasets) in the CLI reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Evaluate speech-to-text models" icon="microphone" href="/voice-evaluation/speech-to-text">
+    Compare the models that turn what simulated users say into text
+  </Card>
+  <Card title="Voice simulations" icon="phone" href="/voice-evaluation/voice-simulations">
+    Have an AI talk to your agent by voice
+  </Card>
+</CardGroup>
