@@ -1,71 +1,49 @@
 ---
-title: "Compare models on your tests"
+title: "Benchmark models on latency, cost and accuracy"
 sidebarTitle: "Benchmark models on latency, cost and accuracy"
-description: "Run the same tests on several models and pick the one that does best"
+description: "Run the same tests on several LLMs and pick the one that does best"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-compare-models.mp4"></video>
 
-Your tests run on the model your agent is set up with. Another model may pass more tests, answer faster or cost less. Compare models runs the same tests on up to five models and ranks them.
+Your tests run on the LLM your agent is set up with. Another LLM may pass more tests, reply faster or cost less. A model comparison runs the same tests on up to five LLMs and ranks them.
 
-This page compares three models on the four tests of the Math homework tutor.
+This page compares three LLMs on the four tests of a math tutor agent for class 6 students.
 
 ## Start a comparison
 
-1. In the sidebar, click **Agents**, then click "Math homework tutor".
-2. Click the **Tests** tab.
-3. Click **Compare models**.
-4. Under **Select Models**, click **Select a model** and pick `openai/gpt-4.1-mini`.
-5. Add `google/gemini-2.5-flash` and `anthropic/claude-haiku-4.5` the same way.
-6. Click **Run comparison**.
-7. Click **Start the comparison** to confirm.
+Pick the LLMs to compare, such as `openai/gpt-4.1-mini`, `google/gemini-2.5-flash` and `anthropic/claude-haiku-4.5`, and start the comparison.
 
 <Frame>
-  <img src="/images/app/agents-compare-dialog.png" alt="The Compare different models window with openai/gpt-4.1-mini, google/gemini-2.5-flash and anthropic/claude-haiku-4.5 chosen, and the Run comparison button" />
+  <img src="/images/app/agents-compare-dialog.png" alt="The Compare different models window with openai/gpt-4.1-mini, google/gemini-2.5-flash and anthropic/claude-haiku-4.5 chosen" />
 </Frame>
 
-To compare on only some tests, tick them in the list before you click **Compare models**.
-
-To take a model off the list, click the X (**Remove model**) on its row.
-
-### Models that cannot be used
-
-A model that Calibrate has retired, or that cannot be used, is marked in red. The note under it says why. **Run comparison** stays greyed out until you remove or replace that model. A model marked in amber will be removed on the date its note gives. You can run it until then.
+The comparison uses every test of the agent, or only the tests you pick first. An LLM that Calibrate no longer offers must be removed or replaced before the comparison can run.
 
 ## Compare models for an agent you connected
 
-If you connected your own agent, its connection must pass the connection check before you can compare models.
-
-If **Support benchmarking different models** is off in the agent's connection settings, Calibrate first asks which provider your agent uses for models. Pick it and click **Continue**. The model list then shows only that provider's models. See [Enable benchmarking across models](/add-agent/connect#enable-benchmarking-across-models).
+If **Support benchmarking different models** is off for your agent, Calibrate first asks which provider your agent uses. It then offers only that provider's LLMs. See [Connect your own agent](/add-agent/connect#enable-benchmarking-across-models).
 
 <Frame>
-  <img src="/images/app/agents-compare-connected.png" alt="The Compare models window asking which provider your agent uses for models, with OpenRouter picked and a Continue button" />
+  <img src="/images/app/agents-compare-connected.png" alt="The Compare models window asking which provider your agent uses for models, with OpenRouter picked" />
 </Frame>
 
-Calibrate also checks that your agent works with each model before the comparison runs. Each model shows one of these:
+Calibrate checks that your agent works with each LLM, and starts the comparison only when every check passes. When a check fails, you can see why, fix your agent and check again. See [Connect your own agent](/add-agent/connect#verify-your-connection).
 
-- **not checked**: the model has not been checked yet.
-- **verified**: your agent works with this model.
-- **failed**: the check did not pass. Click **See why** to see the error and what your agent sent back.
+Each LLM in the comparison calls your agent's server, so running them together puts more load on it.
 
-After you click **Run comparison** and confirm with **Start the comparison**, Calibrate checks every model that is not verified. Click **Retry failed** to check the failed models again after you fix your agent. The comparison starts only when every model is verified. See [Verify your connection](/add-agent/connect#verify-your-connection).
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **How to run the models** | **Parallel** runs the LLMs at the same time. **Sequential** runs them one after another | Your workspace's choice, **Parallel** unless changed |
 
-### Choose how the models run
+You can save your choice as the default for your workspace. See [Settings](/workspaces/settings#llm-benchmarking).
 
-For an agent you connected, each model in the comparison calls your agent's server. Running several models at the same time puts more load on that server.
+## See which model did best
 
-1. In the **Compare different models** window, click the gear (**How to run the models**).
-2. Pick **Parallel** to run the models at the same time, or **Sequential** to run them one after another.
-3. If your choice differs from the workspace default, **Save this as default** appears under it. Tick it to use this choice for every comparison in your workspace. It is saved when the comparison starts.
-
-The workspace default is also on the **Settings** tab of **Your workspace**. See [the Settings tab](/workspaces/settings#llm-benchmarking).
-
-## Read the leaderboard
-
-The results window opens and fills in as each model finishes. The **Results** tab shows one row per model:
+The results rank the LLMs on pass rate, latency, cost and each evaluator.
 
 <Frame>
-  <img src="/images/app/agents-compare-models.png" alt="The Results tab of a model comparison for the Math homework tutor, with a table of three models and bar charts of pass rate and latency" />
+  <img src="/images/app/agents-compare-models.png" alt="The results of a model comparison for the math tutor agent, with three models and bar charts of pass rate and latency" />
 </Frame>
 
 | Model | Test pass rate (%) | Latency | Average cost |
@@ -76,21 +54,9 @@ The results window opens and fills in as each model finishes. The **Results** ta
 
 In this comparison, gemini-2.5-flash passed every test and was the fastest and cheapest.
 
-The table also shows **Average tokens**, **Tool-call pass rate (%)** and one column for each evaluator. Below the table, bar charts show each number. Click **Download CSV** to save the table, or **PNG** to save a chart.
+You can also rank the LLMs by what matters most to you: quality, cost or latency.
 
-The other tabs of the results window:
-
-- **Model selection**: a chart of quality against cost and speed, to help you pick a model. Under **Rank by your priorities**, move the **Quality**, **Cost** and **Latency** sliders to say what matters most to you. The ranking below the sliders changes as you move them. You can also click **Quality first**, **Cheapest**, **Fastest** or **Balanced**.
-- **Tests**: each test's reply and verdict for every model.
-- **About**: what each number means.
-
-You can also **Export results**, **Share** a public link and **Submit for labelling** from the top of the window, the same as for a test run. See [Run unit tests](/llm-evaluation/tests#run-unit-tests).
-
-Every comparison is kept on the agent's **Evaluations** tab.
-
-## Run a comparison again
-
-Click the circular arrow (**Rerun**) at the top of the results window. The **Compare different models** window opens with the same models and tests already filled in. Add, remove or swap models, then click **Run comparison**.
+When you run a comparison again, it starts with the same LLMs and tests, so you can add, remove or swap LLMs first. You can export, share and send the results for labelling the same way as a test run. See [Evaluate your agent with unit tests](/llm-evaluation/tests#run-unit-tests).
 
 ## For developers
 

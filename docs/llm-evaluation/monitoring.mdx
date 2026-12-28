@@ -1,148 +1,82 @@
 ---
-title: "Monitor your agent in production"
+title: "Continuously monitor your agent"
 sidebarTitle: "Continuously monitor your agent"
-description: "See what your agent does with real users and score it with evaluators"
+description: "See what your agent does with real users and judge every reply with your evaluators"
 ---
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-monitoring.mp4"></video>
 
-Tests check your agent before it goes live. Monitoring shows what it does with real users afterwards. Your app sends each turn of a real conversation to Calibrate. Calibrate lists these turns on the agent's **Monitoring** tab and can score them with your evaluators.
+Tests check your agent before it goes live. Monitoring shows what it does with real users. Your app sends each turn of a real conversation to Calibrate, and Calibrate judges it with the evaluators chosen for the agent.
 
-Each turn your app sends is called a trace. The input of a trace is what the user said. The output is what the agent replied, or which tools it called.
+Each turn your app sends is a trace. A trace holds what the agent was given and what it did: its reply, the tools it called, or both.
+
+This page uses a math tutor agent for class 6 students as the example.
 
 ## Send your first trace
 
-1. In the sidebar, click **Agents**, then click "Math homework tutor".
-2. Click the **Monitoring** tab.
-3. Under **Create an API key**, click **Create API key**, or paste a key you already have and click **Check key**.
-4. Under **Send your first trace**, pick **cURL**, **Python** or **JavaScript** and copy the code into your app. The agent's ID is already filled in. If you created or checked a key in the step above, it is filled in too. If not, replace `YOUR_API_KEY` with your key.
+Create an API key, or use one you have, then copy the code into your app. The code already holds the agent's ID, and your key if you created or checked one here.
 
 <Frame>
   <img src="/images/app/agents-monitoring-setup.png" alt="The Getting started steps on the Monitoring tab, with Send your first trace open showing the cURL code and what each value means" />
 </Frame>
-5. Run your app so it sends one trace.
-6. Under **Check that it arrived**, click **Check for traces**.
 
-To see the code again later, click **Integration guide** on the **Monitoring** tab.
+Run your app so it sends one trace, then check that it arrived. You can see the code again later in the **Integration guide**.
 
-The code sends these values with each trace:
+To send traces from your own code, see [For developers](#for-developers).
 
-- `agent_id`: which agent the trace belongs to.
-- `input`: what the agent was given. For a conversation, send the whole conversation so far.
-- `output`: the agent's text reply, the tools it called, or both.
-- `conversation_id` (optional): the same ID for every turn of one conversation. Calibrate uses it to group turns into conversations.
-- `message_id`, `labels` and `metadata` (optional): your own ID, tags you can filter by, and any other details.
+## Review traces and conversations
 
-To send traces using the API, the Python SDK or the CLI, see [For developers](#for-developers).
-
-## Look at traces and conversations
-
-The **Monitoring** tab has two views. Switch between them with the buttons at the top:
-
-- **Traces**: one row per trace. Click a row to see its input, its output and its scores.
-- **Conversations**: one row per conversation, built from traces that share a `conversation_id`. Each row shows the **First user message**, the **Last agent reply** and the **Last activity** time. Click a row to read the whole conversation.
+You can look at each trace, or at whole conversations made from the traces that share a conversation ID.
 
 <Frame>
-  <img src="/images/app/agents-monitoring.png" alt="The Conversations view of the Monitoring tab for the Math homework tutor, listing four conversations" />
+  <img src="/images/app/agents-monitoring.png" alt="The Conversations view of the Monitoring tab for the math tutor agent, listing four conversations" />
 </Frame>
 
-### What each trace row shows
-
-| Column | What it shows |
-| --- | --- |
-| **Source** | **Chat** for a reply given on the agent's chat link. **API** for a trace your app sent. See [Chat with your agent](/llm-evaluation/chat-link). |
-| **Input** | What the user said |
-| **Output** | The agent's reply, or the tools it called. A green thumbs up or a red thumbs down shows the feedback a user gave on the chat link. A dot on the thumb means the user also left a comment. Point at the thumb to read it. |
-| One column per evaluator | The score that evaluator gave the trace |
-| **Created** | When the trace arrived |
+For each trace, you see what the user said, what the agent did, and each evaluator's verdict. A reply given on the agent's chat link also shows the feedback the user gave on it. See [Chat with your agent](/llm-evaluation/chat-link).
 
 ### Find traces
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-monitoring-find-traces.mp4"></video>
 
-Use **Search traces** or **Search conversations** to find one by its text.
+You can search traces by their text, filter them, and sort them by an evaluator's verdict.
 
-To narrow the list, click the filter button (**Filter traces**) next to the search box. Pick what you want, then click **Apply**:
+## Judge traces with evaluators
 
-- **Agent output**: **Response** for traces where the agent replied, **Tool call** for traces where it called a tool.
-- **Conversation ID**: the traces of one conversation.
-- **Scores**: click an evaluator to add it, then pick the score to show.
-- **Source**: **API** or **Chat**.
-- **User feedback**: **Correct**, **Wrong**, or **Any** feedback. This appears once a trace has feedback.
-- **Trace labels**: the labels your app sent with each trace.
+Calibrate judges every trace that arrives with the evaluators chosen for the agent. See [Choose evaluators](/llm-evaluation/evaluators).
 
-Click **Clear all filters** to show every trace again.
+You also see each evaluator's average result across your traces, which updates as more traces arrive.
 
-To change the order, click the sort button (**Sort traces**) next to the filter button. Pick **Newest first**, or pick an evaluator and click **Low to high** or **High to low**. You can also click an evaluator's column heading to sort by it.
-
-Your filters and order are kept in the page's address, so a link to the page opens the same list.
-
-## Score traces with evaluators
-
-Calibrate can score each trace with the evaluators on the agent's **Evaluators** tab, such as "Accuracy" and "Empathy".
-
-1. On the **Traces** view, click **Continuous monitoring off**.
-2. Click **Turn on** to confirm.
-
-The button changes to **Continuous monitoring on**. From then on, every trace that arrives is scored. Traces that arrived earlier are not scored.
-
-To stop scoring, click **Continuous monitoring on**, then click **Turn off**. Scores already given are kept.
+Continuous monitoring is on for a new agent. When you turn it off, verdicts already given are kept. Traces that arrive while it is off are not judged when you turn it back on.
 
 <Frame>
-  <img src="/images/app/agents-monitoring-scoring.png" alt="The Turn off continuous monitoring window, saying new traces will not be scored, with Cancel and Turn off buttons" />
+  <img src="/images/app/agents-monitoring-scoring.png" alt="The Turn off continuous monitoring window, saying new traces will not be scored" />
 </Frame>
 
-Above the list, **Production quality** shows the average score for each evaluator across your traces. It updates as more traces are scored. To score with a different evaluator, add it on the agent's **Evaluators** tab. See [Choose evaluators](/llm-evaluation/evaluators).
+An evaluator with variables needs to know where each value comes from in a trace. Until then, it does not judge traces. See [Choose evaluators](/llm-evaluation/evaluators#choose-the-values-an-evaluator-uses-on-traces).
 
-### Give evaluators their values
-
-Some evaluators have variables that need a value for each trace, such as the criteria a reply must meet. Until each variable has a value, an amber note on the **Monitoring** tab says the evaluator has not been configured for traces.
-
-1. Click **Configure now** in the amber note.
-2. For each variable, pick where its value comes from under **Comes from**. Pick a part of the trace under **Trace fields**, such as **Agent reply**. Or pick **Fixed value** and type a value that is the same for every trace.
-3. Click **Save**. If more than one evaluator needs values, click **Save and next** to go to the next one.
-
-The values apply to traces that arrive after you save. Traces that arrived earlier are not scored again.
-
-### Check tool calls
-
-If the agent calls tools but has no evaluator that checks tool calls, the **Monitoring** tab shows an amber note. Click **Add a tool call evaluator** in the note. Tick the evaluators and click **Add**. If your workspace has none, click **Create evaluator**.
+Replies and tool calls are judged by different evaluators. If the agent calls tools, add an evaluator that checks tool calls, or its tool calls are not checked.
 
 ## Turn traces into tests
 
-When a real conversation goes wrong, you can keep it as a test.
+When a real conversation goes wrong, you can keep it as a test and run it each time you change the agent.
 
-1. On the **Traces** view, tick the traces you want. After you tick every trace on a page, a button above the list offers to select all the traces that match your search and filters.
-2. Click **Add to tests**. The button shows how many traces you ticked.
-3. For traces with a reply, pick at least one evaluator. For one trace with a reply, Calibrate first asks for the test's name, under **Name of the test**. It is filled in from the user's feedback comment or their message. Click **Next**.
-4. Click **Add to tests**.
+Pick the traces, then the evaluators that judge the new tests. The tests are linked to the agent. See [Evaluate your agent with unit tests](/llm-evaluation/tests).
 
 <Frame>
-  <img src="/images/app/agents-traces-to-tests.png" alt="The Traces view with two traces ticked, the Add to tests (2) button, Production quality scores for Step-by-step reply and Warm tone, and Continuous monitoring on" />
+  <img src="/images/app/agents-traces-to-tests.png" alt="The Traces view with two traces picked, each evaluator's average result, and continuous monitoring on" />
 </Frame>
 
-The tests appear on the agent's **Tests** tab. Click **View test** or **View tests** to open them. See [Evaluate your agent with unit tests](/llm-evaluation/tests).
+Pick only traces with a reply, or only traces with tool calls. Calibrate cannot turn a mix of the two into tests at once.
 
-Tick only traces with a reply, or only traces with a tool call. Calibrate cannot add a mix of the two in one go.
-
-If an evaluator you picked has a variable and a trace has no value for it, a window lists those traces. Click **Add without them** to add the tests without that evaluator, or **Back** to pick another evaluator. A trace left with no evaluator is not added.
-
-You can also tick traces and click **Submit for labelling** to have people score them by hand. If a trace has no value for an evaluator's variable, click **Add with them blank** to add the items with that value empty. See [Create a labelling task](/human-alignment/labelling-tasks).
+You can also send traces to people to label by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ## Delete traces
 
-1. Tick the traces, then click **Delete selected**. To delete one trace, click the bin (**Delete trace**) on its row.
-2. Click **Delete** to confirm.
-
-Deleting cannot be undone. It frees room in your workspace. A workspace can store a set number of traces. When it is full, an amber note says so and new traces are not stored until you delete some.
-
-## Chat link messages
-
-If the agent's chat link reached its limit of messages for the day, an amber note says so. The link in the note opens the agent's **Settings** tab, where you can raise the number. See [Chat with your agent](/llm-evaluation/chat-link).
+Deleting traces cannot be undone. It frees room in your workspace, which stores a set number of traces. See [Rate limits](/workspaces/rate-limits).
 
 ## For developers
 
-You can also work with traces using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`.
+You can also manage traces using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`.
 
 ### API
 
@@ -160,10 +94,20 @@ curl -X POST https://api.calibrate.artpark.ai/traces \
   }'
 ```
 
-| Agent's output | `output` |
+| What the agent did | `output` |
 | --- | --- |
-| A reply | `{"response": "<the reply>"}` |
-| Tool calls | `{"tool_calls": [{"tool": "save_progress", "arguments": {"topic": "fractions"}}]}` |
+| Replied | `{"response": "<the reply>"}` |
+| Called tools | `{"tool_calls": [{"tool": "save_progress", "arguments": {"topic": "fractions"}}]}` |
+
+Each trace holds these fields:
+
+| Field | What it holds |
+| --- | --- |
+| `agent_id` | Which agent the trace belongs to |
+| `input` | What the agent was given. For a conversation, send the whole conversation so far |
+| `output` | The agent's reply, the tools it called, or both |
+| `conversation_id` (optional) | The same ID for every turn of one conversation. Calibrate uses it to group turns into conversations |
+| `message_id`, `labels` and `metadata` (optional) | Your own ID, tags you can filter by, and any other details |
 
 List the agent's traces:
 
@@ -209,7 +153,7 @@ See [Create trace](/cli/calibrate/traces#create-trace) in the CLI reference.
 
 <CardGroup cols={2}>
   <Card title="Evaluators overview" icon="scale-balanced" href="/evaluators/overview">
-    Learn how evaluators score your agent
+    Learn what an evaluator is and how it judges
   </Card>
   <Card title="API keys" icon="key" href="/workspaces/api-keys">
     Create and manage the keys your app uses

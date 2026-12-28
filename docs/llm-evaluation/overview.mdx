@@ -1,27 +1,17 @@
 ---
 title: "LLM evaluation overview"
 sidebarTitle: "Overview"
-description: "Check what your agent's LLM says, before it goes live and while people use it"
+description: "Check your agent's replies and tool calls, before it goes live and while people use it"
 ---
 
-LLM evaluation checks the replies and tool calls of your agent's LLM. LLM judges, called evaluators in Calibrate, score each reply against what you say a good reply does.
+LLM evaluation tells you how well your agent replies and calls tools. An evaluator, which is an LLM judge, reads each reply and decides whether it meets the criteria you set.
 
-For the Math homework tutor, an evaluator checks that the tutor gives the next step instead of the final answer. Tests run that check before the tutor goes live. Once students use it, the same evaluator scores their real conversations. A reply that fails becomes a new test, so the mistake is caught every time it comes back.
+For example, a math tutor agent for class 6 students should explain the next step instead of giving the final answer. An evaluator can check that. Tests run the check before the tutor goes live. Once students use the tutor, the same evaluator reads their real conversations. A reply that fails can become a new test, so the mistake is caught if it comes back.
 
-<CardGroup cols={2}>
-  <Card title="Choose evaluators" icon="scale-balanced" href="/llm-evaluation/evaluators">
-    Pick the LLM judges that score your agent
-  </Card>
-  <Card title="Evaluate your agent with unit tests" icon="list-check" href="/llm-evaluation/tests">
-    Write tests, run them and see which failed and why
-  </Card>
-  <Card title="Benchmark models on latency, cost and accuracy" icon="chart-simple" href="/llm-evaluation/compare-models">
-    Run the same tests on several models and pick the best one
-  </Card>
-  <Card title="Continuously monitor your agent" icon="wave-square" href="/llm-evaluation/monitoring">
-    Score the conversations real users have with your agent
-  </Card>
-  <Card title="Chat with your agent" icon="comments" href="/llm-evaluation/chat-link">
-    Let people try your agent and say which replies were good
-  </Card>
-</CardGroup>
+## What LLM evaluation is made of
+
+- [**Choose evaluators**](/llm-evaluation/evaluators): pick the evaluators that judge your agent.
+- [**Evaluate your agent with unit tests**](/llm-evaluation/tests): check replies and tool calls before the agent goes live.
+- [**Benchmark models on latency, cost and accuracy**](/llm-evaluation/compare-models): run the same tests on several LLMs and pick the best one.
+- [**Continuously monitor your agent**](/llm-evaluation/monitoring): evaluate the conversations real users have with your agent.
+- [**Chat with your agent**](/llm-evaluation/chat-link): let people try your agent and say which replies were good.

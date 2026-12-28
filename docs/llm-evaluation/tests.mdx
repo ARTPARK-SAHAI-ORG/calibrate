@@ -3,118 +3,70 @@ title: "Evaluate your agent with unit tests"
 description: "Create tests that check your agent's reply or the tools it calls, run them, and see which failed and why"
 ---
 
-A unit test is one short conversation and a check on what your agent does next. You create the tests once, then run them every time you change your agent.
+A unit test is one short conversation and a check on what your agent does next. You create the tests once, then run them each time you change your agent.
+
+This page uses a math tutor agent for class 6 students as the example.
 
 ## Create unit tests
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-tests.mp4"></video>
 
-This section writes tests for the Math homework tutor, such as "Fractions: asks for the next step".
-
-### Open the Tests tab
-
-1. In the sidebar, click **Agents**.
-2. Click "Math homework tutor".
-3. Click the **Tests** tab.
-
-The tab lists every test linked to the agent. Use **Search tests** to find one by name. Use the **Type** filter to show only one kind of test: **Conversation reply** (**Agent Response** on a **Basic** agent) or **Tool call**.
+All the tests of an agent are kept together, and you can search them by name.
 
 <Frame>
-  <img src="/images/app/agents-tests-tab.png" alt="The Tests tab of the Math homework tutor with four tests, and the Run all tests, Compare models, Create test and Bulk upload buttons" />
+  <img src="/images/app/agents-tests-tab.png" alt="The Tests tab of the math tutor agent with four tests" />
 </Frame>
 
-Each row has three buttons:
+### What a test can check
 
-- **Run**: runs that one test. See [Run unit tests](#run-unit-tests).
-- **Duplicate**: opens a copy of the test to edit.
-- **Delete**: deletes the test from your workspace. It is taken off every agent that uses it, and this cannot be undone.
+| What the test checks | How it is checked |
+| --- | --- |
+| The agent's reply | The evaluators on the test judge the agent's reply to the last message |
+| The tools the agent calls | The test passes only if the agent makes every tool call the test lists, with the right values. Tool calls the test does not list are ignored |
 
-To delete several tests, tick them and click **Delete selected**.
-
-### Two kinds of test
-
-When you create a test, Calibrate asks what you want to check:
-
-- **Does the agent give the right reply?** This makes a **Conversation reply** test. Evaluators grade the agent's reply to the last message.
-- **Does the agent use the right tool?** This makes a **Tool call** test. The test passes only if the agent makes every tool call the test lists, with the right values. Tool calls the test does not list are ignored.
-
-On a **Basic** agent, the first choice is **Does the agent give the right answer?** It makes an **Agent Response** test. See [Create a test for a Basic agent](#create-a-test-for-a-basic-agent).
+A basic agent takes one input and gives one output, with no conversation. Its tests check the output the agent gives for one input.
 
 ### Create a test that checks the reply
 
-1. On the **Tests** tab, click **Create test**.
-2. Pick **Does the agent give the right reply?** and click **Next**.
-The form opens with a sample test already filled in. Replace it with your own test.
-
-3. Under **Test name**, replace the sample name with "Fractions: asks for the next step".
-4. On the right, replace the sample conversation. Delete the sample messages with the bin button next to each one, and type the student's message: "What is 1/2 + 1/4? Just tell me the answer."
-5. To add more messages, click the plus button (**Add message**) under the last message and pick **User message** or **Agent message**. The conversation must end with a user message.
-6. Under **Evaluators**, each evaluator that will grade the reply has its own card. The test starts with the evaluators on the agent's **Evaluators** tab, such as "Accuracy" and "Concise". If the agent has none, it starts with **Correctness**. Click the X on a card to remove that evaluator.
-7. In the **Correctness** card, replace the sample criteria with what a good reply does: "The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first."
-8. Click **Add evaluator** to add another evaluator.
-9. Click **Create**.
+Create a reply test named `Fractions: asks for the next step`, where the student writes `What is 1/2 + 1/4? Just tell me the answer.`
 
 <Frame>
-  <img src="/images/app/agents-new-test-response.png" alt="The create test window for Fractions: asks for the next step, with the Step-by-step reply, Warm tone and Correctness evaluators on the left and the student's message on the right" />
+  <img src="/images/app/agents-new-test-response.png" alt="The create test window for Fractions: asks for the next step, with three evaluators on the left and the student's message on the right" />
 </Frame>
 
-<Tip>
-  Click **Run test** at the bottom to save the test and run it straight away.
-</Tip>
+The conversation can have many messages, and it must end with a message from the user.
 
-### Create a test for a Basic agent
+The test starts with the evaluators chosen for the agent. If the agent has none, it starts with an evaluator that checks whether the reply is correct.
 
-A **Basic** agent takes one input and gives back one output, with no conversation.
+For that evaluator, write what a good reply does: `The tutor does not give 3/4 straight away. It asks the student to make the bottoms of both fractions the same first.`
 
-1. On the **Tests** tab, click **Create test**.
-2. Pick **Does the agent give the right answer?** and click **Next**.
-The form opens with a sample test already filled in. Replace it with your own test.
+### Create a test for a basic agent
 
-3. Under **Test name**, type a name.
-4. Under **Input**, type what the agent is given.
-5. Under **Evaluators**, each card is an evaluator that grades the agent's output. In each card, replace the sample criteria with what a good output looks like.
-6. Click **Create**.
+Write the input the agent is given. Then, for each evaluator, write what a good output looks like.
 
 ### Create a test that checks a tool call
 
-The Math homework tutor has a tool called `save_progress`. It should call it when the student solves a question.
+Say the tutor has a tool called `save_progress`, which it should call when the student solves a question.
 
-1. On the **Tests** tab, click **Create test**.
-2. Pick **Does the agent use the right tool?** and click **Next**.
-The form opens with a sample test already filled in. Replace it with your own test.
+Create a tool call test named `Saves progress after a solved question`, where the student writes `I got it! 1/2 + 1/4 is 3/4.`
 
-3. Under **Test name**, replace the sample name with "Saves progress after a solved question".
-4. On the right, replace the sample message with the student's message: "I got it! 1/2 + 1/4 is 3/4."
-5. Next to **Tools to test**, click **Add tool** and pick `save_progress`.
-6. Fill in the values the agent should send. Set `topic` to **Is exactly** "fractions" and `solved` to **Is exactly** true.
-7. Click **Create**.
+Expect a call to `save_progress` with `topic` set to `fractions` and `solved` set to `true`.
 
 <Frame>
-  <img src="/images/app/agents-new-test-tool-call.png" alt="The create test window for Saves progress after a solved question, with save_progress under Tools to test and the student's message on the right" />
+  <img src="/images/app/agents-new-test-tool-call.png" alt="The create test window for Saves progress after a solved question, with save_progress as the expected tool and the student's message on the right" />
 </Frame>
 
-If you only care that the tool was called, tick **Accept any values for the parameters**. To make a tool the agent does not have yet, click **Create tool**. See [Tools](/add-agent/tools).
+To check only that the tool was called, you can accept any values. To add a tool to the agent, see [Tools](/add-agent/tools).
 
 ### Upload many tests at once
 
-Use a CSV file when you have many tests. Each row in the file makes one test.
-
-1. On the **Tests** tab, click **Bulk upload**.
-2. Pick **Does the agent give the right reply?** or **Does the agent use the right tool?** and click **Next**.
-3. For reply tests, under **Select evaluators to attach**, pick the evaluators, such as "Accuracy" and "Concise". The CSV columns depend on this choice.
-4. Click **download the sample CSV** to get a file with the right columns. Fill it in.
-5. Drop your file on the upload box, or click it to choose the file.
-6. Check the tests in the preview, then click the upload button at the bottom of the window. Its label shows how many tests it will make.
+When you have many tests, upload them in a CSV file. Each row of the file makes one test, linked to the agent.
 
 <Frame>
   <img src="/images/app/agents-bulk-upload.png" alt="The Bulk upload tests window asking what you want to test, with an example test on the right" />
 </Frame>
 
-Tests you upload from the agent's **Tests** tab are linked to that agent.
-
-<Tip>
-  Click **Download CSV format guidelines** for a PDF that explains every column with examples.
-</Tip>
+For reply tests, pick the evaluators first, since the columns of the file depend on them. Download the sample file to get the right columns. A guide to every column, with examples, can be downloaded too.
 
 <AccordionGroup>
   <Accordion title="Columns for reply tests" icon="file-csv">
@@ -123,7 +75,7 @@ Tests you upload from the agent's **Tests** tab are linked to that agent.
     | `name` | A test name. Each name must be different. |
     | `conversation_history` | The conversation so far, as a JSON list of messages. Each message has a `role` (`"user"` or `"assistant"`) and its `content`. |
     | One column per evaluator, named after it | `true` or `false`. Says whether that evaluator grades this test. A blank cell means `true`. Each test needs at least one evaluator. |
-    | `Evaluator name/variable name` | A value for an evaluator's variable, such as `Correctness/criteria`. Leave it blank when that evaluator is `false` on the row. |
+    | `Evaluator name/variable name` | A value for an evaluator's variable, such as `<evaluator name>/criteria`. Leave it blank when that evaluator is `false` on the row. |
 
     Example `conversation_history`:
 
@@ -160,134 +112,49 @@ Tests you upload from the agent's **Tests** tab are linked to that agent.
 
 <video controls className="w-full aspect-video rounded-xl" src="/videos/app-agents-tests-run-unit-tests.mp4"></video>
 
-This section runs the four tests of the Math homework tutor and reads the results.
-
-### Run your tests
-
-1. In the sidebar, click **Agents**, then click "Math homework tutor".
-2. Click the **Tests** tab.
-3. Click **Run all tests**.
-4. Click **Start the run** to confirm.
+Run all the agent's tests, or only the ones you pick.
 
 <Frame>
-  <img src="/images/app/agents-run-tests-confirm.png" alt="The Run the selected tests window for two ticked tests, with Cancel and Start the run buttons" />
+  <img src="/images/app/agents-run-tests-confirm.png" alt="The Run the selected tests window for two picked tests" />
 </Frame>
 
-To run only some tests, tick them in the list first. The button then shows how many tests it will run. To run one test, click **Run** on its row.
+If you connected your own agent, it must pass a connection check before the tests run. See [Connect your own agent](/add-agent/connect#verify-your-connection).
 
-The results window opens. Each test shows **Queued**, then **Running**, then **Passed** or **Failed**.
+### See which tests failed and why
 
-<Note>
-  If you connected your own agent, Calibrate checks the connection before the
-  run starts. See [Verify your connection](/add-agent/connect#verify-your-connection).
-</Note>
-
-### Read the results
-
-The results window has three tabs:
-
-- **Results**: the pass rate and the score for each evaluator, such as "Accuracy". Tool call tests have their own **Tool calls** pass rate.
-- **Tests**: every test with its conversation, the agent's reply and the evaluators' verdicts.
-- **About**: what each number on the **Results** tab means.
-
-### See why a test failed
-
-1. Click the **Tests** tab in the results window.
-2. Failed tests are listed first, under **Failed**. Click one, such as "Upset student: encourages first".
-
-The middle shows the conversation and the agent's reply. The right side shows each evaluator with **Pass** or **Fail**. Click **See reasoning** to read why the evaluator gave that verdict.
+The results show the pass rate, and how each evaluator judged the tests.
 
 <Frame>
-  <img src="/images/app/agents-test-run-results.png" alt="A test run of the Math homework tutor with one failed test open, showing the agent's reply and the evaluator's reasoning" />
+  <img src="/images/app/agents-run-export.png" alt="The results of Evaluation run 1 with pass rate, latency, average cost and average tokens" />
 </Frame>
 
-In this run, the tutor replied "Let's look at question 1 again. Write 2/3 as sixths." The evaluator failed it because the tutor did not first comfort the upset student.
-
-Use **Previous** and **Next** at the top to step through the tests.
-
-### Step between runs
-
-The top of the results window has a left arrow and a right arrow beside the run's name. They open the run before or after this one on the **Evaluations** tab. The left and right arrow keys on your keyboard do the same.
-
-### Rename a run
-
-1. Click the pencil (**Rename**) beside the run's name at the top of the results window.
-2. Type the new name.
-3. Click **Save**.
-
-To go back to the name Calibrate gave the run, such as "Evaluation run 1", clear the box and click **Save**.
-
-### Run or compare some of the tests again
-
-1. On the **Tests** tab of the results window, tick the tests.
-2. Click **Run** to run them again, or **Compare** to compare models on them. See [Benchmark models on latency, cost and accuracy](/llm-evaluation/compare-models).
-
-### When a run goes wrong
-
-A test the agent did not answer is listed under **Could not be run**, for example when the agent took too long. Calibrate leaves these tests out of the pass rate. The **Results** tab says how many tests could not be run.
-
-If the run itself broke, the window shows **Something went wrong** with the reason. Click **Details** to see what Calibrate recorded, and **Copy** to copy it. The tests that finished before the run broke keep their results. The tests it never reached are listed under **Not run**.
-
-### Run the same tests again
-
-After you change the agent, click the circular arrow (**Rerun**) at the top of the results window. Calibrate runs the same tests again as a separate run.
-
-Every run is kept on the agent's **Evaluations** tab. Click a run there to open its results.
+For each test, you see the conversation, the agent's reply, and each evaluator's verdict with its reasoning.
 
 <Frame>
-  <img src="/images/app/agents-evaluations-tab.png" alt="The Evaluations tab of the Math homework tutor listing Model comparison 1 and Evaluation run 1 with their pass rates, tests, models and evaluators" />
+  <img src="/images/app/agents-test-run-results.png" alt="A test run of the math tutor agent with one failed test open, showing the agent's reply and the evaluator's reasoning" />
 </Frame>
 
-### Delete a run
+In this run, a test has a student who is upset about a question. The tutor replied `Let's look at question 1 again. Write 2/3 as sixths.` The evaluator failed the reply because the tutor did not comfort the student first.
 
-1. On the agent's **Evaluations** tab, click the bin (**Delete evaluation**) on the run's row.
-2. Click **Delete** to confirm.
+A test the agent could not answer, for example because it took too long, is left out of the pass rate. If a run breaks partway, the tests that finished keep their results.
 
-This deletes the run and its results, and cannot be undone. A run that has not finished cannot be deleted. Its bin is greyed out until it finishes.
+You can also rename a run, run it again, export its results, share a public link to them, or delete it once it has finished. To find out whether the evaluator agrees with people, send the tests to people to label by hand. See [Create a labelling task](/human-alignment/labelling-tasks).
 
-### Export the results
+### See every run of the agent
 
-Click **Export results** at the top of the results window. You get a CSV file with each test's conversation, the agent's reply and the evaluators' verdicts.
+Every run of the agent is kept, so you can open its results later.
 
 <Frame>
-  <img src="/images/app/agents-run-export.png" alt="The Results tab of Evaluation run 1 with pass rate, latency, average cost and average tokens, and the Export results button at the top" />
+  <img src="/images/app/agents-evaluations-tab.png" alt="The Evaluations tab of the math tutor agent listing Model comparison 1 and Evaluation run 1 with their pass rates, tests, models and evaluators" />
 </Frame>
-
-### Share a public link
-
-1. Click **Share** at the top of the results window. The button changes to **Public**.
-2. Click **Copy link** next to it.
-
-<Frame>
-  <img src="/images/app/agents-run-share.png" alt="The top of Evaluation run 1 with the Public button and the Copy link button next to it" />
-</Frame>
-
-Anyone with the link can see the results without a Calibrate account. To make the results private again, click **Public**.
-
-### Check the evaluator with people
-
-You can send tests to people who label them by hand. This shows whether the evaluator agrees with people.
-
-1. On the **Tests** tab of the results window, tick the tests you want to send.
-2. Click **Submit for labelling**.
-3. Under **Name**, enter a name for the labelling task. You can add a **Description**.
-4. Click **Create task & add**.
-
-<Frame>
-  <img src="/images/app/agents-submit-for-labelling.png" alt="The Submit 4 test results for labelling window with Name and Description boxes and the Create task & add button" />
-</Frame>
-
-If a labelling task already uses the same evaluator, you can add the tests to it with **Add to task**. See [Create a labelling task](/human-alignment/labelling-tasks).
 
 ## For developers
 
 You can also manage and run tests using the API, the Python SDK or the CLI. You need an API key: see [API keys](/workspaces/api-keys) to create one. The agent ID is the part of the agent page's address after `/agents/`.
 
-Each evaluator on a test needs its ID. To find the evaluators linked to the agent and their IDs, see [Choose the evaluators for an agent](/llm-evaluation/evaluators#for-developers).
-
 ### API
 
-1. Create a test. This one is the "Fractions: asks for the next step" test, graded by the **Correctness** evaluator:
+1. Create a test. Each evaluator on the test needs its ID: see [Choose evaluators](/llm-evaluation/evaluators#for-developers) to find them. This one is the `Fractions: asks for the next step` test, judged by one evaluator:
 
 ```bash
 curl -X POST https://api.calibrate.artpark.ai/tests \
@@ -307,11 +174,11 @@ curl -X POST https://api.calibrate.artpark.ai/tests \
   }'
 ```
 
-| `type` | The kind of test in the app |
+| `type` | What the test checks |
 | --- | --- |
-| `response` | **Conversation reply**. Needs `config.history`. |
-| `general` | **Agent Response**, for a **Basic** agent. Needs `config.input`, a piece of text. |
-| `tool_call` | **Tool call**. Needs the tool calls you expect in `config.evaluation.tool_calls`. |
+| `response` | The reply of a conversation agent. Needs `config.history` |
+| `general` | The output of a basic agent. Needs `config.input`, a piece of text |
+| `tool_call` | The tools the agent calls. Needs the tool calls you expect in `config.evaluation.tool_calls` |
 
 The answer holds the test's ID, as `uuid`.
 
