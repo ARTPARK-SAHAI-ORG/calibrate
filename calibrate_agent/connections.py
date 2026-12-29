@@ -38,7 +38,7 @@ _DEFAULT_VERIFY_MESSAGES = [{"role": "user", "content": "Hello, are you there?"}
 # should not abort a whole eval run — retry with exponential backoff. Permanent
 # failures (4xx other than 429, invalid JSON) are NOT retried.
 _RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
-_MAX_ATTEMPTS = 4
+_MAX_ATTEMPTS = 5
 _BACKOFF_BASE_SECONDS = 1.0
 
 
